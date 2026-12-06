@@ -55,12 +55,12 @@ async function callModel(provider, model, system, prompt, temperature) {
   let res;
   if (provider.format === "anthropic") {
     res = await fetch(provider.url, { method: "POST", headers: { "Content-Type": "application/json", "x-api-key": provider.key, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model, max_tokens: 3000, temperature, system, messages: [{ role: "user", content: prompt }] }) });
+      body: JSON.stringify({ model, max_tokens: 2600, temperature, system, messages: [{ role: "user", content: prompt }] }) });
   } else {
     const headers = { "Content-Type": "application/json", Authorization: `Bearer ${provider.key}` };
     if (provider.name === "openrouter") headers["X-Title"] = "Zeonym";
     res = await fetch(provider.url, { method: "POST", headers,
-      body: JSON.stringify({ model, temperature, messages: [{ role: "system", content: system }, { role: "user", content: prompt }] }) });
+      body: JSON.stringify({ model, temperature, max_tokens: 2600, messages: [{ role: "system", content: system }, { role: "user", content: prompt }] }) });
   }
   if (!res.ok) throw new Error("provider " + res.status);
   const data = await res.json();
@@ -72,7 +72,7 @@ async function callModel(provider, model, system, prompt, temperature) {
 }
 async function checkCom(label) {
   try {
-    const r = await fetch(`https://rdap.verisign.com/com/v1/domain/${label}.com`, { signal: AbortSignal.timeout(5000), headers: { Accept: "application/rdap+json" } });
+    const r = await fetch(`https://rdap.verisign.com/com/v1/domain/${label}.com`, { signal: AbortSignal.timeout(3500), headers: { Accept: "application/rdap+json" } });
     if (r.status === 404) return "avail";
     if (r.ok) return "taken";
   } catch { /* unknown */ }
@@ -107,11 +107,11 @@ export async function onRequestPost({ request, env }) {
   const seen = new Set();
   let candidates = [];
   let rounds = 0, takenFiltered = 0, available = [];
-  const maxRounds = 3;
+  const maxRounds = 2; // SPEED: one big round + at most one top-up (was 3 sequential rounds)
   while (rounds < maxRounds && available.length < count) {
     rounds++;
     const prompt = [
-      `Generate ${poolSize} business name ideas.`,
+      `Generate ${rounds === 1 ? poolSize : Math.min(Math.max((count - available.length) * 3, 12), 48)} business name ideas.`,
       keywords ? `Keywords: ${keywords}.` : "",
       b.description ? `Business: ${b.description}` : "",
       `Style: ${style}.`,
@@ -122,7 +122,7 @@ export async function onRequestPost({ request, env }) {
       avoid.size ? `Do NOT repeat any of these already-shown names: ${[...avoid].slice(0, 60).join(", ")}.` : "",
       `CRITICAL — domain reality: almost every real English word, and most obvious two-word compounds (X + hub/ly/nest/pro), already has its .com registered. Favour COINED names: invented roots, blended fragments of the keywords, unexpected vowel patterns, respellings — names that sound like real brands but are not dictionary entries. Generic descriptive names will be discarded.`,
       `Rules: pronounceable on first reading, easy to spell after hearing once, no hyphens, no numbers, no lazy filler suffixes. Every name different.`,
-      `Reply with ONLY a JSON array of objects: [{"name":"...","feedback":"one short sentence on why it works"}]`,
+      `Reply with ONLY a JSON array of objects: [{"name":"...","feedback":"max 6 words on why it works"}]`,
     ].filter(Boolean).join("\n");
     let batch = [];
     try { batch = await callModel(provider, model, system, prompt, temperature); }

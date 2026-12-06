@@ -49,7 +49,7 @@ async function checkDomain(domain){
   const tld=domain.split('.').pop();
   if(tld==='com'||tld==='net'){
     try{
-      const res=await fetch('https://rdap.verisign.com/'+tld+'/v1/domain/'+domain,{signal:AbortSignal.timeout(6000)});
+      const res=await fetch('https://rdap.verisign.com/'+tld+'/v1/domain/'+domain,{signal:AbortSignal.timeout(3500)});
       if(res.status===404)return{status:'avail',label:'● Likely available'};
       if(res.ok)return{status:'taken',label:'● Registered'};
     }catch(e){/* fall through to unknown */}

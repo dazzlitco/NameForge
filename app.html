@@ -87,7 +87,7 @@
   </div></div>
 </footer>
 
-<script src="generator.js"></script>
+<script src="generator.js?v=42"></script>
 <script>
 let style='auto', randomness='medium', seen=new Set(), disliked=[];
 let saved=JSON.parse(localStorage.getItem('nf_saved')||'[]');
@@ -147,7 +147,7 @@ async function generate(reset){
     if(seen.has(n.toLowerCase())||disliked.includes(n.toLowerCase()))continue;
     seen.add(n.toLowerCase()); out.push({name:n,tlds});
   }
-  await new Promise(r=>setTimeout(r,650));
+  await new Promise(r=>setTimeout(r,150));
   progressDone(); render(out);
   document.getElementById('empty').style.display='none';
   document.getElementById('morebtn').style.display='inline-block';
