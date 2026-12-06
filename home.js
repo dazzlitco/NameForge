@@ -147,6 +147,8 @@ $$('#fonts .chip').forEach(c=>c.onclick=()=>{
     document.getElementById('why-generic-chars').textContent=(generic.length+4)+' characters';
     const gDom=document.getElementById('why-generic-dom'); gDom.textContent='checking…';
     document.getElementById('why-generic-bar').style.width='100%';
+    const variants=['Quality'+cap(kw)+'Shop', cap(kw)+'DeliveryFast', 'The'+cap(kw)+'Company', 'Best'+cap(kw)+'Online'];
+    document.getElementById('why-variants').innerHTML=variants.map(v=>`<span>${v}.com</span>`).join('');
     const list=document.getElementById('why-list');
     list.innerHTML='<p class="why-hint">Coined alternatives, checking the registry…</p>';
     NameEngine.checkDomain(generic.toLowerCase()+'.com').then(r=>{
@@ -172,6 +174,7 @@ $$('#fonts .chip').forEach(c=>c.onclick=()=>{
     });
     const avg=out.length?totalChars/out.length:10;
     document.getElementById('why-branded-bar').style.width=Math.max(14,Math.round(avg/(generic.length+4)*100))+'%';
+    document.getElementById('why-verdict').textContent=`${generic.length+4} characters → ${Math.round(avg)} on average. Same standard registration price — a fraction of the length, all of the brand.`;
   }
   go.onclick=shrink;
   const wio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){shrink();wio.disconnect()}}),{threshold:.3});

@@ -168,3 +168,21 @@
 .bub.b8{width:74px;height:74px;bottom:-4px;left:36%;animation-delay:2.9s}
 .bub.b9{width:106px;height:106px;bottom:-8px;right:27%;animation-delay:1.5s;font-size:19px}
 @media(max-width:900px){.why-top{grid-template-columns:1fr}.why-copy h2{text-align:center}.why-copy p{margin-left:auto;margin-right:auto}.bubbles{height:460px;transform:scale(.86);margin-top:-16px}}
+
+/* WHY widget v2 — balanced versus layout */
+section[id]{scroll-margin-top:86px}
+.why-widget{padding:28px 28px 22px}
+.why-cols{position:relative;grid-template-columns:1fr 1fr;gap:26px}
+.why-card{display:flex;flex-direction:column}
+.why-card .why-list{min-height:196px}
+.vs-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#FF6B4A;color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(255,107,74,.45);z-index:4;border:3px solid #fff;animation:nudge 1.8s ease-in-out infinite}
+.why-arrow{display:none}
+.why-variants{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 14px}
+.why-variants span{font-size:13px;font-weight:600;color:#8A849E;background:#F1EFF8;border:1px dashed #CFC9E4;border-radius:999px;padding:5px 11px;text-decoration:line-through;text-decoration-color:rgba(179,38,30,.55);text-decoration-thickness:1.5px}
+.why-ticks{list-style:none;margin:auto 0 0;padding:14px 0 0;border-top:1px dashed #E5E0F5}
+.why-ticks li{font-size:14.5px;color:#3E3852;padding:4px 0 4px 26px;position:relative;line-height:1.45}
+.why-ticks li::before{position:absolute;left:0;top:4px;font-weight:800}
+.why-ticks.bad li::before{content:"✕";color:#B3261E}
+.why-ticks.good li::before{content:"✓";color:#17B978}
+.why-verdict{margin-top:22px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;color:#17131F;background:linear-gradient(90deg,#F5F1FF,#FFF1EA);border:1px solid #E5E0F5;border-radius:14px;padding:15px 18px}
+@media(max-width:860px){.vs-badge{transform:translate(-50%,-50%) rotate(90deg)}}
