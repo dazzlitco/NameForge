@@ -68,10 +68,23 @@ chipGroup('styles',v=>style=v); chipGroup('rand',v=>randomness=v);
 document.getElementById('maxlen').oninput=e=>{document.getElementById('lenval').textContent=e.target.value==0?'None':e.target.value+' letters'};
 function updateSavedCount(){document.getElementById('savedcount').textContent=saved.length}
 function keywords(){return document.getElementById('kw').value.toLowerCase().split(/[,\s]+/).map(s=>s.trim()).filter(Boolean)}
-function generate(reset){
+let aiMode=null; // null=unknown, true=AI backend live, false=local fallback
+async function generate(reset){
   const kws=keywords(); const excl=document.getElementById('exclude').value.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
   const maxlen=+document.getElementById('maxlen').value;
   const tlds=[...document.querySelectorAll('#tlds input:checked')].map(i=>i.value);
+  // 1) Try the AI backend first (Cloudflare Pages Function /api/generate)
+  if(aiMode!==false){
+    try{
+      const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keywords:kws,description:document.getElementById('desc').value,style,randomness,exclude:excl,maxLength:maxlen||0,count:24,liked:saved})});
+      if(r.ok){const d=await r.json(); if(d.names&&d.names.length){aiMode=true;
+        const out=d.names.filter(n=>!seen.has(n.name.toLowerCase())).map(n=>{seen.add(n.name.toLowerCase());return{name:n.name,tlds,feedback:n.feedback}});
+        render(out);document.getElementById('empty').style.display='none';document.getElementById('morebtn').style.display='inline-block';document.getElementById('rtitle').textContent='Your name ideas — AI generated';return;
+      }}
+      aiMode=false;
+    }catch(e){aiMode=false}
+  }
+  // 2) Local fallback (demo engine — used on GitHub Pages where no backend runs)
   // Learning: bias toward endings of saved names
   const favSuffix=saved.map(s=>s.slice(-2));
   const out=[]; let guard=0;
@@ -91,13 +104,13 @@ function generate(reset){
 }
 function render(list){
   const box=document.getElementById('results');
-  list.forEach(({name,tlds})=>{
+  list.forEach(({name,tlds,feedback})=>{
     const [c1,c2]=NameEngine.palette(name); const dom=name.toLowerCase().replace(/[^a-z0-9]/g,'');
     const el=document.createElement('div'); el.className='namecard';
     el.innerHTML=`<div class="logoprev" style="background:linear-gradient(135deg,${c1},${c2})"><span class="mark">${name.trim()[0].toUpperCase()}</span>${NameEngine.cap(name)}</div>
     <div class="nm">${NameEngine.cap(name)}</div>
     <div class="dom" data-dom="${dom}">${tlds.map(t=>`<div>${dom}.${t} — <b class="unknown">checking…</b></div>`).join('')}</div>
-    <div class="feedback"><b>AI feedback:</b> ${NameEngine.feedback(name)}</div>
+    <div class="feedback"><b>AI feedback:</b> ${feedback||NameEngine.feedback(name)}</div>
     <div class="actions">
       <button class="iconbtn save">${saved.includes(name)?'♥ Saved':'♡ Save'}</button>
       <button class="iconbtn dislike">✕ Dislike</button>
