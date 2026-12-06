@@ -1,49 +1,161 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zeonym — AI Business Name Generator</title><meta name="description" content="Zeonym generates short, brandable business names with AI. Check domain availability and preview a logo instantly.">
-<link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css"></head>
+<link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/zeonym-icon.svg" alt="Zeonym logo">Zeonym</a>
-<nav><a href="app.html">Name generator</a> &nbsp;·&nbsp; <a href="#domains">Domain search</a> &nbsp;·&nbsp; <a href="#how">How it works</a></nav>
+<nav><a href="#demo">Live demo</a> &nbsp;·&nbsp; <a href="#concepts">Concepts</a> &nbsp;·&nbsp; <a href="#how">How it works</a> &nbsp;·&nbsp; <a href="#styles">Styles</a> &nbsp;·&nbsp; <a href="#studio">Brand studio</a></nav>
 <a class="btn" href="app.html">Generate names</a></div></header>
 
-<section class="hero">
-<h1>Business Name Generator</h1>
-<p>Zeonym generates short, brandable business names with AI. Search for domain availability, and instantly preview a logo for your new business.</p>
-<form class="heroform" onsubmit="event.preventDefault();location.href='app.html?keywords='+encodeURIComponent(document.getElementById('hero-kw').value)">
-<input id="hero-kw" placeholder="Enter keywords, e.g. coffee delivery" required>
-<button class="btn" type="submit">Generate</button></form>
-<p style="font-size:14px;margin-top:16px">Free · No account needed · Save names and the generator learns your taste</p>
+<!-- 1 · HERO -->
+<section class="hero2">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="hero-grid">
+    <div class="hero-copy rv">
+      <span class="eyebrow">AI BUSINESS NAME GENERATOR</span>
+      <h1>Names that<br>become <span class="grad-text">brands.</span></h1>
+      <p>Describe your idea. Zeonym invents short, brandable names, checks every one against the live domain registry, and previews a logo for each — before you fall in love with a name you can't own.</p>
+      <form class="heroform" onsubmit="event.preventDefault();location.href='app.html?keywords='+encodeURIComponent(document.getElementById('hero-kw').value)">
+        <input id="hero-kw" placeholder="Enter keywords, e.g. coffee delivery" required>
+        <button class="btn" type="submit">Generate</button>
+      </form>
+      <p class="micro">Free · No account needed · Taken names are filtered out, not shown</p>
+    </div>
+    <div class="stage rv">
+      <div class="stage-card">
+        <img class="stage-icon" src="brand/zeonym-icon.svg" alt="Zeonym mark">
+        <div class="stage-word">Zeonym</div>
+        <div class="stage-tag">Name it. Brand it.</div>
+      </div>
+      <div class="float-chip fc1"><b>Novaric</b><span class="ok">● .com available</span></div>
+      <div class="float-chip fc2"><b>Kovano</b><span class="ok">● .com available</span></div>
+      <div class="float-chip fc3"><b>Mintly</b><span class="heart">♥ saved — learning your taste</span></div>
+      <div class="float-chip fc4"><b>Zephyr Labs</b><span class="ok">● .com available</span></div>
+      <div class="float-chip fc5"><b>Brandlet</b><span class="taken">● taken — filtered out</span></div>
+    </div>
+  </div>
+  <svg class="ribbon" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,55 C240,15 420,85 720,50 C1020,15 1200,80 1440,40" fill="none" stroke="#FF6B4A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0,65 C260,30 460,95 740,60 C1020,28 1220,88 1440,52" fill="none" stroke="#7A5CFF" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+  </svg>
 </section>
 
+<!-- 2 · LIVE DEMO -->
+<section class="section dark-sec" id="demo">
+  <div class="sec-inner">
+    <h2 class="rv">Try it — right here</h2>
+    <p class="sub rv">This is the real generator, not a screenshot. Type keywords, pick a style, and watch available names land.</p>
+    <div class="demo-bar rv">
+      <input id="demo-kw" placeholder="Keywords — try: coffee, delivery, fast" value="coffee, delivery">
+      <div class="chips" id="demo-styles">
+        <button class="chip on" data-v="auto">Auto</button>
+        <button class="chip" data-v="brandable">Brandable</button>
+        <button class="chip" data-v="evocative">Evocative</button>
+        <button class="chip" data-v="compound">Compound</button>
+        <button class="chip" data-v="alternate">Alternate spelling</button>
+        <button class="chip" data-v="nonenglish">Non-English</button>
+      </div>
+      <button class="btn coral" id="demo-go">Generate names</button>
+    </div>
+    <p class="demo-status" id="demo-status">Live on this page — results checked against the Verisign registry.</p>
+    <div class="results demo-results" id="demo-results"></div>
+    <div style="text-align:center;margin-top:26px"><a class="btn outline light" href="app.html">Open the full generator — all 9 styles, exclusions, saved-name learning →</a></div>
+  </div>
+</section>
+
+<!-- 3 · CONCEPTS GALLERY -->
+<section class="section" id="concepts" style="max-width:none;padding-left:0;padding-right:0">
+  <h2 class="rv">From a name to a brand</h2>
+  <p class="sub rv">A name is the first fold. These concept boards show where a Zeonym name goes next — logo, colours, packaging, signage.</p>
+  <div class="marquee rv"><div class="track" id="track">
+    <figure class="gcard"><img data-asset="concept-coffee" alt="Brewlio coffee brand identity board"><figcaption><b>Brewlio</b> — coffee, named &amp; branded</figcaption></figure>
+    <figure class="gcard"><img data-asset="concept-fintech" alt="Novapay fintech brand identity board"><figcaption><b>Novapay</b> — fintech, named &amp; branded</figcaption></figure>
+    <figure class="gcard"><img data-asset="concept-fitness" alt="PulseFit fitness brand identity board"><figcaption><b>PulseFit</b> — fitness, named &amp; branded</figcaption></figure>
+    <figure class="gcard"><img data-asset="concept-beauty" alt="Lumera beauty brand identity board"><figcaption><b>Lumera</b> — beauty, named &amp; branded</figcaption></figure>
+  </div></div>
+  <p class="sub rv" style="margin-top:18px;font-size:14px">Concept boards created with Zeonym's identity system — the direction the platform grows into: names first, full brand identity next.</p>
+</section>
+
+<!-- 4 · HOW IT WORKS -->
 <section class="section" id="how">
-<h2>Generate more original ideas, in three steps</h2><p class="sub">The same flow as Namelix: describe it, steer the style, shortlist what you love.</p>
-<div class="grid3">
-<div class="card"><div class="icon">⌨️</div><h3>1. Add keywords + description</h3><p>Enter keywords related to your idea and a one-sentence description of your business or product.</p></div>
-<div class="card"><div class="icon">🎛️</div><h3>2. Pick style &amp; randomness</h3><p>Brandable, evocative, compound, alternate spelling, non-English, real words or a short phrase — with low, medium or high randomness, exclusions and a max length.</p></div>
-<div class="card"><div class="icon">♥</div><h3>3. Save, check, preview</h3><p>Save the names you like and recommendations improve. Every name comes with a domain check, AI feedback, a trademark screen link and an instant logo preview.</p></div>
+  <h2 class="rv">Three folds to a name</h2>
+  <p class="sub rv">The ribbon folds three times: describe, steer, shortlist.</p>
+  <div class="grid3">
+    <div class="card step rv">
+      <svg class="step-anim" viewBox="0 0 64 64"><rect x="6" y="16" width="52" height="34" rx="6" fill="none" stroke="#6C4CF1" stroke-width="3"/><circle class="dot d1" cx="18" cy="33" r="3.5" fill="#FF6B4A"/><circle class="dot d2" cx="30" cy="33" r="3.5" fill="#6C4CF1"/><circle class="dot d3" cx="42" cy="33" r="3.5" fill="#17B978"/></svg>
+      <h3>1. Describe it</h3><p>Keywords plus one sentence about your business. That's all the brief Zeonym needs.</p>
+    </div>
+    <div class="card step rv">
+      <svg class="step-anim" viewBox="0 0 64 64"><line x1="10" y1="22" x2="54" y2="22" stroke="#ddd6fe" stroke-width="4" stroke-linecap="round"/><line x1="10" y1="42" x2="54" y2="42" stroke="#ddd6fe" stroke-width="4" stroke-linecap="round"/><circle class="knob k1" cx="24" cy="22" r="6" fill="#6C4CF1"/><circle class="knob k2" cx="42" cy="42" r="6" fill="#FF6B4A"/></svg>
+      <h3>2. Steer the style</h3><p>Nine naming styles, three randomness levels, exclusions and a length cap — you direct, the AI invents.</p>
+    </div>
+    <div class="card step rv">
+      <svg class="step-anim" viewBox="0 0 64 64"><path class="heartp" d="M32 52 C10 36 8 22 17 15 C24 10 32 15 32 22 C32 15 40 10 47 15 C56 22 54 36 32 52Z" fill="#FF6B4A"/></svg>
+      <h3>3. Save what you love</h3><p>Every name arrives with a live domain check and a logo preview. Save favourites and the next batch leans into your taste.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · STYLE EXPLORER -->
+<section class="section" id="styles" style="background:#F4F2FA;max-width:none"><div class="sec-inner">
+  <h2 class="rv">Nine ways to name</h2>
+  <p class="sub rv">Tap a style — fresh examples generate on the spot.</p>
+  <div class="chips style-tabs rv" id="style-tabs"></div>
+  <p class="style-desc rv" id="style-desc"></p>
+  <div class="results demo-results" id="style-results"></div>
+  <div style="text-align:center;margin-top:24px"><a class="btn dark" href="app.html">Try this style in the generator →</a></div>
 </div></section>
 
-<section class="section" style="background:#F4F2FA;max-width:none"><div style="max-width:1180px;margin:auto">
-<h2>Every naming style Namelix offers</h2><p class="sub">All nine, working in the generator — not just listed.</p>
-<div class="styles">
-<span class="pill">Auto</span><span class="pill">Brandable — like Google, Rolex</span><span class="pill">Evocative — like RedBull, Forever21</span><span class="pill">Short phrase — like Dollar Shave Club</span><span class="pill">Compound words — like FedEx, Microsoft</span><span class="pill">Alternate spelling — like Lyft, Fiverr</span><span class="pill">Non-English words — like Toyota, Audi</span><span class="pill">Real words — like Apple, Amazon</span>
-</div></div></section>
-
-<section class="section" id="domains">
-<h2>Domain search</h2><p class="sub">Check a name across extensions. .com and .net are checked live against the Verisign registry (RDAP) — available means no registry record was found, always confirm at the registrar.</p>
-<form class="heroform" style="border:1.5px solid #ddd6fe;margin:auto" onsubmit="event.preventDefault();checkNames()">
-<input id="dom-input" placeholder="e.g. brightnest" required><button class="btn" type="submit">Search domains</button></form>
-<div id="dom-results" style="max-width:640px;margin:22px auto 0"></div>
+<!-- 6 · BRAND STUDIO -->
+<section class="section" id="studio">
+  <h2 class="rv">Brand studio — a first look</h2>
+  <p class="sub rv">Names are step one. Restyle this sample brand live: pick a palette and a typeface, watch the identity follow.</p>
+  <div class="studio rv">
+    <div class="studio-controls">
+      <h4>Palette</h4>
+      <div id="palettes"></div>
+      <h4>Typeface</h4>
+      <div class="chips" id="fonts">
+        <button class="chip on" data-f="'Space Grotesk',sans-serif">Space Grotesk</button>
+        <button class="chip" data-f="'Inter',sans-serif">Inter</button>
+        <button class="chip" data-f="Georgia,serif">Serif</button>
+        <button class="chip" data-f="ui-monospace,Menlo,monospace">Mono</button>
+      </div>
+      <p class="studio-note">Full identity kits — logo files, colour system, brand book — are the next thing Zeonym grows into.</p>
+    </div>
+    <div class="studio-stage">
+      <div class="brand-card" id="brand-card">
+        <div class="bc-logo"><span class="bc-mark" id="bc-mark">N</span><span class="bc-name" id="bc-name">Novaric</span></div>
+        <p class="bc-tag" id="bc-tag">Payments, at the speed of thought.</p>
+        <div class="bc-swatches" id="bc-swatches"></div>
+        <div class="bc-pattern" id="bc-pattern"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section"><h2>Ready to name your business?</h2><p class="sub">Generate your first batch in seconds.</p>
-<div style="text-align:center"><a class="btn dark" href="app.html" style="font-size:17px;padding:15px 30px">Open the generator →</a></div></section>
+<!-- DOMAIN CHECKER -->
+<section class="section" id="domains" style="background:#F4F2FA;max-width:none"><div class="sec-inner">
+  <h2 class="rv">Domain search</h2>
+  <p class="sub rv">Check a name across extensions. .com and .net are checked live against the Verisign registry — available means no registry record was found; always confirm at the registrar.</p>
+  <form class="heroform rv" style="border:1.5px solid #ddd6fe;margin:auto" onsubmit="event.preventDefault();checkNames()">
+    <input id="dom-input" placeholder="e.g. brightnest" required><button class="btn" type="submit">Search domains</button>
+  </form>
+  <div id="dom-results" style="max-width:640px;margin:22px auto 0"></div>
+</div></section>
+
+<section class="section cta-sec">
+  <h2 class="rv">Ready to name your business?</h2>
+  <p class="sub rv">Your first batch takes seconds — and every name in it can actually be yours.</p>
+  <div style="text-align:center"><a class="btn dark" href="app.html" style="font-size:17px;padding:15px 30px">Open the generator →</a></div>
+</section>
 
 <footer><b style="color:#fff">Zeonym</b> — names that become brands.<br>
 Domain checks via Verisign RDAP · Trademark screen links to USPTO — a quick first check, not legal clearance.<br>
 Built as an original implementation of the Namelix flow. Not affiliated with Namelix / Brandmark.</footer>
 
 <script src="generator.js"></script>
+<script src="assets-data.js"></script>
+<script src="home.js"></script>
 <script>
 async function checkNames(){
   const base=document.getElementById('dom-input').value.toLowerCase().replace(/[^a-z0-9]/g,'');
