@@ -2,13 +2,17 @@
 // Runs on Cloudflare Pages Functions. Keys are Cloudflare env secrets, never in the repo.
 //
 // Provider selection:
-//   AI_PROVIDER env forces one of: openrouter | openai | anthropic | gemini | deepseek
+//   AI_PROVIDER env forces one of: openrouter | openai | anthropic | gemini |
+//     deepseek | mistral | qwen | xai | llama
 //   Otherwise the first available key wins, in that same order.
-//   AI_MODEL env sets the model for any provider (use that provider's model slug).
+//   AI_MODEL env sets the model for any provider (use that provider's model slug);
+//   every default model below is only a starting point — override it freely.
 //
 // Keys (set whichever you use):
 //   OPENROUTER_API_KEY — one key, all models (user's chosen default, 2026-12-06)
 //   OPENAI_API_KEY / ANTHROPIC_API_KEY / GEMINI_API_KEY / DEEPSEEK_API_KEY
+//   MISTRAL_API_KEY / QWEN_API_KEY (Alibaba DashScope) / XAI_API_KEY (Grok)
+//   GROQ_API_KEY or LLAMA_API_KEY — Llama is open-weight, served via Groq
 //
 // Body: {keywords:[], description, style, randomness, exclude:[], maxLength, count, liked:[]}
 // Returns {names:[{name, feedback}], source:"ai", provider, model}
@@ -29,11 +33,19 @@ const PROVIDERS = {
   gemini:     { keyEnv: "GEMINI_API_KEY",     url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", format: "openai", defModel: "gemini-2.0-flash" },
   deepseek:   { keyEnv: "DEEPSEEK_API_KEY",   url: "https://api.deepseek.com/chat/completions",     format: "openai", defModel: "deepseek-chat" },
   anthropic:  { keyEnv: "ANTHROPIC_API_KEY",  url: "https://api.anthropic.com/v1/messages",         format: "anthropic", defModel: "claude-3-5-haiku-latest" },
+  mistral:    { keyEnv: "MISTRAL_API_KEY",    url: "https://api.mistral.ai/v1/chat/completions",    format: "openai", defModel: "mistral-small-latest" },
+  qwen:       { keyEnv: "QWEN_API_KEY",       url: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions", format: "openai", defModel: "qwen-plus" },
+  xai:        { keyEnv: "XAI_API_KEY",        url: "https://api.x.ai/v1/chat/completions",          format: "openai", defModel: "grok-3-mini" },
+  llama:      { keyEnvs: ["GROQ_API_KEY", "LLAMA_API_KEY"], url: "https://api.groq.com/openai/v1/chat/completions", format: "openai", defModel: "llama-3.3-70b-versatile" },
 };
+function keyOf(env, p) {
+  for (const k of p.keyEnvs || [p.keyEnv]) if (env[k]) return env[k];
+  return null;
+}
 function pickProvider(env) {
   const forced = (env.AI_PROVIDER || "").toLowerCase();
-  if (forced && PROVIDERS[forced] && env[PROVIDERS[forced].keyEnv]) return { name: forced, ...PROVIDERS[forced], key: env[PROVIDERS[forced].keyEnv] };
-  for (const [name, p] of Object.entries(PROVIDERS)) if (env[p.keyEnv]) return { name, ...p, key: env[p.keyEnv] };
+  if (forced && PROVIDERS[forced]) { const key = keyOf(env, PROVIDERS[forced]); if (key) return { name: forced, ...PROVIDERS[forced], key }; }
+  for (const [name, p] of Object.entries(PROVIDERS)) { const key = keyOf(env, p); if (key) return { name, ...p, key }; }
   return null;
 }
 export async function onRequestPost({ request, env }) {

@@ -21,6 +21,7 @@ Last updated: 2026-12-06 08:47 PST
 - Verified end-to-end by Muse: /api/generate returns real AI names via OpenRouter (source:"ai"), two styles + liked-names learning tested; /api/domain works. App is fully functional; local demo engine is now only an unreachable-API fallback.
 - GitHub Pages preview (dazzlitco.github.io/NameForge) still runs the demo engine — Cloudflare is the live one.
 - Model can be switched anytime via AI_MODEL in Cloudflare (no code change).
+- Providers supported (R-009): 9 — openrouter, openai, anthropic, gemini, deepseek, mistral, qwen, xai (Grok), llama (via Groq, GROQ_API_KEY/LLAMA_API_KEY). To use a direct provider: add its key in Cloudflare Production env + set AI_PROVIDER to its name + AI_MODEL to a model slug, then redeploy.
 
 ## Not yet done / open
 - Final brand name + domain — user's decision. When chosen: rebrand, then optionally move from GitHub Pages to Cloudflare Pages + custom domain.
