@@ -57,3 +57,6 @@ User raised scaling the platform later into a **brand identity generator** (name
 
 ### Correction 2 (2026-12-06, R-017)
 **Branderix is OUT.** User flagged, Muse verified: **brandix.ai is a live direct competitor** — "AI brand naming with live domain checks", essentially this platform's exact pitch, under a near-identical name (Brandix vs Branderix). brandeonix.com is also an operating Amazon agency (Austin, TX). The whole Brand- + -ix/-onix space is crowded. **Zeonym is now the sole leader.** Deep re-screen (2026-12-06) of the remaining shortlist — Zeonym, Namovation, NameSpun, Namorex: no exact-name company/product/trademark conflicts found. Competitor spotted for the project file: brandix.ai (availability-first AI naming), plus Naam and namemy.app in the same niche.
+
+### Correction 3 (2026-12-06, R-018)
+**Namorex is OUT.** User flagged, Muse verified both: (1) **Nalorex® 50mg** is Bristol-Myers Squibb's naltrexone brand (opioid/alcohol dependence treatment, drugs.com international database) — Namorex is one letter off a pharma trademark with the worst possible association for a brand tool; (2) **namorax.com** is a live forex trading platform — a one-letter sound-neighbour in finance. Remaining shortlist: **Zeonym, Namovation, NameSpun** — all re-screened clean.
