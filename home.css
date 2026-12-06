@@ -153,9 +153,10 @@
 .bubbles .r2{width:430px;height:430px;border-color:rgba(108,76,241,.10)}
 .bubbles .r3{width:540px;height:540px;border-color:rgba(108,76,241,.07)}
 .bub{position:absolute;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(30,41,82,.13);font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;text-align:center;animation:floaty 7s ease-in-out infinite;transition:transform .3s ease;cursor:default;padding:8px}
-.bub:hover{transform:scale(1.1);z-index:6}
-.bub.center{width:196px;height:196px;left:50%;top:50%;transform:translate(-50%,-50%);animation:hover 8s ease-in-out infinite;z-index:3}
-.bub.center:hover{transform:translate(-50%,-50%) scale(1.05)}
+.bub:hover{animation:none;transform:scale(1.12);z-index:6}
+.bub.center{width:196px;height:196px;left:50%;top:50%;transform:translate(-50%,-50%);animation:hoverC 8s ease-in-out infinite;z-index:3}
+.bub.center:hover{animation:none;transform:translate(-50%,-50%) scale(1.06)}
+@keyframes hoverC{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-57%)}}
 .lg-google{font-size:44px;font-weight:700;letter-spacing:-2px;font-family:'Space Grotesk',sans-serif}
 .lg-google i{font-style:normal}
 .bub.b1{width:118px;height:118px;top:-6px;left:54%;animation-delay:.3s;font-size:16px}
