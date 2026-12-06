@@ -48,3 +48,6 @@ Muse shortlist: **Zeonym** (6 letters, "-onym" = Greek name-root: synonym/antony
 
 ### Round 3 addendum (2026-12-06, R-014)
 User clarified "Think&Brand" = **ThinkandBrand.com**. Verified via Verisign RDAP: **thinkandbrand.com AVAILABLE (404)**. No company using the exact name "Think and Brand" found; the think+brand phrase space is crowded with agencies (thinkbrand.me, brandTHINK, thinkB) — the phrase is descriptive, so it would be a weak trademark. Corrected Round 3 tally: 57 domains checked in total, **56 available, only biznames.com registered**.
+
+### Scope note (2026-12-06, R-015)
+User raised scaling the platform later into a **brand identity generator** (names + logos + identity). That changes the naming lens: "Nam-/Name-" names lock the brand to naming only; "Brand-" names and coined abstract names scale. Re-ranked for that scope: **Brandenza** #1 (brand-explicit, premium, covers identity fully), **Zeonym** #2 (coined/abstract — stretches anywhere, -onym only hints at names), Branderix #3 (brand-explicit but playful). Re-verified available 2026-12-06: brandenza.com, branderix.com, brandizable.com, zeonym.com, namovation.com (all RDAP 404). Alternative model noted: Namelix itself stays name-only under parent Brandmark — two brands is also a valid path, but one broad brand avoids a later rebrand.
