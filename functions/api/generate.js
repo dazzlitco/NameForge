@@ -96,12 +96,14 @@ export async function onRequestPost({ request, env }) {
   try { b = await request.json(); } catch { return Response.json({ error: "bad json" }, { status: 400 }); }
   const model = env.AI_MODEL || provider.defModel;
   const count = Math.min(Math.max(b.count || 24, 6), 48);
-  const keywords = (b.keywords || []).slice(0, 8).join(", ");
+  const asArr = v => Array.isArray(v) ? v : (v == null ? [] : [v]); // tolerate scalar shapes — a string keywords crashed .join with an uncaught TypeError (CF 1101)
+  const likedArr = asArr(b.liked), avoidArr = asArr(b.avoid);
+  const keywords = asArr(b.keywords).slice(0, 8).join(", ");
   const style = STYLE_GUIDE[b.style] || STYLE_GUIDE.auto;
   const randomness = { low: "Stay close to the keywords — direct and relevant.", medium: "Balance relevance with creativity.", high: "Be highly creative and abstract — surprising, startup-style names." }[b.randomness] || "";
   const temperature = b.randomness === "high" ? 1.15 : b.randomness === "low" ? 0.55 : 0.9;
-  const excl = (b.exclude || []).map(e => String(e).toLowerCase());
-  const avoid = new Set([...(b.avoid || []), ...(b.liked || [])].map(s => String(s).toLowerCase()));
+  const excl = asArr(b.exclude).map(e => String(e).toLowerCase());
+  const avoid = new Set([...avoidArr, ...likedArr].map(s => String(s).toLowerCase()));
   const system = "You are a world-class brand naming expert, the kind of engine behind Namelix. You invent short, brandable, original business names that a founder could actually register and build a brand on.";
   const poolSize = Math.min(count * 2, 48);
   const seen = new Set();
@@ -118,7 +120,7 @@ export async function onRequestPost({ request, env }) {
       randomness,
       b.maxLength ? `Each name must be at most ${b.maxLength} letters (excluding spaces).` : "Prefer names of 5-10 letters.",
       excl.length ? `Never use these words, prefixes or suffixes: ${excl.join(", ")}.` : "",
-      (b.liked || []).length ? `The user liked these names — generate more in a similar spirit, but not copies: ${b.liked.join(", ")}.` : "",
+      likedArr.length ? `The user liked these names — generate more in a similar spirit, but not copies: ${likedArr.join(", ")}.` : "",
       avoid.size ? `Do NOT repeat any of these already-shown names: ${[...avoid].slice(0, 60).join(", ")}.` : "",
       `CRITICAL — domain reality: almost every real English word, and most obvious two-word compounds (X + hub/ly/nest/pro), already has its .com registered. Favour COINED names: invented roots, blended fragments of the keywords, unexpected vowel patterns, respellings — names that sound like real brands but are not dictionary entries. Generic descriptive names will be discarded.`,
       `Rules: pronounceable on first reading, easy to spell after hearing once, no hyphens, no numbers, no lazy filler suffixes. Every name different.`,
