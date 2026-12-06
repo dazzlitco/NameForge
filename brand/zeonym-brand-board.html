@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeonym — Brand Board v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; color:#17131F; background:#F4F2FA; }
+  .wrap { max-width:1060px; margin:0 auto; padding:48px 24px 80px; }
+  h1,h2 { font-family:'Space Grotesk',sans-serif; }
+  h2 { font-size:22px; margin:56px 0 18px; }
+  .card { background:#fff; border-radius:20px; padding:36px; box-shadow:0 6px 30px rgba(23,19,31,.06); }
+  .hero { background:linear-gradient(135deg,#7A5CFF,#4A2BC0); color:#fff; border-radius:24px; padding:48px; display:flex; align-items:center; gap:36px; flex-wrap:wrap; }
+  .hero h1 { font-size:52px; letter-spacing:-1px; }
+  .hero p { opacity:.85; max-width:420px; line-height:1.55; margin-top:10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; }
+  .swatch { border-radius:16px; padding:18px; min-height:118px; display:flex; flex-direction:column; justify-content:flex-end; color:#fff; font-size:13px; }
+  .swatch b { font-size:14px; }
+  .swatch span { opacity:.85; font-family:ui-monospace,monospace; }
+  .swatch.light { color:#17131F; border:1px solid #E6E1F5; }
+  .row { display:flex; gap:18px; flex-wrap:wrap; }
+  .concept { flex:1; min-width:220px; text-align:center; }
+  .concept .box { background:#F4F2FA; border-radius:16px; padding:28px; }
+  .concept p { font-size:13.5px; color:#5C5670; margin-top:12px; line-height:1.5; }
+  .concept .tag { display:inline-block; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#6C4CF1; margin-top:8px; }
+  .dark { background:#17131F; border-radius:16px; padding:28px; display:flex; align-items:center; justify-content:center; }
+  .type-big { font-family:'Space Grotesk',sans-serif; font-size:40px; font-weight:700; line-height:1.15; }
+  .type-body { color:#5C5670; line-height:1.65; margin-top:10px; max-width:640px; }
+  .rules { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .rules div { background:#fff; border-radius:16px; padding:22px; font-size:14px; line-height:1.6; }
+  .rules b.do { color:#17B978; } .rules b.dont { color:#E5484D; }
+  .sizes { display:flex; align-items:flex-end; gap:26px; }
+  .sizes figure { text-align:center; font-size:12px; color:#5C5670; }
+  @media (max-width:640px){ .rules{grid-template-columns:1fr;} .hero h1{font-size:40px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <img src="zeonym-icon.svg" width="128" height="128" alt="Zeonym icon">
+    <div>
+      <h1>Zeonym</h1>
+      <p><b>Z</b> + <i>-onym</i>, the Greek root for <b>name</b>. The mark is one folded ribbon forming a Z — a name taking form. The coral dot is the Spark: the moment a name clicks.</p>
+    </div>
+  </div>
+
+  <h2>Logo concepts</h2>
+  <div class="row">
+    <div class="concept"><div class="box"><img src="zeonym-icon.svg" width="120" height="120" alt=""></div><span class="tag">Primary — recommended</span><p><b>Ribbon Z.</b> A continuous strip folding into a Z inside a violet squircle. Modern, app-ready, works from favicon to billboard.</p></div>
+    <div class="concept"><div class="box"><img src="concept-tag.svg" width="120" height="120" alt=""></div><span class="tag">Alternate A</span><p><b>Name-tag Z.</b> A literal name tag carrying the Z — the most direct "naming" metaphor. Friendly, retail-ready.</p></div>
+    <div class="concept"><div class="box"><img src="concept-ring.svg" width="120" height="120" alt=""></div><span class="tag">Alternate B</span><p><b>O-Ring.</b> The "o" of -onym as a ring around the Z, Spark dot on the orbit. Minimal, more corporate.</p></div>
+  </div>
+
+  <h2>Lockups</h2>
+  <div class="card"><img src="zeonym-logo-horizontal.svg" height="72" alt="Zeonym horizontal logo"></div>
+  <div class="dark" style="margin-top:14px;"><img src="zeonym-logo-horizontal-light.svg" height="72" alt="Zeonym logo on dark"></div>
+  <div class="row" style="margin-top:14px;">
+    <div class="concept"><div class="box"><img src="zeonym-icon-mono.svg" width="84" height="84" alt=""></div><p><b>Mono.</b> Single-colour ink version for print, stamps, watermarks.</p></div>
+    <div class="concept"><div class="box sizes" style="justify-content:center;">
+      <figure><img src="zeonym-icon.svg" width="64" height="64" alt=""><figcaption>64 px</figcaption></figure>
+      <figure><img src="zeonym-icon.svg" width="32" height="32" alt=""><figcaption>32 px</figcaption></figure>
+      <figure><img src="zeonym-icon.svg" width="16" height="16" alt=""><figcaption>16 px favicon</figcaption></figure>
+    </div><p><b>Scales cleanly</b> down to favicon size — the Z and Spark stay legible.</p></div>
+  </div>
+
+  <h2>Colour system</h2>
+  <div class="grid">
+    <div class="swatch" style="background:#6C4CF1"><b>Zeonym Violet</b><span>#6C4CF1</span>Primary</div>
+    <div class="swatch" style="background:#7A5CFF"><b>Violet Bright</b><span>#7A5CFF</span>Gradient start</div>
+    <div class="swatch" style="background:#4A2BC0"><b>Violet Deep</b><span>#4A2BC0</span>Gradient end · hover</div>
+    <div class="swatch" style="background:#FF6B4A"><b>Spark Coral</b><span>#FF6B4A</span>Accent — sparingly</div>
+    <div class="swatch" style="background:#17131F"><b>Zeonym Ink</b><span>#17131F</span>Text · dark surfaces</div>
+    <div class="swatch" style="background:#5C5670"><b>Slate</b><span>#5C5670</span>Secondary text</div>
+    <div class="swatch light" style="background:#F4F2FA"><b>Mist</b><span>#F4F2FA</span>Background tint</div>
+    <div class="swatch" style="background:#17B978"><b>Available Green</b><span>#17B978</span>".com available" states</div>
+  </div>
+  <p class="type-body">Gradient: 135°, Violet Bright → Violet Deep. Violet is the brand; coral is a spice, never a base.</p>
+
+  <h2>Typography</h2>
+  <div class="card">
+    <div class="type-big">Names that become brands.<br>Space Grotesk — display</div>
+    <p class="type-body">Inter — body &amp; UI. Confident, plain, a little playful. We talk about <i>names</i> and <i>brands</i>, never "solutions" or "synergy". The product proves itself by showing available names, not by promising magic.</p>
+  </div>
+
+  <h2>Rules</h2>
+  <div class="rules">
+    <div><b class="do">Do</b><br>Give the mark clear space (the height of the Z's top bar on all sides). Use the mono version for single-colour work. Let coral appear once per composition — the Spark.</div>
+    <div><b class="dont">Don't</b><br>Recolour the gradient, rotate or stretch the mark, move the Spark dot, add shadows, or set the wordmark in another typeface.</div>
+  </div>
+
+  <p class="type-body" style="margin-top:40px;">Zeonym Brand Board v1 · 2026-12-06 · SVG masters + BRAND.md live in the repo's <i>brand/</i> folder.</p>
+</div>
+</body>
+</html>
