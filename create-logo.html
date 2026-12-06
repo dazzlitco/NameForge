@@ -1,55 +1,91 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Logo Maker — Zeonym</title><meta name="description" content="Turn your Zeonym name into a logo: pick a palette, typeface and layout, then download production-ready SVG and PNG files.">
-<link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="pages.css"></head>
+<title>Logo Maker — Zeonym</title><meta name="description" content="Turn your Zeonym name into a logo: 36 icons, 12 palettes, 10 typefaces, custom colours, and production-ready SVG, PNG and favicon downloads. Free, no account.">
+<link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css?v=42"><link rel="stylesheet" href="pages.css?v=43">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&family=Montserrat:wght@600;800&family=Poppins:wght@600;700&family=Playfair+Display:wght@700;800&family=Bebas+Neue&family=Oswald:wght@600&family=Pacifico&display=swap" rel="stylesheet"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/zeonym-icon.svg" alt="Zeonym logo">Zeonym</a>
 <nav class="navlinks"><a href="app.html">Name Generator</a><a href="domain-search.html">Domain Search</a><a href="create-logo.html">Logo Maker</a></nav>
 <a class="btn" href="app.html">Generate names</a></div></header>
 
-<section class="page-hero"><span class="eyebrow">LOGO MAKER</span><h1>Your name, wearing a logo</h1><p>Type your brand name, steer the style, and download a real logo file — SVG for print and web, PNG for everything else. Free, no account.</p></section>
+<section class="page-hero"><span class="eyebrow">LOGO MAKER</span><h1>Your name, wearing a logo</h1><p>Pick an icon, steer the colours and type, and download production files — SVG, PNG at any size, even a favicon. Free, no account, everything runs in your browser.</p></section>
 
 <div class="lm-wrap">
   <div class="lm-panel">
     <h3>Brand name</h3>
     <input type="text" id="lm-name" value="Novaric" maxlength="24">
     <input type="text" id="lm-tag" value="Payments, at the speed of thought." maxlength="48" placeholder="Tagline (optional)">
+    <label class="lm-check"><input type="checkbox" id="lm-showtag" checked> Show tagline</label>
+
+    <h3>Icon</h3>
+    <input type="text" id="lm-iconsearch" placeholder="Search icons — try: leaf, rocket, coffee…">
+    <div class="icon-grid" id="lm-icons"></div>
+
     <h3>Palette</h3>
     <div id="lm-palettes"></div>
-    <h3>Typeface</h3>
-    <div class="chips" id="lm-fonts">
-      <button class="chip on" data-f="'Space Grotesk',sans-serif">Space Grotesk</button>
-      <button class="chip" data-f="'Inter',sans-serif">Inter</button>
-      <button class="chip" data-f="Georgia,serif">Serif</button>
-      <button class="chip" data-f="ui-monospace,Menlo,monospace">Mono</button>
+    <h3>Custom colours</h3>
+    <div class="color-row">
+      <label>Start <input type="color" id="lm-c1" value="#7A5CFF"></label>
+      <label>End <input type="color" id="lm-c2" value="#4A2BC0"></label>
+      <label>Accent <input type="color" id="lm-ca" value="#FF6B4A"></label>
     </div>
+
+    <h3>Typeface</h3>
+    <div class="chips" id="lm-fonts"></div>
+
     <h3>Layout</h3>
     <div class="chips" id="lm-layouts">
       <button class="chip on" data-l="row">Icon + name</button>
+      <button class="chip" data-l="rowrev">Name + icon</button>
       <button class="chip" data-l="stack">Stacked</button>
       <button class="chip" data-l="badge">Badge</button>
+      <button class="chip" data-l="wordmark">Wordmark only</button>
+      <button class="chip" data-l="markonly">Icon only</button>
     </div>
     <h3>Mark shape</h3>
     <div class="chips" id="lm-shapes">
       <button class="chip on" data-s="squircle">Squircle</button>
       <button class="chip" data-s="circle">Circle</button>
       <button class="chip" data-s="hex">Hexagon</button>
+      <button class="chip" data-s="square">Square</button>
+      <button class="chip" data-s="blob">Blob</button>
     </div>
     <h3>Background</h3>
     <div class="chips" id="lm-bgs">
       <button class="chip on" data-b="brand">Brand gradient</button>
       <button class="chip" data-b="ink">Ink</button>
       <button class="chip" data-b="light">Light</button>
+      <button class="chip" data-b="transparent">Transparent</button>
+    </div>
+
+    <h3>Fine-tune</h3>
+    <label class="lm-slider">Name size <input type="range" id="lm-namesize" min="70" max="130" value="100"></label>
+    <label class="lm-slider">Letter spacing <input type="range" id="lm-spacing" min="-2" max="10" value="-1"></label>
+    <label class="lm-slider">Icon size <input type="range" id="lm-iconsize" min="70" max="130" value="100"></label>
+
+    <div class="lm-panel-actions">
+      <button class="btn" id="lm-shuffle" type="button">🎲 Shuffle</button>
+      <button class="btn outline" id="lm-undo" type="button">↩ Undo</button>
+      <button class="btn dark" id="lm-save" type="button">♥ Save design</button>
     </div>
   </div>
   <div>
     <div class="lm-stage" id="lm-stage"></div>
     <div class="lm-actions">
       <button class="btn" id="lm-dl-svg" type="button">Download SVG</button>
+      <select id="lm-pngsize" class="lm-select" title="PNG width">
+        <option value="512">PNG · 512px</option>
+        <option value="1024" selected>PNG · 1024px</option>
+        <option value="2048">PNG · 2048px</option>
+      </select>
       <button class="btn dark" id="lm-dl-png" type="button">Download PNG</button>
-      <a class="btn outline" href="app.html">← Find more names</a>
+      <button class="btn outline" id="lm-dl-fav" type="button">Favicon + app icon</button>
+      <button class="btn outline" id="lm-copy-svg" type="button">Copy SVG code</button>
     </div>
-    <h3 style="font-family:'Space Grotesk',sans-serif;margin:30px 0 6px">Variations — click to load one</h3>
+    <h3 class="lm-h3">Variations — click to load one</h3>
     <div class="var-grid" id="lm-vars"></div>
+    <h3 class="lm-h3">Your saved designs</h3>
+    <div class="saved-grid" id="lm-saved"></div>
   </div>
 </div>
 
@@ -82,5 +118,5 @@
   </div></div>
 </footer>
 
-<script src="logo.js"></script>
+<script src="logo.js?v=43"></script>
 </body></html>
