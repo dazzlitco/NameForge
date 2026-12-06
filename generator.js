@@ -1,4 +1,4 @@
-// NameForge v1 — original naming engine (no Namelix code or data)
+// Zeonym — original naming engine (no Namelix code or data)
 // Strategies mirror the public Namelix flow: styles, randomness, exclusions, max length.
 const SUFFIXES=['ly','ify','hub','labs','wise','nest','loop','stack','forge','base','flow','sync','mind','path','wave','spot','grid','lane','port','deck','hq','io','ai','go','up','ster','ora','exa','iva','ora','zen','via','ora','ton','lix','ora','fy'];
 const PREFIXES=['get','try','use','go','my','hey','super','meta','neo','pro','all','one','true','blue','ever','hyper','ultra','smart','quick','bright'];
