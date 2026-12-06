@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zeonym — AI Business Name Generator</title><meta name="description" content="Zeonym generates short, brandable business names with AI. Check domain availability and preview a logo instantly.">
-<link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css?v=42"></head>
+<link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css?v=44"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/zeonym-icon.svg" alt="Zeonym logo">Zeonym</a>
 <nav><a href="#demo">Live demo</a> &nbsp;·&nbsp; <a href="#concepts">Concepts</a> &nbsp;·&nbsp; <a href="#how">How it works</a> &nbsp;·&nbsp; <a href="#styles">Styles</a> &nbsp;·&nbsp; <a href="#studio">Brand studio</a></nav>
@@ -71,18 +71,18 @@
       <p>That's why so many startups now choose a short, <b>branded</b> name: coined, unique, memorable — and affordable to own. Look at the pattern on the right: none of them describes what the company does. All of them became the brand.</p>
       <p class="why-cta-line">Now watch a generic name shrink into one:</p>
     </div>
-    <div class="bubbles rv" role="img" aria-label="Famous coined brand names arranged in bubbles: Google in the centre, surrounded by Spotify, Lyft, Trulia, Vimeo, Strikingly, Instagram, Zynga, Rovio and Airbnb">
+    <div class="bubbles rv" role="img" aria-label="Famous brand logos arranged in bubbles: Google in the centre, surrounded by Netflix, Alphabet, Roblox, Meta, Disney+, YouTube, DeepSeek, Spotify and Amazon">
       <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
       <div class="bub center"><span class="lg-google"><i style="color:#4285F4">G</i><i style="color:#EA4335">o</i><i style="color:#FBBC05">o</i><i style="color:#4285F4">g</i><i style="color:#34A853">l</i><i style="color:#EA4335">e</i></span></div>
-      <div class="bub b1"><span style="color:#1DB954;font-weight:800">● Spotify</span></div>
-      <div class="bub b2"><span style="color:#FF00BF;font-weight:900;font-style:italic">lyft</span></div>
-      <div class="bub b3"><span style="color:#00A862;font-weight:700">⌖ trulia</span></div>
-      <div class="bub b4"><span style="color:#1AB7EA;font-weight:800;font-style:italic">vimeo</span></div>
-      <div class="bub b5"><span style="color:#7048B6;font-weight:700;font-style:italic">strikingly</span></div>
-      <div class="bub b6"><span style="color:#E1306C;font-family:Georgia,serif;font-style:italic;font-weight:700">Instagram</span></div>
-      <div class="bub b7"><span style="color:#ED1C24;font-weight:900">zynga</span></div>
-      <div class="bub b8"><span style="color:#E31837;font-weight:900;font-size:15px">ROVIO</span></div>
-      <div class="bub b9"><span style="color:#FF5A5F;font-weight:800">airbnb</span></div>
+      <div class="bub b1"><img data-logo="netflix" alt="Netflix logo"></div>
+      <div class="bub b2"><img data-logo="alphabet" alt="Alphabet logo"></div>
+      <div class="bub b3"><img data-logo="roblox" alt="Roblox logo"></div>
+      <div class="bub b4"><img data-logo="meta" alt="Meta logo"></div>
+      <div class="bub b5"><img data-logo="disney" alt="Disney+ logo"></div>
+      <div class="bub b6"><img data-logo="youtube" alt="YouTube logo"></div>
+      <div class="bub b7"><img data-logo="deepseek" alt="DeepSeek logo"></div>
+      <div class="bub b8"><img data-logo="spotify" alt="Spotify logo"></div>
+      <div class="bub b9"><img data-logo="amazon" alt="Amazon logo"></div>
     </div>
   </div>
   <p class="why-caption rv">Coined names, not descriptions — the naming pattern behind the world's most valuable brands. All names and marks are trademarks of their respective owners, shown for illustration only.</p>
@@ -243,7 +243,8 @@
 
 <script src="generator.js?v=42"></script>
 <script src="assets-data.js"></script>
-<script src="home.js?v=42"></script>
+<script src="logos-data.js?v=44"></script>
+<script src="home.js?v=44"></script>
 <script>
 async function checkNames(){
   const base=document.getElementById('dom-input').value.toLowerCase().replace(/[^a-z0-9]/g,'');

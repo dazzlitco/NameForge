@@ -1,3 +1,5 @@
+/* bubble-cluster brand logos (user-supplied files) */
+if(window.LOGO_DATA){document.querySelectorAll('img[data-logo]').forEach(im=>{const d=window.LOGO_DATA[im.dataset.logo]; if(d) im.src=d;});}
 /* Zeonym homepage interactivity */
 (function(){
 "use strict";
