@@ -2,7 +2,7 @@
 Last updated: 2026-12-06 08:47 PST
 
 ## Current state
-- v1 BUILT, PUSHED and LIVE: repo https://github.com/dazzlitco/NameForge (public, main, commit 39b51b5, 7 files incl. README/STATUS/RECORD_REGISTER in root); live preview https://dazzlitco.github.io/NameForge/ verified 2026-12-06 (all pages 200, byte sizes match local).
+- v1 BUILT, PUSHED and LIVE: repo https://github.com/dazzlitco/NameForge (public, main); GitHub Pages preview https://dazzlitco.github.io/NameForge/ (demo engine only). REAL LIVE APP: https://nameforge-9xh.pages.dev/ on Cloudflare Pages with AI generation via OpenRouter (R-008).
 - Source at `~/workspace/namelix-site/` (no build step, static site).
 - Placeholder brand: **NameForge** — final brand name/domain is the user's to choose; do not treat NameForge as locked.
 - Original implementation of the Namelix flow — no Namelix code, copy, logo or proprietary model used.
@@ -16,10 +16,11 @@ Last updated: 2026-12-06 08:47 PST
 - Learning: saved names bias the endings of the next batch; disliked names are excluded.
 - Saved names view; domain search page section checking 7 extensions.
 
-## v2 AI backend (2026-12-06, R-006)
-- Built: `functions/api/generate.js` (LLM-powered generation, Namelix-style) + `functions/api/domain.js` (server-side RDAP batch). Frontend tries the API first, local engine is fallback only.
-- Multi-provider upgrade DONE (R-007): openrouter / openai / gemini / deepseek / anthropic, AI_PROVIDER + AI_MODEL env switches, all 5 routes mock-tested. Provider DECISION (user, 2026-12-06): OpenRouter primary.
-- BLOCKED on two user inputs: (1) an OpenRouter API key to set as Cloudflare env secret OPENROUTER_API_KEY — never in the repo; (2) deploy on Cloudflare Pages, because GitHub Pages cannot run backend Functions. Until then the live preview still runs the demo engine.
+## v2 AI backend — LIVE (2026-12-06, R-008)
+- Deployed on Cloudflare Pages: https://nameforge-9xh.pages.dev/ (user deployed; env: OPENROUTER_API_KEY secret, AI_PROVIDER=openrouter, AI_MODEL=openai/gpt-4o-mini).
+- Verified end-to-end by Muse: /api/generate returns real AI names via OpenRouter (source:"ai"), two styles + liked-names learning tested; /api/domain works. App is fully functional; local demo engine is now only an unreachable-API fallback.
+- GitHub Pages preview (dazzlitco.github.io/NameForge) still runs the demo engine — Cloudflare is the live one.
+- Model can be switched anytime via AI_MODEL in Cloudflare (no code change).
 
 ## Not yet done / open
 - Final brand name + domain — user's decision. When chosen: rebrand, then optionally move from GitHub Pages to Cloudflare Pages + custom domain.
