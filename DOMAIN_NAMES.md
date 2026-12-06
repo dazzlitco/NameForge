@@ -60,3 +60,6 @@ User raised scaling the platform later into a **brand identity generator** (name
 
 ### Correction 3 (2026-12-06, R-018)
 **Namorex is OUT.** User flagged, Muse verified both: (1) **Nalorex® 50mg** is Bristol-Myers Squibb's naltrexone brand (opioid/alcohol dependence treatment, drugs.com international database) — Namorex is one letter off a pharma trademark with the worst possible association for a brand tool; (2) **namorax.com** is a live forex trading platform — a one-letter sound-neighbour in finance. Remaining shortlist: **Zeonym, Namovation, NameSpun** — all re-screened clean.
+
+### Brandool assessment (2026-12-06, R-019)
+User asked about Brandool (brandool.com, RDAP-verified available in Round 3). Exact name: no company/product found — clean. BUT not shortlisted: (1) sound-neighbourhood is crowded in branding itself — Brandolia (brandolia.io, AI brand identity & logo generator — the exact future direction of this platform), Brandola (Mumbai offline branding startup, ~₹15 Cr revenue), Brandoo (local-business marketing poster tool); (2) "-ool" rhymes with "drool" and reads playful/silly, capping premium feel; (3) spelling/pronunciation ambiguity (Brandol / Brandool / bran-DOOL). Verdict: usable but bottom-tier — does not beat Zeonym, Namovation or NameSpun on any axis.
