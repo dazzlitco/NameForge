@@ -69,3 +69,6 @@ User asked about Broogo for the brand identity generator direction. broogo.com R
 
 ### Namovation flag (2026-12-06, R-021)
 User flagged, Muse verified via Florida Sunbiz: **NAMOVATION BUILDERS LLC** (entity L25000095266, Pompano Beach FL, filed 2025, officer Natan Monteiro) is a real operating construction company using the exact name. Different industry from software/branding, so it is NOT a hard legal/trademark block like Brandenza or Nalorex — but it is exact-name use: shared search results, possible handle collisions, and it fails the clean-name standard applied throughout this process. REMOVED from the shortlist (user can override). Also already naming-scoped (Nam-). Remaining: **Zeonym, NameSpun**.
+
+### NameSpun flag (2026-12-06, R-022)
+User flagged, Muse verified: **namepuns.com is a live name-pun content site with a name generator** — same "name" niche. NameSpun vs NamePuns is an anagram + near-homophone (SPUN/PUNS): guaranteed spoken and typed confusion. REMOVED. **Zeonym is the sole surviving finalist** from all rounds — every other finalist (Brandenza, Branderix, Namorex, Namovation, NameSpun) fell to a verified conflict, most of them flagged by the user.
