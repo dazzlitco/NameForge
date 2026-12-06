@@ -76,6 +76,7 @@ const q=new URLSearchParams(location.search);
 if(q.get('name')) state.name=q.get('name');
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+let __uid=0; /* unique gradient IDs — inline SVGs share one document ID space, so fixed ids like "lg"/"mg70" made variation & saved cards render with the stage's palette */
 function shapePath(shape,x,y,s){
   if(shape==='circle')return `<circle cx="${x+s/2}" cy="${y+s/2}" r="${s/2}"/>`;
   if(shape==='hex'){const cx=x+s/2,cy=y+s/2,r=s/2;let pts='';for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/6;pts+=`${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)} `}return `<polygon points="${pts}"/>`;}
@@ -94,15 +95,16 @@ function glyph(st,x,y,s){
   return `<g transform="translate(${gx.toFixed(1)},${gy.toFixed(1)}) scale(${k.toFixed(3)})" ${paint}>${ic.body}</g>`;
 }
 function markSVG(st,x,y,s){
-  const p=st.pal;
-  return `<g><defs><linearGradient id="mg${x}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient></defs>
-  <g fill="url(#mg${x})">${shapePath(st.shape,x,y,s)}</g>${glyph(st,x,y,s)}
+  const p=st.pal, gid='mg'+(++__uid);
+  return `<g><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient></defs>
+  <g fill="url(#${gid})">${shapePath(st.shape,x,y,s)}</g>${glyph(st,x,y,s)}
   <circle cx="${x+s*0.83}" cy="${y+s*0.17}" r="${s*0.05}" fill="${p.accent}"/></g>`;
 }
 function buildSVG(st,styleBlock){
   const W=880,H=420,p=st.pal;
   const transparent=st.bg==='transparent';
-  const bgFill=st.bg==='brand'?'url(#lg)':st.bg==='ink'?'#17131F':'#FFFFFF';
+  const lgid='lg'+(++__uid);
+  const bgFill=st.bg==='brand'?('url(#'+lgid+')'):st.bg==='ink'?'#17131F':'#FFFFFF';
   const fg=(st.bg==='light'||transparent)?'#17131F':'#FFFFFF';
   const name=esc(st.name.trim()||'YourBrand'), rawName=st.name.trim()||'YourBrand';
   const tag=st.showTag?esc(st.tag.trim()):'';
@@ -126,7 +128,7 @@ function buildSVG(st,styleBlock){
     body=markSVG(st,310,80,260);
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient></defs>
+<defs><linearGradient id="${lgid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient></defs>
 ${styleBlock||''}${transparent?'':`<rect width="${W}" height="${H}" rx="18" fill="${bgFill}"/>`}${body}</svg>`;
 }
 function markOnlySVG(st){

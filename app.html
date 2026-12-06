@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Business Name Generator — Zeonym</title><link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css"></head>
+<title>Business Name Generator — Zeonym</title><link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css?v=45"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/zeonym-icon.svg" alt="Zeonym logo">Zeonym</a>
-<nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved()">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
+<nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved();return false">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
 
 <div class="appwrap">
 <aside class="panel">
@@ -87,7 +87,7 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=42"></script>
+<script src="generator.js?v=45"></script>
 <script>
 let style='auto', randomness='medium', seen=new Set(), disliked=[];
 let saved=JSON.parse(localStorage.getItem('nf_saved')||'[]');
