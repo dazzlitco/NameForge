@@ -18,7 +18,8 @@ Last updated: 2026-12-06 08:47 PST
 
 ## v2 AI backend (2026-12-06, R-006)
 - Built: `functions/api/generate.js` (LLM-powered generation, Namelix-style) + `functions/api/domain.js` (server-side RDAP batch). Frontend tries the API first, local engine is fallback only.
-- BLOCKED on two user inputs: (1) an OpenAI API key (their account, pay-per-use) to set as Cloudflare env secret OPENAI_API_KEY — never in the repo; (2) deploy on Cloudflare Pages, because GitHub Pages cannot run backend Functions. Until then the live preview still runs the demo engine.
+- Multi-provider upgrade DONE (R-007): openrouter / openai / gemini / deepseek / anthropic, AI_PROVIDER + AI_MODEL env switches, all 5 routes mock-tested. Provider DECISION (user, 2026-12-06): OpenRouter primary.
+- BLOCKED on two user inputs: (1) an OpenRouter API key to set as Cloudflare env secret OPENROUTER_API_KEY — never in the repo; (2) deploy on Cloudflare Pages, because GitHub Pages cannot run backend Functions. Until then the live preview still runs the demo engine.
 
 ## Not yet done / open
 - Final brand name + domain — user's decision. When chosen: rebrand, then optionally move from GitHub Pages to Cloudflare Pages + custom domain.
