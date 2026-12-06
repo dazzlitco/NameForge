@@ -45,3 +45,6 @@ Full verified-available list: namovation, zeonym, namebrainer, thinkbrander, nam
 
 Conflict flags: Namelyz (Namely = major HR platform), BrandyGen ("brandy" = alcohol), InstantlyName (Instantly.ai is a well-known tool), Zeonym sound-neighbour Zenyum (dental co., different field/spelling), Namorex (only an inactive 2006 NH LLC found — negligible).
 Muse shortlist: **Zeonym** (6 letters, "-onym" = Greek name-root: synonym/antonym — meaningful and ownable), **Namovation** (name + innovation, instantly understood), **NameSpun** (clear metaphor, friendly), **Namorex** (short, strong). Status: presented 2026-12-06; nothing locked or purchased.
+
+### Round 3 addendum (2026-12-06, R-014)
+User clarified "Think&Brand" = **ThinkandBrand.com**. Verified via Verisign RDAP: **thinkandbrand.com AVAILABLE (404)**. No company using the exact name "Think and Brand" found; the think+brand phrase space is crowded with agencies (thinkbrand.me, brandTHINK, thinkB) — the phrase is descriptive, so it would be a weak trademark. Corrected Round 3 tally: 57 domains checked in total, **56 available, only biznames.com registered**.
