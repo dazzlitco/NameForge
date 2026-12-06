@@ -76,10 +76,11 @@ async function generate(reset){
   // 1) Try the AI backend first (Cloudflare Pages Function /api/generate)
   if(aiMode!==false){
     try{
-      const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keywords:kws,description:document.getElementById('desc').value,style,randomness,exclude:excl,maxLength:maxlen||0,count:24,liked:saved})});
+      const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keywords:kws,description:document.getElementById('desc').value,style,randomness,exclude:excl,maxLength:maxlen||0,count:24,liked:saved,avoid:[...seen]})});
       if(r.ok){const d=await r.json(); if(d.names&&d.names.length){aiMode=true;
-        const out=d.names.filter(n=>!seen.has(n.name.toLowerCase())).map(n=>{seen.add(n.name.toLowerCase());return{name:n.name,tlds,feedback:n.feedback}});
-        render(out);document.getElementById('empty').style.display='none';document.getElementById('morebtn').style.display='inline-block';document.getElementById('rtitle').textContent='Your name ideas — AI generated';return;
+        const out=d.names.filter(n=>!seen.has(n.name.toLowerCase())).map(n=>{seen.add(n.name.toLowerCase());return{name:n.name,tlds,feedback:n.feedback,domainStatus:n.domainStatus}});
+        render(out);document.getElementById('empty').style.display='none';document.getElementById('morebtn').style.display='inline-block';
+        document.getElementById('rtitle').textContent=d.stats?`Your name ideas — ${d.stats.available} with .com available (filtered out ${d.stats.takenFiltered} taken)`:'Your name ideas — AI generated';return;
       }}
       aiMode=false;
     }catch(e){aiMode=false}
@@ -104,7 +105,7 @@ async function generate(reset){
 }
 function render(list){
   const box=document.getElementById('results');
-  list.forEach(({name,tlds,feedback})=>{
+  list.forEach(({name,tlds,feedback,domainStatus})=>{
     const [c1,c2]=NameEngine.palette(name); const dom=name.toLowerCase().replace(/[^a-z0-9]/g,'');
     const el=document.createElement('div'); el.className='namecard';
     el.innerHTML=`<div class="logoprev" style="background:linear-gradient(135deg,${c1},${c2})"><span class="mark">${name.trim()[0].toUpperCase()}</span>${NameEngine.cap(name)}</div>
@@ -119,8 +120,11 @@ function render(list){
     el.querySelector('.save').onclick=e=>{if(saved.includes(name)){saved=saved.filter(s=>s!==name);e.target.textContent='♡ Save';e.target.classList.remove('saved')}else{saved.push(name);e.target.textContent='♥ Saved';e.target.classList.add('saved')}localStorage.setItem('nf_saved',JSON.stringify(saved));updateSavedCount()};
     el.querySelector('.dislike').onclick=()=>{disliked.push(name.toLowerCase());el.remove()};
     box.appendChild(el);
-    // live domain checks (primary TLD fully, others labelled)
+    // live domain checks — .com comes pre-checked from the AI backend when present
     tlds.forEach(async t=>{
+      if(t==='com'&&domainStatus){const lbl=domainStatus==='avail'?'● Likely available':domainStatus==='taken'?'● Registered':'○ Check availability';
+        const row=[...el.querySelectorAll('.dom div')].find(d=>d.textContent.startsWith(dom+'.com'));
+        if(row)row.innerHTML=`${dom}.com — <b class="${domainStatus}">${lbl}</b> <a target="_blank" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}.com">register →</a>`;return}
       const res=await NameEngine.checkDomain(dom+'.'+t);
       const row=[...el.querySelectorAll('.dom div')].find(d=>d.textContent.startsWith(dom+'.'+t));
       if(row)row.innerHTML=`${dom}.${t} — <b class="${res.status}">${res.label}</b> <a target="_blank" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}.${t}">register →</a>`;
