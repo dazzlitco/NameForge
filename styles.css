@@ -47,3 +47,14 @@ footer a{color:#c4b5fd}
 .empty{color:#666;text-align:center;padding:50px 20px;border:1.5px dashed #ddd6fe;border-radius:16px}
 @media(max-width:900px){.grid3,.results{grid-template-columns:1fr 1fr}.appwrap{grid-template-columns:1fr}.panel{position:static}.hero h1{font-size:36px}}
 @media(max-width:560px){.grid3,.results{grid-template-columns:1fr}.heroform{flex-direction:column}}
+/* Site footer */
+footer{background:#17131F;color:#B9B3CC;padding:0;text-align:left}
+.foot-grid{max-width:1180px;margin:auto;padding:52px 20px 34px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.foot-brand .logo{color:#fff}
+.foot-brand p{font-size:14.5px;line-height:1.6;color:#9D96B8;max-width:300px;margin:14px 0 0}
+.foot-col h4{color:#fff;font-family:'Space Grotesk',Inter,sans-serif;font-size:15px;margin:6px 0 14px;letter-spacing:.02em}
+.foot-col a{display:block;color:#B9B3CC;font-size:14.5px;padding:5px 0}
+.foot-col a:hover{color:#FF6B4A}
+.foot-bar{border-top:1px solid #2B2350}
+.foot-bar-in{max-width:1180px;margin:auto;padding:18px 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13.5px;color:#8A849E}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
