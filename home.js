@@ -135,3 +135,45 @@ $$('#fonts .chip').forEach(c=>c.onclick=()=>{
   $('#bc-name').style.fontFamily=c.dataset.f; $('#bc-tag').style.fontFamily=c.dataset.f;
 });
 })();
+
+/* ---------- WHY A BRANDED NAME? — the shrink ray ---------- */
+(function(){
+  const go=document.getElementById('why-go'); if(!go) return;
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  async function shrink(){
+    const kw=(document.getElementById('why-kw').value||'coffee').toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().split(/\s+/)[0]||'coffee';
+    const generic='Best'+cap(kw)+'Services';
+    document.getElementById('why-generic').textContent=generic+'.com';
+    document.getElementById('why-generic-chars').textContent=(generic.length+4)+' characters';
+    const gDom=document.getElementById('why-generic-dom'); gDom.textContent='checking…';
+    document.getElementById('why-generic-bar').style.width='100%';
+    const list=document.getElementById('why-list');
+    list.innerHTML='<p class="why-hint">Coined alternatives, checking the registry…</p>';
+    NameEngine.checkDomain(generic.toLowerCase()+'.com').then(r=>{
+      gDom.innerHTML=r.status==='avail'?'<span class="avail">● available — but forgettable</span>':'<span class="taken">● already registered</span>';
+    });
+    const seen=new Set(), out=[]; let guard=0;
+    while(out.length<4&&guard++<300){
+      const n=NameEngine.genOne('brandable',[kw],'high').replace(/\s/g,'');
+      if(n.length<4||n.length>10||seen.has(n.toLowerCase()))continue;
+      seen.add(n.toLowerCase()); out.push(n);
+    }
+    list.innerHTML='';
+    let totalChars=0;
+    out.forEach((n,i)=>{
+      totalChars+=n.length+4;
+      const row=document.createElement('div'); row.className='why-item'; row.style.animationDelay=(i*0.08)+'s';
+      row.innerHTML=`<b>${cap(n)}</b><span class="unknown">${n.toLowerCase()}.com — checking…</span>`;
+      list.appendChild(row);
+      NameEngine.checkDomain(n.toLowerCase()+'.com').then(r=>{
+        const s=row.querySelector('span');
+        s.className=r.status; s.textContent=n.toLowerCase()+'.com — '+(r.status==='avail'?'● available':r.status==='taken'?'● taken':'○ check');
+      });
+    });
+    const avg=out.length?totalChars/out.length:10;
+    document.getElementById('why-branded-bar').style.width=Math.max(14,Math.round(avg/(generic.length+4)*100))+'%';
+  }
+  go.onclick=shrink;
+  const wio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){shrink();wio.disconnect()}}),{threshold:.3});
+  wio.observe(document.getElementById('why'));
+})();

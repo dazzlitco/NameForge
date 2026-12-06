@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logo Maker — Zeonym</title><meta name="description" content="Turn your Zeonym name into a logo: pick a palette, typeface and layout, then download production-ready SVG and PNG files.">
+<link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="pages.css"></head>
+<body>
+<header><div class="nav"><a class="logo" href="index.html"><img src="brand/zeonym-icon.svg" alt="Zeonym logo">Zeonym</a>
+<nav class="navlinks"><a href="app.html">Name Generator</a><a href="domain-search.html">Domain Search</a><a href="create-logo.html">Logo Maker</a></nav>
+<a class="btn" href="app.html">Generate names</a></div></header>
+
+<section class="page-hero"><span class="eyebrow">LOGO MAKER</span><h1>Your name, wearing a logo</h1><p>Type your brand name, steer the style, and download a real logo file — SVG for print and web, PNG for everything else. Free, no account.</p></section>
+
+<div class="lm-wrap">
+  <div class="lm-panel">
+    <h3>Brand name</h3>
+    <input type="text" id="lm-name" value="Novaric" maxlength="24">
+    <input type="text" id="lm-tag" value="Payments, at the speed of thought." maxlength="48" placeholder="Tagline (optional)">
+    <h3>Palette</h3>
+    <div id="lm-palettes"></div>
+    <h3>Typeface</h3>
+    <div class="chips" id="lm-fonts">
+      <button class="chip on" data-f="'Space Grotesk',sans-serif">Space Grotesk</button>
+      <button class="chip" data-f="'Inter',sans-serif">Inter</button>
+      <button class="chip" data-f="Georgia,serif">Serif</button>
+      <button class="chip" data-f="ui-monospace,Menlo,monospace">Mono</button>
+    </div>
+    <h3>Layout</h3>
+    <div class="chips" id="lm-layouts">
+      <button class="chip on" data-l="row">Icon + name</button>
+      <button class="chip" data-l="stack">Stacked</button>
+      <button class="chip" data-l="badge">Badge</button>
+    </div>
+    <h3>Mark shape</h3>
+    <div class="chips" id="lm-shapes">
+      <button class="chip on" data-s="squircle">Squircle</button>
+      <button class="chip" data-s="circle">Circle</button>
+      <button class="chip" data-s="hex">Hexagon</button>
+    </div>
+    <h3>Background</h3>
+    <div class="chips" id="lm-bgs">
+      <button class="chip on" data-b="brand">Brand gradient</button>
+      <button class="chip" data-b="ink">Ink</button>
+      <button class="chip" data-b="light">Light</button>
+    </div>
+  </div>
+  <div>
+    <div class="lm-stage" id="lm-stage"></div>
+    <div class="lm-actions">
+      <button class="btn" id="lm-dl-svg" type="button">Download SVG</button>
+      <button class="btn dark" id="lm-dl-png" type="button">Download PNG</button>
+      <a class="btn outline" href="app.html">← Find more names</a>
+    </div>
+    <h3 style="font-family:'Space Grotesk',sans-serif;margin:30px 0 6px">Variations — click to load one</h3>
+    <div class="var-grid" id="lm-vars"></div>
+  </div>
+</div>
+
+<footer><b style="color:#fff">Zeonym</b> — names that become brands.
+<div class="flinks"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="domain-search.html">Domain Search</a> · <a href="create-logo.html">Logo Maker</a> · <a href="app.html">Name Generator</a></div>
+Logos you create are yours to use — see the Terms for the details.</footer>
+
+<script src="logo.js"></script>
+</body></html>

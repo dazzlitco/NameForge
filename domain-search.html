@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domain Search — Zeonym</title><meta name="description" content="Check a name across domain extensions with live registry data, and discover similar available names.">
+<link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="pages.css"></head>
+<body>
+<header><div class="nav"><a class="logo" href="index.html"><img src="brand/zeonym-icon.svg" alt="Zeonym logo">Zeonym</a>
+<nav class="navlinks"><a href="app.html">Name Generator</a><a href="domain-search.html">Domain Search</a><a href="create-logo.html">Logo Maker</a></nav>
+<a class="btn" href="app.html">Generate names</a></div></header>
+
+<section class="page-hero"><span class="eyebrow">DOMAIN SEARCH</span><h1>Is your name still yours?</h1><p>One search across the extensions that matter — .com and .net checked live against the Verisign registry, the moment you ask.</p></section>
+
+<div class="ds-wrap">
+  <form class="ds-form" onsubmit="event.preventDefault();searchDomains()">
+    <input id="ds-input" placeholder="Enter a name — e.g. brightnest" required>
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <div id="ds-results"></div>
+  <p class="ds-note">“Available” means no record was found in the registry at check time. A registrar may still price a name as premium or reserve it — the checkout price is the final word.</p>
+
+  <h2 style="font-family:'Space Grotesk',sans-serif;text-align:center;margin:52px 0 8px">Taken? Try a similar name</h2>
+  <p style="text-align:center;color:#5C5670;max-width:560px;margin:0 auto 24px">Fresh coined alternatives in the same spirit — each one checked for its .com as it appears.</p>
+  <div style="text-align:center;margin-bottom:22px"><button class="btn outline" id="sim-go" type="button">Generate similar names</button></div>
+  <div class="sim-grid" id="sim-results"></div>
+</div>
+
+<footer><b style="color:#fff">Zeonym</b> — names that become brands.
+<div class="flinks"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="domain-search.html">Domain Search</a> · <a href="create-logo.html">Logo Maker</a> · <a href="app.html">Name Generator</a></div>
+Domain checks via Verisign RDAP · Trademark screen links to USPTO — a quick first check, not legal clearance.</footer>
+
+<script src="generator.js"></script>
+<script>
+const TLDS=['com','co','io','ai','app','net','org','dev','shop'];
+function baseName(){return document.getElementById('ds-input').value.toLowerCase().replace(/[^a-z0-9]/g,'')}
+async function searchDomains(){
+  const base=baseName(); if(!base) return;
+  const box=document.getElementById('ds-results');
+  box.innerHTML=TLDS.map(t=>`<div class="ds-row"><span class="d">${base}.${t}</span><span class="st unknown">checking…</span></div>`).join('');
+  const rows=[...box.querySelectorAll('.ds-row')];
+  await Promise.all(TLDS.map(async(t,i)=>{
+    const r=await NameEngine.checkDomain(base+'.'+t);
+    rows[i].querySelector('.st').className='st '+r.status;
+    rows[i].querySelector('.st').textContent=r.label;
+    if(r.status==='avail') rows[i].insertAdjacentHTML('beforeend',`<a class="reg" target="_blank" href="https://www.namecheap.com/domains/registration/results/?domain=${base}.${t}">Register →</a>`);
+  }));
+}
+document.getElementById('sim-go').onclick=()=>{
+  const base=baseName()||'bright';
+  const box=document.getElementById('sim-results'); box.innerHTML='';
+  const seen=new Set(), out=[]; let guard=0;
+  while(out.length<6&&guard++<400){
+    const n=NameEngine.genOne('brandable',[base],'high').replace(/\s/g,'');
+    if(n.length<4||seen.has(n.toLowerCase()))continue;
+    seen.add(n.toLowerCase()); out.push(n);
+  }
+  out.forEach(n=>{
+    const [c1,c2]=NameEngine.palette(n);
+    const el=document.createElement('div'); el.className='namecard';
+    el.innerHTML=`<div class="logoprev" style="background:linear-gradient(135deg,${c1},${c2})"><span class="mark">${n[0].toUpperCase()}</span>${NameEngine.cap(n)}</div>
+    <div class="nm">${NameEngine.cap(n)}</div><div class="dom"><div>${n.toLowerCase()}.com — <b class="unknown">checking…</b></div></div>
+    <div style="margin-top:10px"><a href="create-logo.html?name=${encodeURIComponent(NameEngine.cap(n))}">Make its logo →</a></div>`;
+    box.appendChild(el);
+    NameEngine.checkDomain(n.toLowerCase()+'.com').then(r=>{
+      el.querySelector('.dom div').innerHTML=`${n.toLowerCase()}.com — <b class="${r.status}">${r.label}</b>`;
+    });
+  });
+};
+</script>
+</body></html>
