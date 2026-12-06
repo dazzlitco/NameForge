@@ -2,7 +2,7 @@
 <title>Business Name Generator — Zeonym</title><link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/zeonym-icon.svg" alt="Zeonym logo">Zeonym</a>
-<nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved()">Saved names</a> &nbsp;·&nbsp; <a href="index.html#domains">Domain search</a></nav></div></header>
+<nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved()">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
 
 <div class="appwrap">
 <aside class="panel">
@@ -52,6 +52,7 @@
   <div class="toolbar"><h2 id="rtitle">Your name ideas</h2>
   <div><button class="btn outline" onclick="showSaved()">♥ Saved (<span id="savedcount">0</span>)</button>
   <button class="btn" onclick="generate(false)">Create new names</button></div></div>
+  <div class="progress" id="progress"><div class="pstep"><span class="spin"></span><span id="pstep-text">Inventing names…</span></div><div class="ptrack"><div class="pfill" id="pfill"></div></div></div>
   <div id="results" class="results"></div>
   <div id="empty" class="empty">Enter keywords on the left and hit <b>Generate names</b>.<br>Save ♥ the names you like — the generator learns from them and improves the next batch.</div>
   <div style="text-align:center;margin-top:22px"><button class="btn dark" id="morebtn" style="display:none" onclick="generate(false)">Load more names</button></div>
@@ -90,30 +91,50 @@
 <script>
 let style='auto', randomness='medium', seen=new Set(), disliked=[];
 let saved=JSON.parse(localStorage.getItem('nf_saved')||'[]');
+let liked=JSON.parse(localStorage.getItem('nf_liked')||'[]');
 function chipGroup(id,cb){document.querySelectorAll('#'+id+' .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#'+id+' .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');cb(c.dataset.v)})}
 chipGroup('styles',v=>style=v); chipGroup('rand',v=>randomness=v);
 document.getElementById('maxlen').oninput=e=>{document.getElementById('lenval').textContent=e.target.value==0?'None':e.target.value+' letters'};
 function updateSavedCount(){document.getElementById('savedcount').textContent=saved.length}
 function keywords(){return document.getElementById('kw').value.toLowerCase().split(/[,\s]+/).map(s=>s.trim()).filter(Boolean)}
-let aiMode=null; // null=unknown, true=AI backend live, false=local fallback
+
+/* ---- progress ---- */
+const PSTEPS=['Inventing names with AI…','Checking domains against the registry…','Filtering out taken names…','Ranking by brandability…'];
+let pTimer=null;
+function progressStart(){
+  const p=document.getElementById('progress'); p.classList.add('on');
+  const fill=document.getElementById('pfill'), txt=document.getElementById('pstep-text');
+  let step=0, w=6; fill.style.width=w+'%'; txt.textContent=PSTEPS[0];
+  clearInterval(pTimer);
+  pTimer=setInterval(()=>{ w=Math.min(92,w+Math.random()*13); fill.style.width=w+'%';
+    if(step<PSTEPS.length-1 && w>28*(step+1)){step++; txt.textContent=PSTEPS[step];} },450);
+  const box=document.getElementById('results');
+  box.innerHTML=Array.from({length:6},()=>'<div class="skel"><div class="sk" style="height:118px"></div><div class="sk" style="height:20px;margin-top:14px;width:60%"></div><div class="sk" style="height:14px;margin-top:10px;width:85%"></div></div>').join('');
+}
+function progressDone(){
+  clearInterval(pTimer);
+  const fill=document.getElementById('pfill'); fill.style.width='100%';
+  setTimeout(()=>{document.getElementById('progress').classList.remove('on'); fill.style.width='4%';},420);
+}
+
+let aiMode=null;
 async function generate(reset){
   const kws=keywords(); const excl=document.getElementById('exclude').value.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
   const maxlen=+document.getElementById('maxlen').value;
   const tlds=[...document.querySelectorAll('#tlds input:checked')].map(i=>i.value);
-  // 1) Try the AI backend first (Cloudflare Pages Function /api/generate)
+  if(reset){seen=new Set(); document.getElementById('results').innerHTML=''}
+  progressStart();
   if(aiMode!==false){
     try{
-      const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keywords:kws,description:document.getElementById('desc').value,style,randomness,exclude:excl,maxLength:maxlen||0,count:24,liked:saved,avoid:[...seen]})});
+      const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keywords:kws,description:document.getElementById('desc').value,style,randomness,exclude:excl,maxLength:maxlen||0,count:24,liked:[...saved,...liked],avoid:[...seen]})});
       if(r.ok){const d=await r.json(); if(d.names&&d.names.length){aiMode=true;
         const out=d.names.filter(n=>!seen.has(n.name.toLowerCase())).map(n=>{seen.add(n.name.toLowerCase());return{name:n.name,tlds,feedback:n.feedback,domainStatus:n.domainStatus}});
-        render(out);document.getElementById('empty').style.display='none';document.getElementById('morebtn').style.display='inline-block';
-        document.getElementById('rtitle').textContent=d.stats?`Your name ideas — ${d.stats.available} with .com available (filtered out ${d.stats.takenFiltered} taken)`:'Your name ideas — AI generated';return;
+        progressDone(); render(out); document.getElementById('empty').style.display='none'; document.getElementById('morebtn').style.display='inline-block';
+        document.getElementById('rtitle').textContent=d.stats?`Your name ideas — ${d.stats.available} with .com available (filtered out ${d.stats.takenFiltered} taken)`:'Your name ideas — AI generated'; return;
       }}
       aiMode=false;
     }catch(e){aiMode=false}
   }
-  // 2) Local fallback (demo engine — used on GitHub Pages where no backend runs)
-  // Learning: bias toward endings of saved names
   const favSuffix=saved.map(s=>s.slice(-2));
   const out=[]; let guard=0;
   while(out.length<24&&guard++<600){
@@ -126,45 +147,84 @@ async function generate(reset){
     if(seen.has(n.toLowerCase())||disliked.includes(n.toLowerCase()))continue;
     seen.add(n.toLowerCase()); out.push({name:n,tlds});
   }
-  render(out); document.getElementById('empty').style.display='none';
+  await new Promise(r=>setTimeout(r,650));
+  progressDone(); render(out);
+  document.getElementById('empty').style.display='none';
   document.getElementById('morebtn').style.display='inline-block';
   document.getElementById('rtitle').textContent='Your name ideas';
 }
+
+/* ---- icons ---- */
+const IC={
+ like:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22V11L12 2.5c1.8 0 3 1.3 3 3L14.4 9H20a2 2 0 0 1 2 2.4l-1.2 8.1A2 2 0 0 1 18.8 21H7z"/><path d="M7 11H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg>',
+ dislike:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2v11L12 21.5c-1.8 0-3-1.3-3-3L9.6 15H4a2 2 0 0 1-2-2.4L3.2 4.5A2 2 0 0 1 5.2 3H17z"/><path d="M17 13h3a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1h-3"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.7 3 7 5 5 7.5 5c1.7 0 3.4.9 4.5 2.4C13.1 5.9 14.8 5 16.5 5 19 5 21 7 21 9.7c0 3.9-3.4 7.3-9 11z"/></svg>',
+ globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>',
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg>'};
+
 function render(list){
   const box=document.getElementById('results');
   list.forEach(({name,tlds,feedback,domainStatus})=>{
     const [c1,c2]=NameEngine.palette(name); const dom=name.toLowerCase().replace(/[^a-z0-9]/g,'');
+    let h=0; for(const ch of name) h=(h*33+ch.charCodeAt(0))>>>0;
+    const lf='lf-'+(h%4), round=(h%2)?'50%':'12px';
     const el=document.createElement('div'); el.className='namecard';
-    el.innerHTML=`<div class="logoprev" style="background:linear-gradient(135deg,${c1},${c2})"><span class="mark">${name.trim()[0].toUpperCase()}</span>${NameEngine.cap(name)}</div>
+    el.innerHTML=`<div class="logoprev ${lf}" style="background:linear-gradient(135deg,${c1},${c2})"><span class="badge">… checking</span><span class="wm"><span class="mark" style="border-radius:${round}">${name.trim()[0].toUpperCase()}</span>${NameEngine.cap(name)}</span></div>
     <div class="nm">${NameEngine.cap(name)}</div>
-    <div class="dom" data-dom="${dom}">${tlds.map(t=>`<div>${dom}.${t} — <b class="unknown">checking…</b></div>`).join('')}</div>
-    <div class="feedback"><b>AI feedback:</b> ${feedback||NameEngine.feedback(name)}</div>
     <div class="actions">
-      <button class="iconbtn save">${saved.includes(name)?'♥ Saved':'♡ Save'}</button>
-      <button class="iconbtn dislike">✕ Dislike</button>
-      <a class="iconbtn" style="text-align:center" target="_blank" href="https://tmsearch.uspto.gov/search/search-information">™ Trademark</a>
+      <button class="iconbtn like ${liked.includes(name)?'liked':''}" title="Like — more names like this">${IC.like}<span>Like</span></button>
+      <button class="iconbtn dislike" title="Dislike — hide names like this">${IC.dislike}<span>Dislike</span></button>
+      <button class="iconbtn save ${saved.includes(name)?'saved':''}" title="Save to favourites">${IC.heart}<span>${saved.includes(name)?'Saved':'Save'}</span></button>
+      <a class="iconbtn" target="_blank" title="Check / register this domain on Namecheap" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}.com">${IC.globe}<span>Domain</span></a>
+      <button class="iconbtn info" title="More info">${IC.info}<span>More info</span></button>
+    </div>
+    <div class="moreinfo">
+      <div class="feedback"><b>AI feedback:</b> ${feedback||NameEngine.feedback(name)}</div>
+      <div class="dom" style="margin-top:10px">${tlds.map(t=>`<div><span>${dom}.${t}</span><b class="unknown">checking…</b></div>`).join('')}</div>
+      <div class="mi-row">
+        <a class="iconbtn" target="_blank" href="https://tmsearch.uspto.gov/search/search-information">™ Trademark screen</a>
+        <a class="iconbtn" href="create-logo.html?name=${encodeURIComponent(NameEngine.cap(name))}">Make its logo →</a>
+        <button class="iconbtn copy">Copy name</button>
+      </div>
     </div>`;
-    el.querySelector('.save').onclick=e=>{if(saved.includes(name)){saved=saved.filter(s=>s!==name);e.target.textContent='♡ Save';e.target.classList.remove('saved')}else{saved.push(name);e.target.textContent='♥ Saved';e.target.classList.add('saved')}localStorage.setItem('nf_saved',JSON.stringify(saved));updateSavedCount()};
-    el.querySelector('.dislike').onclick=()=>{disliked.push(name.toLowerCase());el.remove()};
+    const badge=el.querySelector('.badge');
+    const setBadge=(status)=>{
+      if(status==='avail'){badge.className='badge avail';badge.textContent='✓ Available'}
+      else if(status==='taken'){badge.className='badge taken';badge.textContent='✕ Taken'}
+      else{badge.className='badge';badge.textContent='○ Check in info'}
+    };
+    el.querySelector('.like').onclick=e=>{const b=e.currentTarget;
+      if(liked.includes(name)){liked=liked.filter(s=>s!==name);b.classList.remove('liked')}
+      else{liked.push(name);b.classList.add('liked')}
+      localStorage.setItem('nf_liked',JSON.stringify(liked));};
+    el.querySelector('.save').onclick=e=>{const b=e.currentTarget;
+      if(saved.includes(name)){saved=saved.filter(s=>s!==name);b.classList.remove('saved');b.querySelector('span').textContent='Save'}
+      else{saved.push(name);b.classList.add('saved');b.querySelector('span').textContent='Saved'}
+      localStorage.setItem('nf_saved',JSON.stringify(saved));updateSavedCount();};
+    el.querySelector('.dislike').onclick=()=>{disliked.push(name.toLowerCase());el.remove();};
+    el.querySelector('.info').onclick=()=>el.querySelector('.moreinfo').classList.toggle('open');
+    el.querySelector('.copy').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(NameEngine.cap(name));e.currentTarget.querySelector('span')?0:e.currentTarget.textContent='Copied ✓';};
     box.appendChild(el);
-    // live domain checks — .com comes pre-checked from the AI backend when present
+    if(domainStatus && tlds.includes('com')) setBadge(domainStatus);
     tlds.forEach(async t=>{
-      if(t==='com'&&domainStatus){const lbl=domainStatus==='avail'?'● Likely available':domainStatus==='taken'?'● Registered':'○ Check availability';
-        const row=[...el.querySelectorAll('.dom div')].find(d=>d.textContent.startsWith(dom+'.com'));
-        if(row)row.innerHTML=`${dom}.com — <b class="${domainStatus}">${lbl}</b> <a target="_blank" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}.com">register →</a>`;return}
+      const row=[...el.querySelectorAll('.dom div')].find(d=>d.querySelector('span')&&d.querySelector('span').textContent===dom+'.'+t);
+      if(t==='com'&&domainStatus){
+        const lbl=domainStatus==='avail'?'● Likely available':domainStatus==='taken'?'● Registered':'○ Check availability';
+        if(row)row.innerHTML=`<span>${dom}.com</span><span><b class="${domainStatus}">${lbl}</b> <a target="_blank" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}.com">register →</a></span>`; return;
+      }
       const res=await NameEngine.checkDomain(dom+'.'+t);
-      const row=[...el.querySelectorAll('.dom div')].find(d=>d.textContent.startsWith(dom+'.'+t));
-      if(row)row.innerHTML=`${dom}.${t} — <b class="${res.status}">${res.label}</b> <a target="_blank" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}.${t}">register →</a>`;
+      if(row)row.innerHTML=`<span>${dom}.${t}</span><span><b class="${res.status}">${res.label}</b> <a target="_blank" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}.${t}">register →</a></span>`;
+      if(t==='com') setBadge(res.status);
     });
   });
 }
 function showSaved(){
   const box=document.getElementById('results'); box.innerHTML='';
   document.getElementById('rtitle').textContent='Saved names';
-  if(!saved.length){box.innerHTML='<div class="empty">No saved names yet. Generate names and tap ♡ Save.</div>';return}
+  document.getElementById('progress').classList.remove('on');
+  if(!saved.length){box.innerHTML='<div class="empty">No saved names yet. Generate names and tap Save.</div>';return}
   render(saved.map(name=>({name,tlds:['com']})));
 }
-// Deep link like Namelix: app.html?keywords=coffee
 const q=new URLSearchParams(location.search).get('keywords');
 if(q){document.getElementById('kw').value=q;generate(true)}
 updateSavedCount();
