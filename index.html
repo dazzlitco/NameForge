@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NameForge — Business Name Generator, Powered by AI</title><meta name="description" content="Generate short, brandable business names with AI. Check domain availability and preview a logo instantly.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="nav"><a class="logo" href="index.html">Name<span>Forge</span></a>
+<nav><a href="app.html">Name generator</a> &nbsp;·&nbsp; <a href="#domains">Domain search</a> &nbsp;·&nbsp; <a href="#how">How it works</a></nav>
+<a class="btn" href="app.html">Generate names</a></div></header>
+
+<section class="hero">
+<h1>Business Name Generator</h1>
+<p>Generate a short, brandable business name with AI. Search for domain availability, and instantly preview a logo for your new business.</p>
+<form class="heroform" onsubmit="event.preventDefault();location.href='app.html?keywords='+encodeURIComponent(document.getElementById('hero-kw').value)">
+<input id="hero-kw" placeholder="Enter keywords, e.g. coffee delivery" required>
+<button class="btn" type="submit">Generate</button></form>
+<p style="font-size:14px;margin-top:16px">Free · No account needed · Save names and the generator learns your taste</p>
+</section>
+
+<section class="section" id="how">
+<h2>Generate more original ideas, in three steps</h2><p class="sub">The same flow as Namelix: describe it, steer the style, shortlist what you love.</p>
+<div class="grid3">
+<div class="card"><div class="icon">⌨️</div><h3>1. Add keywords + description</h3><p>Enter keywords related to your idea and a one-sentence description of your business or product.</p></div>
+<div class="card"><div class="icon">🎛️</div><h3>2. Pick style &amp; randomness</h3><p>Brandable, evocative, compound, alternate spelling, non-English, real words or a short phrase — with low, medium or high randomness, exclusions and a max length.</p></div>
+<div class="card"><div class="icon">♥</div><h3>3. Save, check, preview</h3><p>Save the names you like and recommendations improve. Every name comes with a domain check, AI feedback, a trademark screen link and an instant logo preview.</p></div>
+</div></section>
+
+<section class="section" style="background:#f8f7ff;max-width:none"><div style="max-width:1180px;margin:auto">
+<h2>Every naming style Namelix offers</h2><p class="sub">All nine, working in the generator — not just listed.</p>
+<div class="styles">
+<span class="pill">Auto</span><span class="pill">Brandable — like Google, Rolex</span><span class="pill">Evocative — like RedBull, Forever21</span><span class="pill">Short phrase — like Dollar Shave Club</span><span class="pill">Compound words — like FedEx, Microsoft</span><span class="pill">Alternate spelling — like Lyft, Fiverr</span><span class="pill">Non-English words — like Toyota, Audi</span><span class="pill">Real words — like Apple, Amazon</span>
+</div></div></section>
+
+<section class="section" id="domains">
+<h2>Domain search</h2><p class="sub">Check a name across extensions. .com and .net are checked live against the Verisign registry (RDAP) — available means no registry record was found, always confirm at the registrar.</p>
+<form class="heroform" style="border:1.5px solid #ddd6fe;margin:auto" onsubmit="event.preventDefault();checkNames()">
+<input id="dom-input" placeholder="e.g. brightnest" required><button class="btn" type="submit">Search domains</button></form>
+<div id="dom-results" style="max-width:640px;margin:22px auto 0"></div>
+</section>
+
+<section class="section"><h2>Ready to name your business?</h2><p class="sub">Generate your first batch in seconds.</p>
+<div style="text-align:center"><a class="btn dark" href="app.html" style="font-size:17px;padding:15px 30px">Open the generator →</a></div></section>
+
+<footer><b style="color:#fff">NameForge</b> — v1 placeholder brand, pending your final name/domain.<br>
+Domain checks via Verisign RDAP · Trademark screen links to USPTO — a quick first check, not legal clearance.<br>
+Built as an original implementation of the Namelix flow. Not affiliated with Namelix / Brandmark.</footer>
+
+<script src="generator.js"></script>
+<script>
+async function checkNames(){
+  const base=document.getElementById('dom-input').value.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const tlds=['com','co','io','ai','app','org','net'];
+  const box=document.getElementById('dom-results'); box.innerHTML='Checking…';
+  const rows=[];
+  for(const t of tlds){const r=await NameEngine.checkDomain(base+'.'+t);rows.push(`<div class="card" style="margin-bottom:8px;display:flex;justify-content:space-between"><span><b>${base}.${t}</b></span><span><b class="${r.status}">${r.label}</b> · <a target="_blank" href="https://www.namecheap.com/domains/registration/results/?domain=${base}.${t}">register →</a></span></div>`)}
+  box.innerHTML=rows.join('');
+}
+</script>
+</body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Name Generator — NameForge</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="nav"><a class="logo" href="index.html">Name<span>Forge</span></a>
+<nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved()">Saved names</a> &nbsp;·&nbsp; <a href="index.html#domains">Domain search</a></nav></div></header>
+
+<div class="appwrap">
+<aside class="panel">
+  <h3>Brand info</h3>
+  <label>Keywords (comma separated)<input type="text" id="kw" placeholder="coffee, delivery, fast"></label>
+  <label>Business description<textarea id="desc" rows="3" placeholder="A one-sentence description of your business or product"></textarea></label>
+
+  <h3>Name style</h3>
+  <div class="chips" id="styles">
+    <button class="chip on" data-v="auto">Auto</button>
+    <button class="chip" data-v="brandable">Brandable</button>
+    <button class="chip" data-v="evocative">Evocative</button>
+    <button class="chip" data-v="phrase">Short phrase</button>
+    <button class="chip" data-v="compound">Compound words</button>
+    <button class="chip" data-v="alternate">Alternate spelling</button>
+    <button class="chip" data-v="nonenglish">Non-English words</button>
+    <button class="chip" data-v="realwords">Real words</button>
+  </div>
+
+  <h3>Randomness</h3>
+  <div class="chips" id="rand">
+    <button class="chip" data-v="low">Low — most direct</button>
+    <button class="chip on" data-v="medium">Medium</button>
+    <button class="chip" data-v="high">High — most creative</button>
+  </div>
+
+  <h3>Optional settings</h3>
+  <label>Exclude words / prefixes / suffixes<input type="text" id="exclude" placeholder="e.g. pro, tech, ly"></label>
+  <label>Maximum length: <b id="lenval">None</b>
+  <input type="range" id="maxlen" min="0" max="25" value="0" style="width:100%"></label>
+  <p style="font-size:13px;color:#666">Range 5–25 letters, or 0 / None for no cap — as on Namelix.</p>
+
+  <h3>Check domains</h3>
+  <div id="tlds">
+    <label><input type="checkbox" value="com" checked> .com</label>
+    <label><input type="checkbox" value="co"> .co</label>
+    <label><input type="checkbox" value="io"> .io</label>
+    <label><input type="checkbox" value="ai"> .ai</label>
+    <label><input type="checkbox" value="app"> .app</label>
+    <label><input type="checkbox" value="org"> .org</label>
+    <label><input type="checkbox" value="net"> .net</label>
+  </div>
+  <button class="btn" style="width:100%;margin-top:16px" onclick="generate(true)">Generate names</button>
+</aside>
+
+<main>
+  <div class="toolbar"><h2 id="rtitle">Your name ideas</h2>
+  <div><button class="btn outline" onclick="showSaved()">♥ Saved (<span id="savedcount">0</span>)</button>
+  <button class="btn" onclick="generate(false)">Create new names</button></div></div>
+  <div id="results" class="results"></div>
+  <div id="empty" class="empty">Enter keywords on the left and hit <b>Generate names</b>.<br>Save ♥ the names you like — the generator learns from them and improves the next batch.</div>
+  <div style="text-align:center;margin-top:22px"><button class="btn dark" id="morebtn" style="display:none" onclick="generate(false)">Load more names</button></div>
+</main>
+</div>
+<footer>NameForge v1 — placeholder brand, pending your final name. Domain status for .com/.net is checked live via Verisign RDAP; other extensions link out for verification. Trademark results are a quick screen only, not legal clearance.</footer>
+
+<script src="generator.js"></script>
+<script>
+let style='auto', randomness='medium', seen=new Set(), disliked=[];
+let saved=JSON.parse(localStorage.getItem('nf_saved')||'[]');
+function chipGroup(id,cb){document.querySelectorAll('#'+id+' .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#'+id+' .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');cb(c.dataset.v)})}
+chipGroup('styles',v=>style=v); chipGroup('rand',v=>randomness=v);
+document.getElementById('maxlen').oninput=e=>{document.getElementById('lenval').textContent=e.target.value==0?'None':e.target.value+' letters'};
+function updateSavedCount(){document.getElementById('savedcount').textContent=saved.length}
+function keywords(){return document.getElementById('kw').value.toLowerCase().split(/[,\s]+/).map(s=>s.trim()).filter(Boolean)}
+function generate(reset){
+  const kws=keywords(); const excl=document.getElementById('exclude').value.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
+  const maxlen=+document.getElementById('maxlen').value;
+  const tlds=[...document.querySelectorAll('#tlds input:checked')].map(i=>i.value);
+  // Learning: bias toward endings of saved names
+  const favSuffix=saved.map(s=>s.slice(-2));
+  const out=[]; let guard=0;
+  while(out.length<24&&guard++<600){
+    let n=NameEngine.genOne(style,kws,randomness);
+    if(favSuffix.length&&Math.random()<.25) n=n.replace(/.{2}$/,favSuffix[Math.floor(Math.random()*favSuffix.length)]);
+    const clean=n.replace(/\s/g,'');
+    if(clean.length<3)continue;
+    if(maxlen&&clean.length>maxlen)continue;
+    if(excl.some(e=>n.toLowerCase().includes(e)))continue;
+    if(seen.has(n.toLowerCase())||disliked.includes(n.toLowerCase()))continue;
+    seen.add(n.toLowerCase()); out.push({name:n,tlds});
+  }
+  render(out); document.getElementById('empty').style.display='none';
+  document.getElementById('morebtn').style.display='inline-block';
+  document.getElementById('rtitle').textContent='Your name ideas';
+}
+function render(list){
+  const box=document.getElementById('results');
+  list.forEach(({name,tlds})=>{
+    const [c1,c2]=NameEngine.palette(name); const dom=name.toLowerCase().replace(/[^a-z0-9]/g,'');
+    const el=document.createElement('div'); el.className='namecard';
+    el.innerHTML=`<div class="logoprev" style="background:linear-gradient(135deg,${c1},${c2})"><span class="mark">${name.trim()[0].toUpperCase()}</span>${NameEngine.cap(name)}</div>
+    <div class="nm">${NameEngine.cap(name)}</div>
+    <div class="dom" data-dom="${dom}">${tlds.map(t=>`<div>${dom}.${t} — <b class="unknown">checking…</b></div>`).join('')}</div>
+    <div class="feedback"><b>AI feedback:</b> ${NameEngine.feedback(name)}</div>
+    <div class="actions">
+      <button class="iconbtn save">${saved.includes(name)?'♥ Saved':'♡ Save'}</button>
+      <button class="iconbtn dislike">✕ Dislike</button>
+      <a class="iconbtn" style="text-align:center" target="_blank" href="https://tmsearch.uspto.gov/search/search-information">™ Trademark</a>
+    </div>`;
+    el.querySelector('.save').onclick=e=>{if(saved.includes(name)){saved=saved.filter(s=>s!==name);e.target.textContent='♡ Save';e.target.classList.remove('saved')}else{saved.push(name);e.target.textContent='♥ Saved';e.target.classList.add('saved')}localStorage.setItem('nf_saved',JSON.stringify(saved));updateSavedCount()};
+    el.querySelector('.dislike').onclick=()=>{disliked.push(name.toLowerCase());el.remove()};
+    box.appendChild(el);
+    // live domain checks (primary TLD fully, others labelled)
+    tlds.forEach(async t=>{
+      const res=await NameEngine.checkDomain(dom+'.'+t);
+      const row=[...el.querySelectorAll('.dom div')].find(d=>d.textContent.startsWith(dom+'.'+t));
+      if(row)row.innerHTML=`${dom}.${t} — <b class="${res.status}">${res.label}</b> <a target="_blank" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}.${t}">register →</a>`;
+    });
+  });
+}
+function showSaved(){
+  const box=document.getElementById('results'); box.innerHTML='';
+  document.getElementById('rtitle').textContent='Saved names';
+  if(!saved.length){box.innerHTML='<div class="empty">No saved names yet. Generate names and tap ♡ Save.</div>';return}
+  render(saved.map(name=>({name,tlds:['com']})));
+}
+// Deep link like Namelix: app.html?keywords=coffee
+const q=new URLSearchParams(location.search).get('keywords');
+if(q){document.getElementById('kw').value=q;generate(true)}
+updateSavedCount();
+</script>
+</body></html>

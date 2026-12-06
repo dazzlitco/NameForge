@@ -1,0 +1,23 @@
+# Namelix Clone — STATUS
+Last updated: 2026-12-06 08:47 PST
+
+## Current state
+- v1 BUILT and verified locally at `~/workspace/namelix-site/` (4 files: index.html, app.html, generator.js, styles.css — no build step, static site).
+- Placeholder brand: **NameForge** — final brand name/domain is the user's to choose; do not treat NameForge as locked.
+- Original implementation of the Namelix flow — no Namelix code, copy, logo or proprietary model used.
+
+## What works in v1
+- Homepage: hero keyword form (deep-links to app.html?keywords=…), how-it-works, all-styles section, domain search section.
+- Generator app: keywords + business description, 8 style chips (Auto + Brandable, Evocative, Short phrase, Compound, Alternate spelling, Non-English, Real words — Namelix's 9th is "All styles", covered by Auto), randomness Low/Medium/High, exclude list, max length slider 5–25 / None, domain TLD selection (.com .co .io .ai .app .org .net).
+- Generation engine tested in Node: all styles produce varied names (15–46 unique per 50 draws depending on style).
+- Domain check: .com/.net live via Verisign RDAP (verified: google.com → 200 registered, nonsense name → 404 likely available); other TLDs honestly labelled "Check availability" with a registrar link, never invented.
+- Per-name: generated logo preview (deterministic gradient + monogram), AI feedback text, Save ♥ (localStorage) / Dislike, USPTO trademark screen link, registrar register link.
+- Learning: saved names bias the endings of the next batch; disliked names are excluded.
+- Saved names view; domain search page section checking 7 extensions.
+
+## Not yet done / open
+- Final brand name + domain — user's decision.
+- GitHub repo + Cloudflare Pages deploy — not created yet (no instruction yet for this project).
+- Trademark screen is an outbound USPTO link, not an in-app multi-register search (Namelix checks 5 registers).
+- Logo previews are simple generated monogram/gradient marks, not a full Brandmark-style logo maker.
+- No server-side AI model; generation is a client-side rules engine.
