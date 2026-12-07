@@ -2,9 +2,9 @@
 Last updated: 2026-12-06 ~13:40 PST (R-045 audit)
 
 ## Current state
-- Repo: https://github.com/dazzlitco/NameForge (public, main) — every build step pushed. Source at `~/workspace/namelix-site/` (static site, no build step).
+- Repo: https://github.com/dazzlitco/Zeonym (public, main) — every build step pushed. Source at `~/workspace/namelix-site/` (static site, no build step).
 - **LIVE: https://zeonym.pages.dev/** (user's new Cloudflare Pages project "zeonym", 2026-12-06) — serves the full site; /api/domain verified working (200, fast); **/api/generate LIVE with AI** — owner added OPENROUTER_API_KEY + AI_PROVIDER=openrouter + AI_MODEL=openai/gpt-4o-mini and redeployed; verified 2026-12-06 ~13:38 PST returning source:"ai" via OpenRouter gpt-4o-mini (the earlier 501 "no-key" state is resolved).
-- Mirror: https://dazzlitco.github.io/NameForge/ (GitHub Pages, same repo content, demo engine only — no /api functions).
+- Mirror: https://dazzlitco.github.io/Zeonym/ (GitHub Pages, same repo content, demo engine only — no /api functions).
 - The old nameforge-9xh.pages.dev stopped resolving on 2026-12-06 and is superseded by the zeonym project.
 - **BRAND LOCKED (R-028): Zeonym — zeonym.com** (re-verified available at lock; user purchasing — purchase NOT yet confirmed, no custom domain attached yet).
 
@@ -30,7 +30,7 @@ Last updated: 2026-12-06 ~13:40 PST (R-045 audit)
 - Records (this file + RECORD_REGISTER.md) are mirrored in the repo root so any future AI can continue from them; never put secrets in them.
 
 ## Next steps (owner / pending)
-1. Confirm zeonym.com purchase; then attach as custom domain (app intended at app.zeonym.com), optionally rename the GitHub repo NameForge → Zeonym.
+1. Confirm zeonym.com purchase; then attach as custom domain (app intended at app.zeonym.com), repo already renamed to dazzlitco/Zeonym (done 2026-12-06).
 2. Production model switch at public launch (parked until then).
 3. Production outlined-vector Zeonym wordmark (noted in brand/BRAND.md).
 4. Known product gaps if building resumes: in-app multi-register trademark search; full brand-identity kit generator.
