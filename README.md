@@ -1,6 +1,6 @@
 # Zeonym — START HERE
 
-Business name generator: an original implementation of the Namelix (namelix.com) flow, built v1 on 2026-12-06. Brand LOCKED 2026-12-06: **Zeonym** (zeonym.com — purchase by owner pending at time of writing). The GitHub repo is still named "NameForge" until the owner renames it.
+Business name generator: an original implementation of the Namelix (namelix.com) flow, built v1 on 2026-12-06. Brand LOCKED 2026-12-06: **Zeonym** (zeonym.com — purchase by owner pending at time of writing). The GitHub repo was renamed by the owner to dazzlitco/Zeonym on 2026-12-06.
 
 ## Run it
 Static site, no build step. Open `index.html` (homepage + domain search) and `app.html` (generator), or serve the folder with any static host (GitHub Pages, Cloudflare Pages, Netlify).
