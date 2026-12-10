@@ -1,3 +1,6 @@
+## Latest: R-070 og-image URL cache-bust (2026-12-10)
+- og:image + twitter:image now https://namelama.com/og-image?v=2 on all 137 pages (template + 6 core, category pages regenerated), so platforms that cached the old teal share image re-scrape the 2026 deep-green/lime lockup. Sitemap/titles/metas unchanged.
+
 ## Latest: R-069 category form deep-link fix (2026-12-10)
 - Plain GET form (action=app.html, keywords+hidden desc/style) replaces broken inline onsubmit (quote-truncated attribute). Intro duplication + footer arrow wrap fixed. 130 pages regenerated, sitemap identical 137. Chrome re-test pending.
 
@@ -20,7 +23,7 @@
 - 25 category pages (/<slug>-name-generator) + /name-generators index live; scripts/build_categories.py + scripts/categories.py in repo (Wave 2 data-only). Namelix has no category pages/sitemap; Brandolia blog-led — category SEO is open territory. Sitemap 32 URLs, llms.txt updated, footer link site-wide, /app accepts desc/style deep-link params. Assets ?v=58.
 
 # Namelix Clone / NameLama — STATUS
-Last updated: 2026-12-10 (R-067 homepage internal linking; 130 category pages, sitemap 137 URLs; namelama.com live)
+Last updated: 2026-12-10 (R-070 og-image cache-bust ?v=2; 130 category pages, sitemap 137 URLs; namelama.com live)
 
 ## Current state
 - Repo: https://github.com/dazzlitco/NameLama (public, main; renamed from dazzlitco/Zeonym by owner 2026-12-10, old URL 301-redirects) — every build step pushed. Source at `~/workspace/namelix-site/` (static site, no build step).
