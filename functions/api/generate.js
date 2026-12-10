@@ -144,7 +144,7 @@ function pronounceable(clean) {
 // Fit score (R-056): how well a name belongs to THIS brief. Model ordering
 // is the strongest signal (it saw the brief); morpheme overlap, sound and
 // length refine it. Range roughly 0..24; availability adds separately.
-function fitScore(c, words) {
+function fitScore(c, words, styleKey) {
   const s = c._clean;
   let score = Math.max(0, 10 - c._pos * 0.7);               // model's own ranking
   let overlap = 0;
@@ -168,10 +168,39 @@ function fitScore(c, words) {
   if (s.length >= 5 && s.length <= 9) score += 3;
   else if (s.length >= 4 && s.length <= 11) score += 1;
   if (GENERIC_SUFFIX.test(s) && overlap < 6) score -= 2;     // lazy keyword+suffix build
+  // Literalism penalty (benchmark #2): fit is not literal. A name that is
+  // just the keyword plus a generic tail (DentiCare, Chargestations,
+  // ChatSpanish) is on-brief but unownable — demote it below coined fits.
+  // Phrase/real-words styles get a smaller penalty: phrases are their point.
+  const literal = words.some(w => w.length >= 4 && s.startsWith(w) && GENERIC_TAIL.test(s.slice(w.length)))
+    || words.some(w => w.length >= 4 && s === w);
+  if (literal) score -= (styleKey === "phrase" || styleKey === "realwords") ? 2 : 5;
   return Math.round(score * 10) / 10;
 }
+const GENERIC_TAIL = /(care|hub|stations?|planners?|clinic|center|centre|shop|store|labs?|pro|go|up|ly|nest|base|spot|loop|forge|flow|wave|sync|wise|path|grid|lane|port|deck|hq|ify|ster|wise)$/;
+// Trademark-risk screen (R-056, Namelix benchmark #2: it suggested
+// "the knot Planners" for a wedding planner). Cheap heuristic: famous
+// brand tokens, some only risky inside their category. Flagged names are
+// demoted in ranking and carry a warning into the modal — never top-ranked.
+const BRAND_TOKENS = [
+  ["theknot", ["wedd","brid","marri"]], ["knot", ["wedd","brid","marri"]],
+  ["littlelibrary", ["book","librar","read"]],
+  ["google", null], ["amazon", null], ["netflix", null], ["spotify", null],
+  ["airbnb", null], ["instagram", null], ["facebook", null], ["tiktok", null],
+  ["uber", ["ride","taxi","car","charg","ev"]], ["tesla", ["ev","charg","car","electric"]],
+  ["apple", ["tech","app","software","phone"]], ["zoom", ["video","meet","call"]],
+  ["slack", ["chat","team","work"]], ["notion", ["note","productiv","workspace"]],
+];
+function brandRisk(clean, words) {
+  const ctx = words.join(" ");
+  for (const [token, contexts] of BRAND_TOKENS) {
+    if (!clean.includes(token)) continue;
+    if (!contexts || contexts.some(c => ctx.includes(c))) return token;
+  }
+  return null;
+}
 const AVAIL_BONUS = { avail: 6, unknown: 2, taken: 0 };
-function composite(c) { return c._fit + (AVAIL_BONUS[c._status] || 0); }
+function composite(c) { return c._fit + (AVAIL_BONUS[c._status] || 0) - (c._risk ? 8 : 0); }
 function nearDupe(a, b) {
   if (a === b) return true;
   const [short, long] = a.length <= b.length ? [a, b] : [b, a];
@@ -262,7 +291,8 @@ export async function onRequestPost({ request, env }) {
     let candidates = [];
     for (const batch of batches) batch.forEach((name, pos) => {
       const k = name.toLowerCase();
-      if (seen.has(k) || avoid.has(k) || excl.some(e => k.includes(e))) return;
+      const cleanKey = k.replace(/[^a-z0-9]/g, "");
+      if (seen.has(cleanKey) || avoid.has(k) || avoid.has(cleanKey) || excl.some(e => k.includes(e))) return;
       if (b.maxLength && name.replace(/\s/g, "").length > b.maxLength) return;
       const clean = k.replace(/[^a-z0-9]/g, "");
       const minLen = b.maxLength && b.maxLength < 4 ? 3 : 4; // no fragments ("App", "Ren")
@@ -271,12 +301,12 @@ export async function onRequestPost({ request, env }) {
       if (kwChunks.includes(clean)) return; // never echo a keyword
       if (/(.)\1\1/.test(clean)) return; // no triple-letter oddities ("Wexxxo")
       if (!pronounceable(clean)) return; // letter-soup gate (R-056)
-      seen.add(k); candidates.push({ name, feedback: "", _clean: clean, _pos: pos });
+      seen.add(cleanKey); candidates.push({ name, feedback: "", _clean: clean, _pos: pos });
     });
     // Choose which candidates earn an RDAP check: best fit first, with
     // near-duplicates demoted so checks cover diverse names.
     const rdapBudget = 49 - calls; // calls + checks <= 49 (free-plan limit 50)
-    candidates.forEach(c => c._fit = fitScore(c, words));
+    candidates.forEach(c => { c._fit = fitScore(c, words, b.style); c._risk = brandRisk(c._clean, words); });
     candidates.sort((a, z) => z._fit - a._fit);
     const toCheck = [], demoted = [];
     for (const c of candidates) {
@@ -306,7 +336,7 @@ export async function onRequestPost({ request, env }) {
     };
     stats.takenFiltered = stats.taken; // back-compat for older frontends
     const out = candidates.slice(0, count)
-      .map(c => ({ name: c.name, feedback: c.feedback, domainStatus: c._status, fit: c._fit }));
+      .map(c => ({ name: c.name, feedback: c.feedback, domainStatus: c._status, fit: c._fit, ...(c._risk ? { risk: c._risk } : {}) }));
     return Response.json({ source: "ai", provider: provider.name, model, names: out, stats });
   } catch (e) {
     // Never hang, never 1101: clean JSON error, frontend falls back locally.

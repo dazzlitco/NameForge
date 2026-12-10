@@ -259,3 +259,5 @@ input[type=range].wiz-range{width:100%;accent-color:#0E6E7E;height:28px}
 .modal-actions .btn{flex:1;text-align:center;min-width:140px}
 
 @media(max-width:599px){.m-act{padding:6px 8px;font-size:11px}.m-actions{max-width:calc(100% - 58px)}.mcard:hover .m-save .m-save-txt,.mcard.show-actions .m-save .m-save-txt{max-width:0;margin-left:0}.m-save.saved .m-save-txt{max-width:52px;margin-left:5px}}
+
+.mi-risk{background:#FFF4E5;border:1px solid #F2A81D;color:#7A4D00;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0}

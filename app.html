@@ -139,6 +139,7 @@
     <div class="modal-body">
       <h2 id="modal-name"></h2>
       <p class="mi-feedback" id="modal-feedback"></p>
+      <p class="mi-risk" id="modal-risk" style="display:none"></p>
       <h4>Domains</h4>
       <div class="dom-list" id="modal-domains"></div>
       <h4>Trademark check</h4>
@@ -376,7 +377,7 @@ async function nextBatch(token){
     const fresh=[];
     for(const n of names){
       if(!n||!n.name)continue;
-      const k=String(n.name).toLowerCase();
+      const k=String(n.name).toLowerCase().replace(/[^a-z0-9]/g,'');
       if(seen.has(k)||disliked.has(k))continue;
       if(!qualityOk(String(n.name),kws,maxlen))continue;
       seen.add(k); fresh.push(n);
@@ -385,7 +386,7 @@ async function nextBatch(token){
       // AI batch unusable (all duplicates/fragments): one local top-up so
       // the user always gets cards instead of a dead end.
       for(const n of localBatch()){
-        const k=n.name.toLowerCase();
+        const k=n.name.toLowerCase().replace(/[^a-z0-9]/g,'');
         if(seen.has(k)||disliked.has(k))continue;
         seen.add(k); fresh.push(n);
       }
@@ -752,6 +753,9 @@ function openModal(item,focusDomains){
   $('modal-lockup').innerHTML=html;
   $('modal-name').textContent=NameEngine.cap(name);
   $('modal-feedback').textContent=item.feedback||NameEngine.feedback(name,keywords(),$('desc').value);
+  const riskEl=$('modal-risk');
+  if(item.risk){riskEl.style.display='';riskEl.textContent='⚠ Trademark caution: this name contains “'+item.risk+'”, an established brand in or near this space. Check carefully before using it.';}
+  else riskEl.style.display='none';
   $('modal-logo').href='create-logo.html?name='+encodeURIComponent(NameEngine.cap(name));
   syncModalButtons();
   // Domain list: exact .com, prefix variants, selected TLDs.
