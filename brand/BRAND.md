@@ -38,3 +38,6 @@ Confident, plain, a little playful. The Lama is a guide, not a guru: we talk abo
 
 ## Files
 SVG masters in this folder. Board: `namelama-brand-board.html` (project records folder). Zeonym v1 masters kept for history — do not use in new material.
+
+## Addendum 2026-12-10 — new logo adopted (R-061)
+User supplied a new logo: dark-green (#054437) "N" with white llama-profile negative space + lime (#B5EA29) hill accent; wordmark "Name" dark green / "Lama" lime. Source PNGs: ~/workspace/user/media_library/image/NameLama_Llama-Inspired_Logo.png (horizontal), NameLama_Llama_Monogram_Logo.png, NameLama_Llama-Icon.png. Processed derivatives (white-keyed, trimmed, quantized): namelama-logo-2026.png, namelama-logo-2026-light.png (reversed for dark footer), namelama-icon-2026.png, namelama-favicon-2026.png — kept locally (binary pushes are text-only); live site serves them via functions/brand/*.js + functions/favicon.png.js at /brand/logo, /brand/logo-light, /brand/icon, /favicon.png. NOTE: logo palette (deep green + lime) differs from the site palette above (teal + amber); site retheme pending owner decision.

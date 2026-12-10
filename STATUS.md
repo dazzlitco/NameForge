@@ -1,5 +1,5 @@
 # Namelix Clone / NameLama — STATUS
-Last updated: 2026-12-10 (R-060 GA4 added; owner redirect/HTTPS/GSC/Bing done; namelama.com live)
+Last updated: 2026-12-10 (R-061 new user logo site-wide; namelama.com live)
 
 ## Current state
 - Repo: https://github.com/dazzlitco/NameLama (public, main; renamed from dazzlitco/Zeonym by owner 2026-12-10, old URL 301-redirects) — every build step pushed. Source at `~/workspace/namelix-site/` (static site, no build step).
@@ -16,9 +16,12 @@ Last updated: 2026-12-10 (R-060 GA4 added; owner redirect/HTTPS/GSC/Bing done; n
 - Privacy + Terms (privacy.html, terms.html): honest in-house drafts matching real data flows; lawyer pass still recommended before public launch.
 - Footer identical on all 6 pages: 4 link columns, Dazzlit credit line, "© 2026 NameLama. All rights reserved." bar.
 - Backend (functions/api/): generate.js v8 (R-058 model rotation; R-057 fit-and-available + R-056 relevance + R-053 speed retained) — multi-provider (9 providers; OpenRouter primary) with session-sticky weighted model rotation: AI_POOL env (`model@weight;provider:model@weight`) > starter pool (gpt-4o-mini@2, claude-sonnet-5.5@1, deepseek-chat@1, gemini-3.6-flash@1 via the one OpenRouter key) > legacy AI_PROVIDER/AI_MODEL; AI_POOL=off disables; total-failure fallback to next pool entry (max 2 entries, partial success never falls back); response tags provider/model/fallback and the app shows a small muted model tag, 2–3 CONCURRENT names-only model calls (feedback is local now) with 18s hard timeouts + soft deadlines (proceed on ≥2 calls at 2.5s; RDAP stragglers unknown past 1.6s), pool ≈72 for count=24 checked 46 deep, RDAP checks capped so calls+checks ≤49 subrequests, brief-anchored prompt (fit test per name, morpheme coinage, letter-soup banned, availability a bonus never the goal), tiered/quota fit×availability ranking (avail +12/unknown +3; first 24 surfaces up to 8 clean available fits when pool has them), suffix-soup gate (-ara/-ova/-aze/-gine/-vae/-alis/-lora/-ique), expanded trademark screen (Nestle/Vogue/Electra/character names/Google-like -gle) with modal warning, root/tail diversity caps, phrase-shape enforcement, pronounceability gate, clean-key dedupe. Measured live R-057 (5 briefs): server 2.3–3.5s final runs, available 13/8/9/15/10 of 24, zero soup/trademark in top 10s. domain.js — server RDAP batch (unconfirmed = "unknown", never guessed).
-- All CSS/JS references carry ?v=55 version strings (R-060 bump). App results are globally ranked by fit×availability composite across batches ("best fits first · N with .com available"), unknown domain statuses resolve in the background via batched /api/domain?names= (R-054), Cancel sits in the results header while generating and lands visible below the sticky bar (scroll-margin, R-054), wizard footer is sticky with Back/Next/Generate.
+- All CSS/JS references carry ?v=56 version strings (R-061 bump). App results are globally ranked by fit×availability composite across batches ("best fits first · N with .com available"), unknown domain statuses resolve in the background via batched /api/domain?names= (R-054), Cancel sits in the results header while generating and lands visible below the sticky bar (scroll-margin, R-054), wizard footer is sticky with Back/Next/Generate.
 
-## Latest: R-060 GA4 + owner SEO setup (2026-12-10) — see RECORD_REGISTER R-060
+## Latest: R-061 new user logo (2026-12-10) — see RECORD_REGISTER R-061
+- User-supplied logo (dark-green N + white llama profile + lime accent, Name dark/Lama lime) in header (40px) + footer (42px, reversed white/lime variant) on all 6 pages; favicon + apple-touch-icon = new icon; served /brand/logo, /brand/logo-light, /brand/icon, /favicon.png via base64 Pages Functions. Assets ?v=56. Palette mismatch: logo deep green + lime vs site teal/amber — retheme is owner's call, not done.
+
+## Earlier: R-060 GA4 + owner SEO setup (2026-12-10) — see RECORD_REGISTER R-060
 - GA4 gtag.js (G-F5JHV3Q32R) in <head> of all 6 pages; guarded events: generate_names (style/randomness/model) on successful generation, logo_export (format) on logo download.
 - Owner completed: www→apex redirect rule, Always Use HTTPS, GSC property + sitemap submitted, Bing Webmaster Tools added.
 
