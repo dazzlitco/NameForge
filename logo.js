@@ -271,7 +271,7 @@ async function fontStyleBlock(st){
   }
   return blocks.join('');
 }
-function download(url,filename){const a=document.createElement('a'); a.href=url; a.download=filename; a.click();}
+function download(url,filename){try{if(typeof gtag==='function')gtag('event','logo_export',{format:String(filename).split('.').pop()});}catch(e){} const a=document.createElement('a'); a.href=url; a.download=filename; a.click();}
 const slug=()=> (state.name||'logo').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'logo';
 async function exportSVGString(){return buildSVG(state,await fontStyleBlock(state));}
 $('#lm-dl-svg').onclick=async()=>{
