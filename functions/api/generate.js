@@ -146,6 +146,7 @@ function pronounceable(clean) {
   if (/[zqxvj][bcdfgjklmnpqrstvwxz]/.test(clean)) return false; // zj/zk/zt/xc-style clusters
   if (/[bcdfghjklmnpqrstvwxz][zqxj]/.test(clean)) return false;
   if (/(.)\1\1/.test(clean)) return false;                  // triple letters
+  if (/[vjq]$/.test(clean)) return false;                    // truncated-sounding endings (Fablev)
   return true;
 }
 // Fit score (R-056): how well a name belongs to THIS brief. Model ordering
@@ -153,17 +154,17 @@ function pronounceable(clean) {
 // length refine it. Range roughly 0..24; availability adds separately.
 function fitScore(c, words, styleKey) {
   const s = c._clean;
-  let score = Math.max(0, 10 - c._pos * 0.7);               // model's own ranking
+  let score = Math.max(0, 12 - c._pos * 0.55);              // model's own ranking (metaphor fits score here)
   let overlap = 0;
   const sCons = s.replace(/[aeiou]/g, "");
   for (const w of words) {
     let i = 0; while (i < Math.min(w.length, s.length) && w[i] === s[i]) i++;
-    if (i >= 4) overlap = Math.max(overlap, 6);              // keeps a brief root (brew~, groom~)
-    else if (s.includes(w.slice(0, 5)) && w.length >= 5) overlap = Math.max(overlap, 5);
-    else if (i >= 3) overlap = Math.max(overlap, 3);
+    if (i >= 4) overlap = Math.max(overlap, 4);              // keeps a brief root (brew~, groom~)
+    else if (s.includes(w.slice(0, 5)) && w.length >= 5) overlap = Math.max(overlap, 3.5);
+    else if (i >= 3) overlap = Math.max(overlap, 2);
     else {
       const wCons = w.replace(/[aeiou]/g, "");
-      if (wCons.length >= 3 && sCons.includes(wCons.slice(0, 3))) overlap = Math.max(overlap, 3); // sound echo (caffiqa ~ coffee)
+      if (wCons.length >= 3 && sCons.includes(wCons.slice(0, 3))) overlap = Math.max(overlap, 2); // sound echo (caffiqa ~ coffee)
     }
   }
   score += overlap;
@@ -174,14 +175,14 @@ function fitScore(c, words, styleKey) {
   if (!/[bcdfghjklmnpqrstvwxz]{3,}/.test(s)) score += 1;     // no heavy clusters
   if (s.length >= 5 && s.length <= 9) score += 3;
   else if (s.length >= 4 && s.length <= 11) score += 1;
-  if (GENERIC_SUFFIX.test(s) && overlap < 6) score -= 2;     // lazy keyword+suffix build
+  if (GENERIC_SUFFIX.test(s) && overlap < 4) score -= 3;     // lazy keyword+suffix build
   // Literalism penalty (benchmark #2): fit is not literal. A name that is
   // just the keyword plus a generic tail (DentiCare, Chargestations,
   // ChatSpanish) is on-brief but unownable — demote it below coined fits.
   // Phrase/real-words styles get a smaller penalty: phrases are their point.
   const literal = words.some(w => w.length >= 4 && s.startsWith(w) && GENERIC_TAIL.test(s.slice(w.length)))
     || words.some(w => w.length >= 4 && s === w);
-  if (literal) score -= (styleKey === "phrase" || styleKey === "realwords") ? 2 : 5;
+  if (literal) score -= (styleKey === "phrase" || styleKey === "realwords") ? 2 : 7;
   // Style shape is part of fit (R-057): a "short phrase" that arrives as
   // one fused compound, or a compound that arrives as a phrase, missed
   // the brief however relevant its roots are.
@@ -199,7 +200,7 @@ const GENERIC_TAIL = /(care|hub|stations?|planners?|clinic|center|centre|shop|st
 // name is a recognisable natural word or the ending is part of a brief
 // word itself. Penalty is large enough that soup never beats clean names
 // when alternatives exist.
-const SOUP_ENDINGS = ["ara", "ova", "aze", "gine", "vae", "alis", "lora", "ique"];
+const SOUP_ENDINGS = ["arae", "ara", "ova", "aze", "aza", "gine", "vae", "alis", "lora", "ique"];
 const SOUP_NATURAL = new Set([
   "sahara", "mascara", "camera", "nova", "supernova", "casanova",
   "blaze", "glaze", "engine", "imagine", "larvae", "flora",
@@ -366,7 +367,7 @@ export async function onRequestPost({ request, env }) {
     // Oversample (R-057): a bigger pool checked deeper is how the first
     // batch finds available names that also fit. RDAP budget below keeps
     // calls + checks <= 49 subrequests regardless of pool size.
-    const poolTarget = count <= 12 ? 36 : 60;
+    const poolTarget = count <= 12 ? 40 : 72;
     const perCall = Math.ceil(poolTarget / calls);
     const maxTokens = perCall * 18 + 80; // names only, ~18 tokens per name
     const system = "You are a world-class brand naming expert. You invent short, brandable, original business names that fit the specific business in the brief — a name that could belong to any business is a failure, however clever it sounds.";
@@ -383,8 +384,9 @@ export async function onRequestPost({ request, env }) {
       avoid.size ? `Do NOT repeat any of these already-shown names: ${[...avoid].slice(0, 80).join(", ")}.` : "",
       `THE BRIEF IS EVERYTHING: every name must visibly connect to this business — its keywords${b.description ? ", its description above (weight it heavily)" : ""}, its industry, or the feeling its customer wants. Apply this test to each name before including it: could this name equally suit an unrelated business? If yes, discard it and invent a better-fitting one. A customer hearing the name should sense what the business is or how it feels.`,
       `HOW TO COIN: build invented names from meaningful parts — blend, truncate or echo real words from the brief's world (the way Spotify echoes "spot/identify", Zillow echoes "zillion/pillow", Kodak is short and snap-happy). Every coined name must be pronounceable on first reading and spellable after hearing it once. BANNED: random letter combinations, unpronounceable consonant clusters, names with no discernible link to the brief, keyword-plus-generic-suffix builds (keyword+hub, +ly, +nest, +pro, +go, +up, +labs, +flow, +wave, +sync, +base, +spot, +loop, +forge), and obvious dictionary compounds.`,
-      `Domain availability matters, but never at the cost of fit: the winning name is available AND unmistakably for this business. Plain descriptive constructions are usually already registered, so at least half your names must use a distinctive twist rooted in the brief — an unexpected meaningful second element, metaphor, respelling, foreign root or compressed blend. Meaningless letter-soup is banned however available it might be.`,
-      `BANNED CONSTRUCTIONS: do not tack fashionable invented endings onto a root — no -ara, -ova, -aze, -gine, -vae, -alis, -lora or -ique endings (Bookara, Readova, Voltaze style). Every ending must be a real word part or a natural sound a founder would choose on purpose.`,
+      `Domain availability matters, but never at the cost of fit: the winning name is available AND unmistakably for this business. Plain descriptive constructions are almost always already registered. Unless the style is Short phrase or Real words, at least two thirds of your names must NOT be plain dictionary compounds: use a distinctive twist rooted in the brief — compress or truncate a brief root, overlap syllables, respell readably, borrow a real foreign/industry root, or fuse the root with an unexpected concrete image (trail, plume, vine, harbour, beacon, dew, ember). If a name is just two common English words, or a keyword plus a common ending, assume it is taken and replace it. Meaningless letter-soup is banned however available it might be.`,
+      `BANNED COMMON ENDINGS (usually taken, always forgettable): -way, -lane, -path, -hub, -lab, -flow, -wise, -nest, -haven, -ly, -fy, -ify, -go, -up, -pro, -base, -spot, -loop, -forge, -wave, -sync, -grid, -port, -deck, -ster, -ora, -iva, -zen, -via, -ton, -lix, -ex, -ix, -ia, -io, -ai, -eo, -vo, -ro, -lo, -za. Find a second element with actual meaning instead.`,
+      `BANNED CONSTRUCTIONS: do not tack fashionable invented endings onto a root — no -ara, -arae, -ova, -aze, -aza, -gine, -vae, -alis, -lora or -ique endings (Bookara, Readova, Voltaze style). Every ending must be a real word part or a natural sound a founder would choose on purpose.`,
       `TRADEMARK SAFETY: never evoke famous brands, magazines, characters or franchises — nothing resembling Google, Nestlé, Vogue, Pokémon names, Disney, Nike or similar, and no coined -gle endings. If a name sounds like an existing famous brand, discard it.`,
       `PATTERN DIVERSITY: at most 3 names may share the same opening root and at most 3 the same closing tail. Vary roots, metaphors and constructions across the whole list — do not produce ten variations on one prefix or suffix.`,
       b.style === "phrase" ? `PHRASE SHAPE IS MANDATORY: every single name must be exactly two or three separate words (spaces included, ampersand allowed). One fused compound word is a failure for this style.` : "",
@@ -445,7 +447,18 @@ export async function onRequestPost({ request, env }) {
       c._root = rootKey(c._clean, words);
       c._tail = tailKey(c._clean);
     });
-    const checkOrder = greedyOrder(candidates, c => baseScore(c));
+    // Check selection balances fit with likely availability: literal
+    // dictionary compounds score high on overlap but are usually taken,
+    // so distinctive coined/metaphor candidates earn checks too.
+    candidates.forEach(c => {
+      const literal = words.some(w => w.length >= 4 && c._clean.startsWith(w));
+      c._checkScore = baseScore(c)
+        + (literal ? -6 : 3)
+        + (GENERIC_SUFFIX.test(c._clean) || GENERIC_TAIL.test(c._clean) ? -5 : 0)
+        + (c._clean.length >= 7 && c._clean.length <= 11 ? 2 : 0)
+        + (/[zqxvj]/.test(c._clean) ? 1 : 0);
+    });
+    const checkOrder = greedyOrder(candidates, c => c._checkScore);
     const toCheck = [], demoted = [];
     for (const c of checkOrder) {
       const dupePenalty = toCheck.some(t => nearDupe(t._clean, c._clean));
@@ -454,7 +467,7 @@ export async function onRequestPost({ request, env }) {
     }
     // Fill leftover check budget from demoted candidates in fit order —
     // checking deeper is how available fits are found, never waste a slot.
-    demoted.sort((a, z) => baseScore(z) - baseScore(a));
+    demoted.sort((a, z) => z._checkScore - a._checkScore);
     while (toCheck.length < rdapBudget && demoted.length) toCheck.push(demoted.shift());
     const statuses = await Promise.all(toCheck.map(c => checkCom(c._clean)));
     toCheck.forEach((c, i) => c._status = statuses[i]);
