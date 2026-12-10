@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Business Name Generator — NameLama</title><meta name="description" content="Generate short, brandable business names with AI. Available .com names ranked first, logo preview on every card.">
-<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=50"></head>
+<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=51"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
 <nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved();return false">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
@@ -26,7 +26,7 @@
         <p class="wiz-sub">A few keywords is all it takes. The description is optional, but it sharpens the results.</p>
         <div class="wiz-field">
           <label for="kw">Keywords</label>
-          <input type="text" id="kw" placeholder="coffee, delivery, fast" autocomplete="off">
+          <input type="text" id="kw" placeholder="e.g. coffee, delivery, fast" autocomplete="off">
           <p class="hint">Separate keywords with commas. Press Enter to continue.</p>
         </div>
         <div class="wiz-field">
@@ -115,7 +115,7 @@
         <button id="seg-saved" onclick="showSaved()">♥ Saved (<span id="savedcount">0</span>)</button>
       </div>
       <button class="btn outline" id="cancel-btn" onclick="cancelGenerate()" style="display:none">✕ Cancel</button>
-      <button class="btn outline" onclick="backToWizard()">Create New Names</button>
+      <button class="btn outline" id="create-new-btn" onclick="backToWizard()" style="display:none">Create New Names</button>
     </div>
   </div>
   <p class="results-status" id="rstatus">Four quick steps above — keywords, style, randomness, settings — then hit <b>Generate names</b>. Save ♥ the names you like — the next batch leans into your taste.</p>
@@ -183,8 +183,8 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=50"></script>
-<script src="cards.js?v=50"></script>
+<script src="generator.js?v=51"></script>
+<script src="cards.js?v=51"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -197,7 +197,7 @@ let liked=JSON.parse(localStorage.getItem('nf_liked')||'[]');
 let seen=new Set(), disliked=new Set();
 let view='results';           // 'results' | 'saved'
 let genToken=0;               // invalidates in-flight batches on new run
-let batchesLoaded=0, totalShown=0, availShown=0, loadingOwner=0, aiDown=false, generating=false;
+let batchesLoaded=0, totalShown=0, availShown=0, loadingOwner=0, aiDown=false, generating=false, hasGenerated=false;
 let modalItem=null;
 
 /* ---------- guided wizard steps (R-054) ----------
@@ -231,6 +231,17 @@ function syncStepUI(){
     ?(hasKw?'Nice — hit Next to pick a name style.':'Add a keyword or two to continue')
     :STEP_NOTES[currentStep];
 }
+function scrollWizardIntoView(){
+  const card=document.querySelector('.wiz-card');
+  if(!card||!card.scrollIntoView)return;
+  // Only move the page when the step indicator is tucked under the sticky
+  // header (e.g. Next was clicked at the bottom of a tall panel); if the
+  // card top is already in view, leave the user's scroll position alone.
+  let top=0; try{top=card.getBoundingClientRect().top;}catch(e){}
+  if(top>=78)return;
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  card.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+}
 function goStep(n){
   n=Math.max(1,Math.min(4,n));
   if(n>1&&!keywords().length){ // gentle gate, not an error shout
@@ -244,6 +255,7 @@ function goStep(n){
   card.classList.toggle('dir-back',dir==='back');
   document.querySelectorAll('.wiz-panel').forEach(p=>p.classList.toggle('on',p.id===STEP_PANELS[n]));
   syncStepUI();
+  scrollWizardIntoView();
 }
 function nextStep(){if(currentStep<4)goStep(currentStep+1);}
 function prevStep(){if(currentStep>1)goStep(currentStep-1);}
@@ -512,6 +524,9 @@ function syncGenButton(){
   // Cancel must also be visible where the user is looking: the results
   // header (the form scrolls off-screen during generation, R-053).
   $('cancel-btn').style.display=generating?'':'none';
+  // "Create New Names" only makes sense once a generation exists; before
+  // that it blurs the guided flow (Generate lives on the final step).
+  $('create-new-btn').style.display=hasGenerated?'':'none';
   syncStepUI();
 }
 function cancelGenerate(){
@@ -525,6 +540,7 @@ async function startGenerate(){
   if(generating){cancelGenerate();return;}
   if(!keywords().length){goStep(1);$('kw').focus();return;}
   savePrefs();
+  hasGenerated=true;
   const token=++genToken;
   view='results'; syncSeg(); stashedResults=null;
   seen=new Set(); batchesLoaded=0; totalShown=0; availShown=0; aiDown=false;

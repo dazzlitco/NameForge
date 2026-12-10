@@ -109,7 +109,7 @@ footer{background:#0F2226;color:#A9BFC4;padding:0;text-align:left}
 .wiz-head{text-align:center;color:#fff;margin-bottom:14px}
 .wiz-head h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:33px;line-height:1.08;margin:0 0 8px}
 .wiz-head p{margin:0;opacity:.88;font-size:16.5px}
-.wiz-card{background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(4,26,32,.4)}
+.wiz-card{scroll-margin-top:78px;background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(4,26,32,.4)}
 /* Guided steps (R-054): numbered indicator + progress, slide transitions */
 .wiz-steps{display:flex;list-style:none;margin:0;padding:18px 28px 6px;background:#FAFCFB;border-radius:22px 22px 0 0}
 .wiz-steps li{flex:1;position:relative}
@@ -132,7 +132,7 @@ footer{background:#0F2226;color:#A9BFC4;padding:0;text-align:left}
 .wiz-card.dir-back .wiz-panel.on{animation:stepInL .32s ease both}
 @keyframes stepInR{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @keyframes stepInL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.wiz-panel.on,.wiz-card.dir-fwd .wiz-panel.on,.wiz-card.dir-back .wiz-panel.on{animation:none}.wiz-progress span{transition:none}}
+@media(prefers-reduced-motion:reduce){.first-load img{animation:none}.wiz-panel.on,.wiz-card.dir-fwd .wiz-panel.on,.wiz-card.dir-back .wiz-panel.on{animation:none}.wiz-progress span{transition:none}}
 .wiz-panel h3{margin:0 0 6px;font-size:19px;font-family:'Space Grotesk',Inter,sans-serif}
 .wiz-panel .wiz-sub{margin:0 0 14px;color:#55666B;font-size:14.5px}
 .opt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -146,6 +146,7 @@ footer{background:#0F2226;color:#A9BFC4;padding:0;text-align:left}
 .wiz-field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
 .wiz-field input[type=text],.wiz-field textarea{width:100%;border:2px solid #D8E4E6;border-radius:12px;padding:13px 15px;font-size:16px;font-family:inherit;outline:none;transition:border-color .18s}
 .wiz-field input[type=text]:focus,.wiz-field textarea:focus{border-color:#0E6E7E}
+.wiz-field input[type=text]::placeholder,.wiz-field textarea::placeholder{color:#A9B8BC;opacity:1}
 .wiz-field .hint{font-size:12.5px;color:#7E8F94;margin-top:6px}
 .wiz-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 28px 16px;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;border-top:1px solid #E2EBEC;border-radius:0 0 22px 22px;z-index:2}
 .wiz-foot .wiz-note{font-size:13px;color:#7E8F94}
@@ -229,11 +230,11 @@ input[type=range].wiz-range{width:100%;accent-color:#0E6E7E;height:28px}
 .more-row.on{display:block}
 .more-row p{color:#7E8F94;font-size:14px;margin:0 0 14px}
 .skel-card{border-radius:16px;aspect-ratio:4/3.1;background:linear-gradient(100deg,#E9F1F0 40%,#DFEBEA 50%,#E9F1F0 60%);background-size:200% 100%;animation:shim 1.15s infinite}
-.first-load{display:none;position:absolute;left:50%;top:118px;transform:translateX(-50%);z-index:6;align-items:center;gap:12px;background:rgba(255,255,255,.95);border:1px solid #E2EBEC;border-radius:999px;padding:10px 22px 10px 14px;box-shadow:0 14px 34px rgba(15,34,38,.18);pointer-events:none;white-space:nowrap}
+.first-load{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;align-items:center;gap:12px;background:rgba(255,255,255,.95);border:1px solid #E2EBEC;border-radius:999px;padding:10px 22px 10px 14px;box-shadow:0 14px 34px rgba(15,34,38,.18);pointer-events:none;white-space:nowrap}
 .first-load.on{display:flex}
 .first-load img{width:36px;height:36px;animation:llamaBob 1s ease-in-out infinite}
 .first-load p{font-weight:700;color:#0F2226;margin:0;font-size:15px}
-@media(max-width:760px){.first-load{top:168px;max-width:92vw;white-space:normal;text-align:left}}
+@media(max-width:760px){.first-load{bottom:16px;max-width:92vw;white-space:normal;text-align:left}}
 @keyframes llamaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 
 /* More-info modal */
