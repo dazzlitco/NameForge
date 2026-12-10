@@ -58,7 +58,7 @@ async function demoGenerate(){
       body:JSON.stringify({keywords:kws,description:'',style:demoStyle,randomness:'medium',exclude:[],maxLength:0,count:12,liked:[],avoid:[]})});
     clearTimeout(timer);
     if(r.ok){const d=await r.json(); if(d.names&&d.names.length){names=d.names; ai=true;
-      status.textContent=`AI generated — ${d.stats?d.stats.available+' with .com available, ranked first (taken names marked)':'live results'}.`;}}
+      status.textContent=`AI generated — ${d.stats?d.stats.available+' with .com available — best fits first (taken names marked)':'live results'}.`;}}
   }catch(e){/* fall through to local */}
   if(!names){
     const seen=new Set(), out=[];

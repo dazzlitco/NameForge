@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Business Name Generator — NameLama</title><meta name="description" content="Generate short, brandable business names with AI. Available .com names ranked first, logo preview on every card.">
-<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=51"></head>
+<title>Business Name Generator — NameLama</title><meta name="description" content="Generate short, brandable business names with AI. Best-fit names first with .com availability highlighted, logo preview on every card.">
+<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=52"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
 <nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved();return false">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
@@ -10,7 +10,7 @@
   <div class="wiz-inner">
     <div class="wiz-head">
       <h1>Name your business</h1>
-      <p>Keywords in, brandable names out — available .coms ranked first.</p>
+      <p>Keywords in, best-fit brandable names out — available .coms highlighted.</p>
     </div>
     <div class="wiz-card">
       <ol class="wiz-steps" aria-label="Name generator steps">
@@ -183,8 +183,8 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=51"></script>
-<script src="cards.js?v=51"></script>
+<script src="generator.js?v=52"></script>
+<script src="cards.js?v=52"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -333,6 +333,10 @@ function qualityOk(name,kws,maxlen){
   if(GENERIC.has(clean))return false;
   if(kws.includes(clean))return false; // never echo a keyword back as a "name"
   if(maxlen&&clean.length>maxlen)return false;
+  if(!/[aeiouy]/.test(clean))return false; // pronounceability gate (R-056)
+  const vr=(clean.match(/[aeiouy]/g)||[]).length/clean.length;
+  if(vr<0.2||vr>0.72)return false;
+  if(/[aeiou]{3,}|(aa|ii|uu)$|[bcdfghjklmnpqrstvwxz]{4,}|[zqxvj][bcdfgjklmnpqrstvwxz]|[bcdfghjklmnpqrstvwxz][zqxj]|q(?![u])/.test(clean))return false;
   return true;
 }
 function localBatch(){
@@ -398,14 +402,33 @@ async function nextBatch(token){
     if(loadingOwner===token)loadingOwner=0;
   }
 }
-/* Global ranking (R-053): as batches append, available cards are inserted
-   before the first non-available card (unknown before taken), so "available
-   ranked first" holds across the whole grid, not just within a batch. */
-function rankOfStatus(s){return s==='avail'?0:s==='taken'?2:1}
+/* Global ranking (R-056 relevance-first): cards order by fit x availability
+   composite — the server's fit score plus an availability bonus (avail +6,
+   unknown +2, taken 0) — across the whole grid, not just within a batch.
+   A high-fit taken name outranks an irrelevant available one. */
+function fitOf(item){
+  if(typeof item.fit==='number')return item.fit;
+  // Local-engine names carry no server fit: estimate from keyword overlap
+  // and pronounceability so they interleave sensibly with AI names.
+  const clean=String(item.name).toLowerCase().replace(/[^a-z0-9]/g,'');
+  let f=8;
+  for(const kw of keywords()){
+    let i=0; while(i<Math.min(kw.length,clean.length)&&kw[i]===clean[i])i++;
+    if(i>=4)f=Math.max(f,14); else if(i>=3)f=Math.max(f,11);
+  }
+  const ratio=(clean.match(/[aeiou]/g)||[]).length/Math.max(1,clean.length);
+  if(ratio>=0.32&&ratio<=0.58)f+=2;
+  if(clean.length>=5&&clean.length<=9)f+=2;
+  return f;
+}
+function compositeOf(el){
+  const bonus=el.dataset.status==='avail'?6:el.dataset.status==='taken'?0:2;
+  return (+el.dataset.fit||0)+bonus;
+}
 function insertRanked(box,el,status){
-  const r=rankOfStatus(status);
-  if(r===2){box.appendChild(el);return;}
-  const ref=[...box.children].find(c=>c.classList.contains('mcard')&&rankOfStatus(c.dataset.status)>r);
+  el.dataset.status=status||'unknown';
+  const mine=compositeOf(el);
+  const ref=[...box.children].find(c=>c.classList.contains('mcard')&&c!==el&&compositeOf(c)<mine);
   if(ref)box.insertBefore(el,ref); else box.appendChild(el);
 }
 /* Inserting above the viewport would shove what the user is reading down.
@@ -430,7 +453,7 @@ function renderBatch(list){
   const created=[];
   list.forEach((item,i)=>{
     let el;
-    try{el=NameCards.create(item,cardOpts(i));}
+    try{el=NameCards.create(item,cardOpts(i));el.dataset.fit=fitOf(item);}
     catch(e){return;} // skip a broken card, keep the batch alive
     created.push([item,el]);
     totalShown++;
@@ -513,7 +536,7 @@ function applyResolved(e,status){
 function updateStatusLine(){
   if(view!=='results')return;
   $('rtitle').textContent='Your name ideas';
-  let msg=`${totalShown} names · ${availShown} with .com available, ranked first`;
+  let msg=`${totalShown} names · best fits first · ${availShown} with .com available`;
   if(aiDown)msg+=' · Live AI is busy right now — showing instant ideas, domain checks still live';
   $('rstatus').textContent=msg;
 }
@@ -551,7 +574,7 @@ async function startGenerate(){
   $('load-row').classList.remove('on');
   // Brief branded loading state + skeleton mosaic until batch 1 lands.
   $('first-load').classList.add('on');
-  const steps=['Inventing names…','Checking domains against the registry…','Ranking available names first…'];
+  const steps=['Inventing names…','Checking domains against the registry…','Ranking best fits first…'];
   let si=0; $('first-load-text').textContent=steps[0];
   const stepTimer=setInterval(()=>{si=Math.min(si+1,steps.length-1);$('first-load-text').textContent=steps[si];},1400);
   $('results').innerHTML=Array.from({length:10},()=>'<div class="skel-card"></div>').join('');
@@ -728,7 +751,7 @@ function openModal(item,focusDomains){
   hero.style.background=look.bg; hero.style.color=look.fg;
   $('modal-lockup').innerHTML=html;
   $('modal-name').textContent=NameEngine.cap(name);
-  $('modal-feedback').textContent=item.feedback||NameEngine.feedback(name,keywords());
+  $('modal-feedback').textContent=item.feedback||NameEngine.feedback(name,keywords(),$('desc').value);
   $('modal-logo').href='create-logo.html?name='+encodeURIComponent(NameEngine.cap(name));
   syncModalButtons();
   // Domain list: exact .com, prefix variants, selected TLDs.

@@ -33,7 +33,7 @@ function genOne(style,keywords,randomness){
   if(randomness==='low'&&kw&&!name.toLowerCase().includes(kw.slice(0,3))&&Math.random()<.6) name=kw+syllable();
   return name.replace(/\s+/g,' ').trim();
 }
-function feedback(name,keywords){
+function feedback(name,keywords,description){
   // Local name feedback (modal). Since R-053 the AI batch returns names
   // only, so this carries the modal. Every sentence is checked against the
   // actual name (R-054): length, doubled letters, clusters, keyword root.
@@ -46,7 +46,9 @@ function feedback(name,keywords){
   const facts=[];
   // Keyword root: only claimed on a real shared opening of 4+ letters.
   let rootNote=null;
-  for(const kw of (keywords||[])){
+  const descWords=String(description||'').toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/)
+    .filter(w=>w.length>=4&&!['the','and','for','with','that','this','from','your','business','service','services'].includes(w));
+  for(const kw of [...(keywords||[]),...descWords]){
     const k=String(kw).toLowerCase().replace(/[^a-z]/g,'');
     let i=0; while(i<Math.min(k.length,clean.length)&&k[i]===clean[i])i++;
     if(i>=4){rootNote=`It keeps the “${clean.slice(0,i)}” opening of “${k}”, so the category cue is there without spelling the word out.`;break;}
@@ -55,6 +57,12 @@ function feedback(name,keywords){
     const kCons=k.replace(/[aeiou]/g,''), cCons=clean.replace(/[aeiou]/g,'');
     if(k.length>=4&&kCons.length>=3&&cCons.includes(kCons.slice(0,3))){
       rootNote=`It echoes the sound of “${k}” without spelling it out, so the category cue is there but ownable.`;break;}
+  }
+  if(!rootNote){
+    // Industry-root lexicon: only claimed when the root is literally in
+    // the name, so the fit explanation stays factual (R-056).
+    const ROOTS={paw:'the pet connection',wag:'a happy dog',brew:'brewing',bean:'coffee beans',roast:'roasting',caff:'coffee',koff:'coffee',mug:'the cup in hand',sip:'the first sip',fit:'fitness',flex:'strength and movement',pulse:'energy and heart-rate',gym:'the workout',data:'data',metric:'measurement',insight:'insight from numbers',signal:'finding the signal',groom:'grooming',calm:'calm',gentle:'gentleness',nomad:'travel',voyage:'the journey',roam:'roaming',glow:'radiant skin',skin:'skincare',bake:'baking',crumb:'fresh baking',oven:'the oven'};
+    for(const r of Object.keys(ROOTS)) if(clean.includes(r)){rootNote=`“${cap(r)}” inside it points straight at ${ROOTS[r]}, so the fit reads instantly.`;break;}
   }
   if(rootNote)facts.push(rootNote);
   facts.push(len<=6?`Just ${len} letters — short enough to remember after hearing it once, and easy to type.`

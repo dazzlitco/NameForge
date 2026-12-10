@@ -1,5 +1,22 @@
-// POST /api/generate — AI name generation v5 (NameLama), MULTI-PROVIDER,
-// PARALLEL + SOFT DEADLINES + AVAILABILITY RANKING.
+// POST /api/generate — AI name generation v6 (NameLama), MULTI-PROVIDER,
+// PARALLEL + SOFT DEADLINES + RELEVANCE-FIRST RANKING.
+//
+// v6 (R-056, user directive 2026-12-10): "Just name availability is not a
+// required feature, the available name must be a perfect fit for that
+// business too. It is most important." R-053's availability push produced
+// meaningless letter-soup (Cyleazt, Kneadzy, Fazjour). Changes:
+//   1. Prompt rebuilt around the brief: every candidate must visibly
+//      connect to keywords/description/industry/customer feeling; coined
+//      names built from meaningful morphemes (blends, truncations,
+//      metaphors), pronounceable + spellable; letter-soup banned.
+//      Availability is a bonus, never traded against fit.
+//   2. Fit-aware ranking: composite = fitScore + availability bonus
+//      (avail +6, unknown +2). Fit = model ordering + brief-morpheme
+//      overlap + pronounceability + length. A high-fit taken name now
+//      outranks an irrelevant available one.
+//   3. Pronounceability quality gate rejects unpronounceable candidates.
+//   Speed architecture (parallel calls, soft deadlines, names-only)
+//   unchanged from v5.
 //
 // v4 (R-051) fixed the hang/slowness architecture: parallel calls, hard
 // timeouts, no sequential top-up. v5 (R-053) tunes speed + availability
@@ -36,14 +53,14 @@
 // Returns: {names:[{name, feedback:"", domainStatus}], source:"ai", provider,
 //           model, stats:{pool, available, taken, unknown, calls, ms}}
 const STYLE_GUIDE = {
-  auto: "mostly invented brandable names (like Google, Zillow), with a few evocative or compound names mixed in",
-  brandable: "invented brandable names like Google, Rolex, Kodak — coined, short, memorable, not dictionary words",
-  evocative: "evocative names like RedBull, Forever21 — a vivid word combination that suggests a feeling or image; prefer uncommon words and surprising pairings",
-  phrase: "short phrases like Dollar Shave Club — two or three real words forming a catchy phrase; prefer uncommon words and surprising pairings",
-  compound: "compound words like FedEx, Microsoft, Facebook — two word parts fused into one word; fuse unexpected parts, not the obvious keyword plus a generic suffix",
-  alternate: "alternate spellings like Lyft, Fiverr, Flickr — a real word respelled in a distinctive way",
-  nonenglish: "non-English sounding words like Toyota, Audi, Zara — elegant foreign-feel words",
-  realwords: "real dictionary words like Apple, Amazon, Shell used as a brand name; prefer less common, evocative words over everyday ones",
+  auto: "a mix led by invented-but-suggestive brandable names (like Google, Zillow), with a few evocative or compound names — every name must still point at this business",
+  brandable: "invented brandable names like Google, Zillow, Kodak — coined from meaningful roots of THIS brief (blend or truncate words from the keywords, description, industry or customer feeling), suggestive of the business, never random letters",
+  evocative: "evocative names like RedBull, Virgin — a vivid metaphor or image drawn from this business's world: what it does, how it feels, what the customer gains",
+  phrase: "short phrases like Dollar Shave Club — two or three real words forming a catchy phrase that says something true about this business or its customer",
+  compound: "compound words like FedEx, Microsoft, Snapchat — two meaningful word parts fused into one word, at least one part drawn from this brief's world (not the raw keyword plus a generic suffix)",
+  alternate: "alternate spellings like Lyft, Fiverr, Flickr — a real word connected to this business, respelled in a distinctive but still readable way",
+  nonenglish: "names from a real foreign root like Toyota, Audi, Zara — an actual word or root from another language whose meaning or sound suits this business, not pseudo-foreign letter-soup",
+  realwords: "real dictionary words like Apple, Amazon, Shell used as a brand name — chosen because their meaning or connotation fits this business, not at random",
 };
 const PROVIDERS = {
   openrouter: { keyEnv: "OPENROUTER_API_KEY", url: "https://openrouter.ai/api/v1/chat/completions", format: "openai", defModel: "openai/gpt-4o-mini" },
@@ -100,20 +117,61 @@ async function checkCom(label) {
   return Promise.race([work, sleep(1600).then(() => "unknown")]);
 }
 const GENERIC_SUFFIX = /(hub|ly|nest|pro|labs?|flow|wave|sync|base|spot|loop|forge|stack|wise|path|grid|lane|port|deck|hq|go|up|ify|ster)$/;
-function brandScore(name, kwChunks) {
-  const s = name.toLowerCase().replace(/[^a-z0-9]/g, "");
-  let score = 0;
-  if (s.length >= 6 && s.length <= 9) score += 3; else if (s.length >= 5 && s.length <= 11) score += 1;
+const STOPWORDS = new Set(["the","and","for","with","that","this","from","your","you","our","are","business","company","service","services","app","online","best","new","top","get","make","made","help","helps","using","use","used","all","any","per","via"]);
+function briefWords(kwList, description) {
+  const words = new Set();
+  const add = t => String(t||"").toLowerCase().replace(/[^a-z\s]/g," ").split(/\s+/)
+    .forEach(w => { if (w.length >= 4 && !STOPWORDS.has(w)) words.add(w); });
+  kwList.forEach(add); add(description);
+  return [...words];
+}
+// Pronounceability gate (R-056): reject letter-soup the model still emits.
+// Plausible English clusters (str, thr, sch...) pass; implausible ones
+// (zj, zk, zt, q-without-u, 4+ consonant runs) do not.
+function pronounceable(clean) {
+  if (!/[aeiouy]/.test(clean)) return false;
+  const vowels = (clean.match(/[aeiouy]/g) || []).length;
+  const ratio = vowels / clean.length;
+  if (ratio < 0.2 || ratio > 0.72) return false;
+  if (/[aeiou]{3,}|(aa|ii|uu)$/.test(clean)) return false;  // crazaa-style vowel runs/endings
+  if (/q(?![u])/.test(clean)) return false;                  // q must carry its u
+  if (/[bcdfghjklmnpqrstvwxz]{4,}/.test(clean)) return false; // 4+ consonant run
+  if (/[zqxvj][bcdfgjklmnpqrstvwxz]/.test(clean)) return false; // zj/zk/zt/xc-style clusters
+  if (/[bcdfghjklmnpqrstvwxz][zqxj]/.test(clean)) return false;
+  if (/(.)\1\1/.test(clean)) return false;                  // triple letters
+  return true;
+}
+// Fit score (R-056): how well a name belongs to THIS brief. Model ordering
+// is the strongest signal (it saw the brief); morpheme overlap, sound and
+// length refine it. Range roughly 0..24; availability adds separately.
+function fitScore(c, words) {
+  const s = c._clean;
+  let score = Math.max(0, 10 - c._pos * 0.7);               // model's own ranking
+  let overlap = 0;
+  const sCons = s.replace(/[aeiou]/g, "");
+  for (const w of words) {
+    let i = 0; while (i < Math.min(w.length, s.length) && w[i] === s[i]) i++;
+    if (i >= 4) overlap = Math.max(overlap, 6);              // keeps a brief root (brew~, groom~)
+    else if (s.includes(w.slice(0, 5)) && w.length >= 5) overlap = Math.max(overlap, 5);
+    else if (i >= 3) overlap = Math.max(overlap, 3);
+    else {
+      const wCons = w.replace(/[aeiou]/g, "");
+      if (wCons.length >= 3 && sCons.includes(wCons.slice(0, 3))) overlap = Math.max(overlap, 3); // sound echo (caffiqa ~ coffee)
+    }
+  }
+  score += overlap;
   const vowels = (s.match(/[aeiou]/g) || []).length;
   const ratio = vowels / Math.max(s.length, 1);
-  if (ratio >= 0.3 && ratio <= 0.55) score += 2;               // pronounceable
-  if (!/(.)\1\1/.test(s)) score += 1;                            // no triple letters
-  if (/^[a-z]+$/.test(s)) score += 1;                            // clean single token
-  if (GENERIC_SUFFIX.test(s)) score -= 2;                        // keyword+suffix builds are usually registered
-  if (kwChunks.some(k => k.length >= 3 && s.includes(k))) score -= 2; // contains a keyword chunk
-  if (/[zqxvj]/.test(s)) score += 1;                             // uncommon letters -> likelier unregistered
-  return score;
+  if (ratio >= 0.32 && ratio <= 0.58) score += 3;            // easy to say
+  else if (ratio >= 0.25 && ratio <= 0.65) score += 1;
+  if (!/[bcdfghjklmnpqrstvwxz]{3,}/.test(s)) score += 1;     // no heavy clusters
+  if (s.length >= 5 && s.length <= 9) score += 3;
+  else if (s.length >= 4 && s.length <= 11) score += 1;
+  if (GENERIC_SUFFIX.test(s) && overlap < 6) score -= 2;     // lazy keyword+suffix build
+  return Math.round(score * 10) / 10;
 }
+const AVAIL_BONUS = { avail: 6, unknown: 2, taken: 0 };
+function composite(c) { return c._fit + (AVAIL_BONUS[c._status] || 0); }
 function nearDupe(a, b) {
   if (a === b) return true;
   const [short, long] = a.length <= b.length ? [a, b] : [b, a];
@@ -122,11 +180,12 @@ function nearDupe(a, b) {
   if (short.length >= 6 && a.slice(0, 5) === b.slice(0, 5) && Math.abs(a.length - b.length) <= 2) return true;
   return false;
 }
-// Per-call creative angle so parallel calls don't converge on the same names.
+// Per-call creative angle so parallel calls don't converge — every angle is
+// anchored to the brief (R-056); no angle may trade relevance for novelty.
 const ANGLES = [
-  "Angle for this batch: playful and friendly — names that feel warm and approachable.",
-  "Angle for this batch: maximum distinctiveness — deeply coined, unusual letter combinations, names nobody else would think of. Availability matters more than literal relevance here.",
-  "Angle for this batch: premium and confident — names that feel established and high-end.",
+  "Angle for this batch: root blends — build names by blending or truncating meaningful words from the brief (keywords, description, industry terms, customer benefits) into fresh coined words.",
+  "Angle for this batch: evocative metaphor — names drawn from imagery, feelings and outcomes in this business's world; a customer should sense what it does or how it feels.",
+  "Angle for this batch: premium and confident — polished, established-feeling names still rooted in this brief's vocabulary and connotations.",
 ];
 export async function onRequestPost({ request, env }) {
   const t0 = Date.now();
@@ -143,7 +202,7 @@ export async function onRequestPost({ request, env }) {
     const keywords = kwList.join(", ");
     const kwChunks = kwList.map(k => String(k).toLowerCase().replace(/[^a-z0-9]/g, "")).filter(k => k.length >= 3);
     const style = STYLE_GUIDE[b.style] || STYLE_GUIDE.auto;
-    const randomness = { low: "Stay close to the keywords — direct and relevant.", medium: "Balance relevance with creativity.", high: "Be highly creative and abstract — surprising, startup-style names." }[b.randomness] || "";
+    const randomness = { low: "Stay close to the keywords — direct and relevant.", medium: "Balance relevance with creativity — inventive, but always recognisably about this business.", high: "Be highly creative — surprising metaphors and bold coinages, but every name must still trace back to this brief." }[b.randomness] || "";
     const baseTemp = b.randomness === "high" ? 1.15 : b.randomness === "low" ? 0.55 : 0.95;
     const excl = asArr(b.exclude).map(e => String(e).toLowerCase());
     const avoid = new Set([...avoidArr, ...likedArr].map(s => String(s).toLowerCase()));
@@ -156,7 +215,7 @@ export async function onRequestPost({ request, env }) {
     const poolTarget = Math.min(count * 2, 48);
     const perCall = Math.ceil(poolTarget / calls);
     const maxTokens = perCall * 16 + 60; // names only, ~16 tokens per name
-    const system = "You are a world-class brand naming expert. You invent short, brandable, original business names that a founder could actually register and build a brand on.";
+    const system = "You are a world-class brand naming expert. You invent short, brandable, original business names that fit the specific business in the brief — a name that could belong to any business is a failure, however clever it sounds.";
     const promptFor = i => [
       `Generate ${perCall} business name ideas.`,
       keywords ? `Keywords: ${keywords}.` : "",
@@ -164,12 +223,15 @@ export async function onRequestPost({ request, env }) {
       `Style: ${style}.`,
       randomness,
       ANGLES[i % ANGLES.length],
-      b.maxLength ? `Each name must be at most ${b.maxLength} letters (excluding spaces).` : "Prefer names of 6-10 letters — shorter names are almost always already registered.",
+      b.maxLength ? `Each name must be at most ${b.maxLength} letters (excluding spaces).` : "Prefer names of 5-10 letters.",
       excl.length ? `Never use these words, prefixes or suffixes: ${excl.join(", ")}.` : "",
       likedArr.length ? `The user liked these names — generate more in a similar spirit, but not copies: ${likedArr.slice(0, 24).join(", ")}.` : "",
       avoid.size ? `Do NOT repeat any of these already-shown names: ${[...avoid].slice(0, 80).join(", ")}.` : "",
-      `CRITICAL — domain reality: we check every name's .com and rank available ones first. Almost every real English word, every obvious two-word compound, and every keyword-plus-generic-suffix build (keyword+hub, +ly, +nest, +pro, +go, +up, +labs, +flow, +wave, +sync, +base, +spot, +loop, +forge) already has its .com registered — avoid all of those constructions. At least two thirds of your names must be FULLY INVENTED words: not in any dictionary, not containing a keyword as a recognizable chunk. Invent new roots — blend word fragments, swap vowels, use uncommon letter combinations (z, x, q, v, j, k inside the word), unexpected endings. Think of how Kodak, Xerox, Zillow, Spotify were coined: familiar sounds, never-before-seen words.`,
-      `Rules: pronounceable on first reading, easy to spell after hearing once, no hyphens, no numbers. Every name clearly different from the others — no variants of the same root.`,
+      `THE BRIEF IS EVERYTHING: every name must visibly connect to this business — its keywords${b.description ? ", its description above (weight it heavily)" : ""}, its industry, or the feeling its customer wants. Apply this test to each name before including it: could this name equally suit an unrelated business? If yes, discard it and invent a better-fitting one. A customer hearing the name should sense what the business is or how it feels.`,
+      `HOW TO COIN: build invented names from meaningful parts — blend, truncate or echo real words from the brief's world (the way Spotify echoes "spot/identify", Zillow echoes "zillion/pillow", Kodak is short and snap-happy). Every coined name must be pronounceable on first reading and spellable after hearing it once. BANNED: random letter combinations, unpronounceable consonant clusters, names with no discernible link to the brief, keyword-plus-generic-suffix builds (keyword+hub, +ly, +nest, +pro, +go, +up, +labs, +flow, +wave, +sync, +base, +spot, +loop, +forge), and obvious dictionary compounds.`,
+      `Domain availability is a bonus, never the goal: do not sacrifice fit, meaning or pronounceability to chase an unregistered .com. Distinctive constructions rooted in the brief are welcome; meaningless letter-soup is not, however available it might be.`,
+      `Order your list best-fit first — the names you would pitch to this founder first go at the top.`,
+      `Rules: no hyphens, no numbers. Every name clearly different from the others — no variants of the same root.`,
       `Reply with ONLY a JSON array of name strings: ["NameOne","NameTwo"]`,
     ].filter(Boolean).join("\n");
 
@@ -195,24 +257,27 @@ export async function onRequestPost({ request, env }) {
       return Response.json({ error: "ai provider error", provider: provider.name }, { status: 502 });
     }
     // Merge + dedupe + filter.
+    const words = briefWords(kwList, b.description);
     const seen = new Set();
     let candidates = [];
-    for (const batch of batches) for (const name of batch) {
+    for (const batch of batches) batch.forEach((name, pos) => {
       const k = name.toLowerCase();
-      if (seen.has(k) || avoid.has(k) || excl.some(e => k.includes(e))) continue;
-      if (b.maxLength && name.replace(/\s/g, "").length > b.maxLength) continue;
+      if (seen.has(k) || avoid.has(k) || excl.some(e => k.includes(e))) return;
+      if (b.maxLength && name.replace(/\s/g, "").length > b.maxLength) return;
       const clean = k.replace(/[^a-z0-9]/g, "");
       const minLen = b.maxLength && b.maxLength < 4 ? 3 : 4; // no fragments ("App", "Ren")
-      if (clean.length < minLen) continue;
-      if (["app","web","pro","hub","lab","name","brand","shop","store","online","site","tech","cloud","data","media","group","best","top","one","all","new","free","easy","fast","smart"].includes(clean)) continue;
-      if (kwChunks.includes(clean)) continue; // never echo a keyword
-      if (/(.)\1\1/.test(clean)) continue; // no triple-letter oddities ("Wexxxo")
-      seen.add(k); candidates.push({ name, feedback: "", _clean: clean });
-    }
-    // Choose which candidates earn an RDAP check: strongest first, with
+      if (clean.length < minLen) return;
+      if (["app","web","pro","hub","lab","name","brand","shop","store","online","site","tech","cloud","data","media","group","best","top","one","all","new","free","easy","fast","smart"].includes(clean)) return;
+      if (kwChunks.includes(clean)) return; // never echo a keyword
+      if (/(.)\1\1/.test(clean)) return; // no triple-letter oddities ("Wexxxo")
+      if (!pronounceable(clean)) return; // letter-soup gate (R-056)
+      seen.add(k); candidates.push({ name, feedback: "", _clean: clean, _pos: pos });
+    });
+    // Choose which candidates earn an RDAP check: best fit first, with
     // near-duplicates demoted so checks cover diverse names.
     const rdapBudget = 49 - calls; // calls + checks <= 49 (free-plan limit 50)
-    candidates.sort((a, z) => brandScore(z.name, kwChunks) - brandScore(a.name, kwChunks));
+    candidates.forEach(c => c._fit = fitScore(c, words));
+    candidates.sort((a, z) => z._fit - a._fit);
     const toCheck = [], demoted = [];
     for (const c of candidates) {
       if (toCheck.length < rdapBudget && !toCheck.some(t => nearDupe(t._clean, c._clean))) toCheck.push(c);
@@ -228,10 +293,10 @@ export async function onRequestPost({ request, env }) {
     demoted.forEach(c => c._status = "unknown");
     candidates = [...toCheck, ...demoted];
 
-    // Rank: available first, then unknown, then taken (marked, not hidden) —
-    // brandability breaks ties. One response, no waiting for perfection.
-    const rankOf = s => s === "avail" ? 0 : s === "unknown" ? 1 : 2;
-    candidates.sort((a, z) => rankOf(a._status) - rankOf(z._status) || brandScore(z.name, kwChunks) - brandScore(a.name, kwChunks));
+    // Rank by fit x availability (R-056): available+high-fit first, but a
+    // high-fit taken name outranks an irrelevant available one. Taken names
+    // stay visible and marked — fit is the product, availability the bonus.
+    candidates.sort((a, z) => composite(z) - composite(a) || z._fit - a._fit);
     const stats = {
       pool: candidates.length,
       available: candidates.filter(c => c._status === "avail").length,
@@ -241,7 +306,7 @@ export async function onRequestPost({ request, env }) {
     };
     stats.takenFiltered = stats.taken; // back-compat for older frontends
     const out = candidates.slice(0, count)
-      .map(c => ({ name: c.name, feedback: c.feedback, domainStatus: c._status }));
+      .map(c => ({ name: c.name, feedback: c.feedback, domainStatus: c._status, fit: c._fit }));
     return Response.json({ source: "ai", provider: provider.name, model, names: out, stats });
   } catch (e) {
     // Never hang, never 1101: clean JSON error, frontend falls back locally.
