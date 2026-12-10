@@ -77,7 +77,7 @@ def head(title, desc, url, schema):
 <link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="NameLama"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og-image?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/og-image?v=2">
 <script type="application/ld+json">{json.dumps(schema)}</script>
 {GA}
-<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><link rel="stylesheet" href="styles.css?v=59"><link rel="stylesheet" href="pages.css?v=59"></head>
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><link rel="stylesheet" href="styles.css?v=60"><link rel="stylesheet" href="pages.css?v=60"></head>
 <body>
 {HEADER}
 """
