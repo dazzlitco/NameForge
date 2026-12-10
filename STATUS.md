@@ -1,4 +1,7 @@
-## Latest: R-065 category pages Wave 3 (2026-12-10) — see RECORD_REGISTER R-065
+## Latest: R-066 category pages Wave 4 (2026-12-10) — see RECORD_REGISTER R-066
+- 47 more category pages live (130 total + index, 8 groups incl. new Education); sitemap 137 URLs. No candidates skipped. Wave 5 = diminishing returns; next SEO lever blog guides / GSC-driven pages. Owner: resubmit sitemap in GSC/Bing.
+
+## Earlier: R-065 category pages Wave 3 (2026-12-10) — see RECORD_REGISTER R-065
 - 30 more category pages live (83 total + index); sitemap 90 URLs. Gaming/social handles skipped as off-brand. Wave 4 candidates in R-065. Owner: resubmit sitemap in GSC/Bing.
 
 ## Latest: R-064 category pages Wave 2 (2026-12-10) — see RECORD_REGISTER R-064
@@ -8,7 +11,7 @@
 - 25 category pages (/<slug>-name-generator) + /name-generators index live; scripts/build_categories.py + scripts/categories.py in repo (Wave 2 data-only). Namelix has no category pages/sitemap; Brandolia blog-led — category SEO is open territory. Sitemap 32 URLs, llms.txt updated, footer link site-wide, /app accepts desc/style deep-link params. Assets ?v=58.
 
 # Namelix Clone / NameLama — STATUS
-Last updated: 2026-12-10 (R-065 category pages Wave 3; 83 category pages, sitemap 90 URLs; namelama.com live)
+Last updated: 2026-12-10 (R-066 category pages Wave 4; 130 category pages, sitemap 137 URLs; namelama.com live)
 
 ## Current state
 - Repo: https://github.com/dazzlitco/NameLama (public, main; renamed from dazzlitco/Zeonym by owner 2026-12-10, old URL 301-redirects) — every build step pushed. Source at `~/workspace/namelix-site/` (static site, no build step).
