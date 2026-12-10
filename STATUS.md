@@ -1,3 +1,6 @@
+## Latest: R-065 category pages Wave 3 (2026-12-10) — see RECORD_REGISTER R-065
+- 30 more category pages live (83 total + index); sitemap 90 URLs. Gaming/social handles skipped as off-brand. Wave 4 candidates in R-065. Owner: resubmit sitemap in GSC/Bing.
+
 ## Latest: R-064 category pages Wave 2 (2026-12-10) — see RECORD_REGISTER R-064
 - 28 more category pages live (53 total + /name-generators index, 7 groups); sitemap 60 URLs, llms.txt regenerated. Wave 3 candidates recorded in R-064. Owner: resubmit sitemap in GSC/Bing.
 
