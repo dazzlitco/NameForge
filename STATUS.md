@@ -2,11 +2,11 @@
 Last updated: 2026-12-10 (R-049 rebrand)
 
 ## Current state
-- Repo: https://github.com/dazzlitco/Zeonym (public, main) — every build step pushed. Source at `~/workspace/namelix-site/` (static site, no build step).
+- Repo: https://github.com/dazzlitco/NameLama (public, main; renamed from dazzlitco/Zeonym by owner 2026-12-10, old URL 301-redirects) — every build step pushed. Source at `~/workspace/namelix-site/` (static site, no build step).
 - **LIVE: https://zeonym.pages.dev/** (user's new Cloudflare Pages project "zeonym", 2026-12-06) — serves the full site; /api/domain verified working (200, fast); **/api/generate LIVE with AI** — owner added OPENROUTER_API_KEY + AI_PROVIDER=openrouter + AI_MODEL=openai/gpt-4o-mini and redeployed; verified 2026-12-06 ~13:38 PST returning source:"ai" via OpenRouter gpt-4o-mini (the earlier 501 "no-key" state is resolved).
-- Mirror: https://dazzlitco.github.io/Zeonym/ (GitHub Pages, same repo content, demo engine only — no /api functions).
+- Mirror: https://dazzlitco.github.io/NameLama/ (GitHub Pages, same repo content, demo engine only — no /api functions).
 - The old nameforge-9xh.pages.dev stopped resolving on 2026-12-06 and is superseded by the zeonym project.
-- **BRAND: NameLama — namelama.com** (user decision 2026-12-10, R-048; RDAP-verified unregistered, no exact-name conflict). Replaces Zeonym (locked R-028, retired as unsuitable for a naming app; zeonym.com purchase was never confirmed). Owner steps pending: buy namelama.com, rename repo, attach custom domain.
+- **BRAND: NameLama — namelama.com** (user decision 2026-12-10, R-048; RDAP-verified unregistered, no exact-name conflict). Replaces Zeonym (locked R-028, retired as unsuitable for a naming app; zeonym.com purchase was never confirmed). Repo rename DONE 2026-12-10 (dazzlitco/NameLama). Owner steps pending: buy namelama.com, attach custom domain.
 
 ## What the site is now
 - Homepage (index.html): animated hero + working keyword form, live demo section (real generator inline), "Why a branded name?" (bubble cluster with real brand logos — Google centre + user-supplied Netflix, Alphabet, Roblox, Meta, Disney+, YouTube, DeepSeek, Spotify, Amazon — plus the live Shrink Ray widget), concepts gallery (4 AI brand boards), How it works, Style explorer, Brand studio, domain-checker strip, CTA, full footer.
@@ -34,7 +34,7 @@ Last updated: 2026-12-10 (R-049 rebrand)
 - Records (this file + RECORD_REGISTER.md) are mirrored in the repo root so any future AI can continue from them; never put secrets in them.
 
 ## Next steps (owner / pending)
-1. Owner: buy namelama.com, rename the GitHub repo (currently dazzlitco/Zeonym), attach namelama.com as the Cloudflare Pages custom domain (app intended at app.namelama.com). Until then live URL stays zeonym.pages.dev.
+1. Owner: buy namelama.com and attach it as the Cloudflare Pages custom domain (app intended at app.namelama.com). Repo rename to dazzlitco/NameLama already done 2026-12-10. Until the domain is attached, live URL stays zeonym.pages.dev.
 2. Production model switch at public launch (parked until then).
 3. Production outlined-vector NameLama wordmark (noted in brand/BRAND.md).
 4. Known product gaps if building resumes: in-app multi-register trademark search; full brand-identity kit generator.

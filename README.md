@@ -1,6 +1,6 @@
 # NameLama — START HERE
 
-Business name generator: an original implementation of the Namelix (namelix.com) flow, built v1 on 2026-12-06. Brand: **NameLama** (namelama.com) since 2026-12-10 (R-048/R-049) — replaced Zeonym, the coined name locked 2026-12-06 and judged unsuitable for a naming app. Domain purchase, repo rename (currently dazzlitco/Zeonym) and custom-domain attach are owner steps, pending at time of writing.
+Business name generator: an original implementation of the Namelix (namelix.com) flow, built v1 on 2026-12-06. Brand: **NameLama** (namelama.com) since 2026-12-10 (R-048/R-049) — replaced Zeonym, the coined name locked 2026-12-06 and judged unsuitable for a naming app. Repo renamed to dazzlitco/NameLama on 2026-12-10; domain purchase and custom-domain attach are owner steps, pending at time of writing.
 
 ## Run it
 Static site, no build step. Open `index.html` (homepage + domain search) and `app.html` (generator), or serve the folder with any static host (GitHub Pages, Cloudflare Pages, Netlify).
