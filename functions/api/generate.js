@@ -206,16 +206,22 @@ export async function onRequestPost({ request, env }) {
       if (clean.length < minLen) continue;
       if (["app","web","pro","hub","lab","name","brand","shop","store","online","site","tech","cloud","data","media","group","best","top","one","all","new","free","easy","fast","smart"].includes(clean)) continue;
       if (kwChunks.includes(clean)) continue; // never echo a keyword
+      if (/(.)\1\1/.test(clean)) continue; // no triple-letter oddities ("Wexxxo")
       seen.add(k); candidates.push({ name, feedback: "", _clean: clean });
     }
     // Choose which candidates earn an RDAP check: strongest first, with
     // near-duplicates demoted so checks cover diverse names.
-    const rdapBudget = 44 - calls;
+    const rdapBudget = 49 - calls; // calls + checks <= 49 (free-plan limit 50)
     candidates.sort((a, z) => brandScore(z.name, kwChunks) - brandScore(a.name, kwChunks));
     const toCheck = [], demoted = [];
     for (const c of candidates) {
       if (toCheck.length < rdapBudget && !toCheck.some(t => nearDupe(t._clean, c._clean))) toCheck.push(c);
       else demoted.push(c);
+    }
+    // Fill any leftover check budget with demoted near-dupes rather than
+    // showing them as "unknown" — an unchecked slot is a wasted slot.
+    for (let i = demoted.length - 1; i >= 0 && toCheck.length < rdapBudget; i--) {
+      toCheck.push(demoted.splice(i, 1)[0]);
     }
     const statuses = await Promise.all(toCheck.map(c => checkCom(c._clean)));
     toCheck.forEach((c, i) => c._status = statuses[i]);
