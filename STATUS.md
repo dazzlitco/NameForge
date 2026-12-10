@@ -1,3 +1,6 @@
+## Latest: R-068 sitemap resubmitted in GSC (2026-12-10)
+- Owner resubmitted sitemap in GSC — showing 137 pages. Bing resubmission unconfirmed. Watch indexing + GA4.
+
 ## Latest: R-067 homepage internal linking (2026-12-10) — see RECORD_REGISTER R-067
 - Homepage "Popular name generators" section (16 category cards + hub link, before final CTA); footer "Popular Generators" column (8 categories + hub) on all 137 pages via template regen. Assets ?v=59.
 
