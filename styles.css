@@ -179,6 +179,7 @@ input[type=range].wiz-range{width:100%;accent-color:#0E6E7E;height:28px}
 .switch input:checked+.track{background:#17B978}
 .switch input:checked+.track::after{left:21px}
 .results-status{font-size:14px;color:#55666B;margin:2px 0 16px;min-height:20px}
+.model-tag{font-size:12px;color:#8AA0A5;margin:-12px 0 14px;letter-spacing:.02em}
 .mosaic{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 @media(max-width:1099px){.mosaic{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:819px){.mosaic{grid-template-columns:repeat(3,1fr)}}

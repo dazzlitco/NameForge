@@ -1,5 +1,15 @@
-// POST /api/generate — AI name generation v7 (NameLama), MULTI-PROVIDER,
-// PARALLEL + SOFT DEADLINES + FIT-AND-AVAILABLE RANKING.
+// POST /api/generate — AI name generation v8 (NameLama), MULTI-PROVIDER,
+// PARALLEL + SOFT DEADLINES + FIT-AND-AVAILABLE RANKING + MODEL ROTATION.
+//
+// v8 (R-058): model rotation. AI_POOL env lists weighted models
+// (`model@weight;provider:model@weight`, provider defaults to
+// openrouter); unset -> STARTER_POOL via the existing OpenRouter key;
+// "off" -> legacy single model. Each browser session is deterministically
+// assigned one pool model (hash of the session id the frontend sends),
+// so a session stays on one model across batches while different
+// sessions spread across models for quality comparison. If every call
+// on the picked model fails, the generation retries once on the next
+// pool entry. Response tags provider+model actually used + fallback.
 //
 // v7 (R-057): first batch must be genuinely usable — strong fit AND
 // available. Larger pool checked deeper within the same subrequest budget;
@@ -56,9 +66,9 @@
 // and the frontend falls back to the local demo engine.
 //
 // Body: {keywords:[], description, style, randomness, exclude:[], maxLength,
-//        count, liked:[], avoid:[]}
+//        count, liked:[], avoid:[], session}
 // Returns: {names:[{name, feedback:"", domainStatus}], source:"ai", provider,
-//           model, stats:{pool, available, taken, unknown, calls, ms}}
+//           model, fallback, stats:{pool, available, taken, unknown, calls, ms}}
 const STYLE_GUIDE = {
   auto: "a mix led by invented-but-suggestive brandable names (like Google, Zillow), with a few evocative or compound names — every name must still point at this business",
   brandable: "invented brandable names like Google, Zillow, Kodak — coined from meaningful roots of THIS brief (blend or truncate words from the keywords, description, industry or customer feeling), suggestive of the business, never random letters",
@@ -86,6 +96,83 @@ function pickProvider(env) {
   if (forced && PROVIDERS[forced]) { const key = keyOf(env, PROVIDERS[forced]); if (key) return { name: forced, ...PROVIDERS[forced], key }; }
   for (const [name, p] of Object.entries(PROVIDERS)) { const key = keyOf(env, p); if (key) return { name, ...p, key }; }
   return null;
+}
+// ---- Model rotation (R-058) ----
+// AI_POOL env: semicolon-separated entries `model@weight` (provider
+// defaults to openrouter) or `provider:model@weight` for direct
+// providers. Model slugs contain slashes (openai/gpt-4o-mini) and may
+// carry variant suffixes (:free, :batch) — a prefix only counts as a
+// provider when it exactly matches a PROVIDERS key. Precedence:
+// AI_POOL env ("off" or a single entry = no rotation) > starter pool
+// below > legacy AI_PROVIDER/AI_MODEL single-model behaviour.
+// Starter pool verified against the OpenRouter models API 2026-12-10
+// (pricing per 1M tokens in/out): gpt-4o-mini $0.15/$0.60,
+// claude-sonnet-5.5 $2.00/$10.00, deepseek-chat $0.32/$0.89,
+// gemini-3.6-flash $0.75/$3.75.
+const STARTER_POOL = [
+  { provider: "openrouter", model: "openai/gpt-4o-mini", weight: 2 },
+  { provider: "openrouter", model: "anthropic/claude-sonnet-5.5", weight: 1 },
+  { provider: "openrouter", model: "deepseek/deepseek-chat", weight: 1 },
+  { provider: "openrouter", model: "google/gemini-3.6-flash", weight: 1 },
+];
+function parsePool(raw) {
+  if (raw == null) return null;              // unset -> starter pool
+  const s = String(raw).trim();
+  if (!s) return null;
+  if (/^off$/i.test(s)) return [];           // rotation disabled -> legacy
+  const out = [];
+  for (const part of s.split(/[;,]/)) {
+    const entry = part.trim();
+    if (!entry) continue;
+    let body = entry, weight = 1;
+    const at = entry.lastIndexOf("@");
+    if (at >= 0) {
+      body = entry.slice(0, at).trim();
+      weight = Number(entry.slice(at + 1).trim());
+      if (!Number.isFinite(weight) || weight <= 0) continue; // malformed -> ignore entry
+    }
+    let provider = "openrouter", model = body;
+    const colon = body.indexOf(":");
+    if (colon > 0 && PROVIDERS[body.slice(0, colon).toLowerCase()]) {
+      provider = body.slice(0, colon).toLowerCase();
+      model = body.slice(colon + 1).trim();
+    }
+    if (!model || /\s/.test(model)) continue; // malformed -> ignore entry
+    const dupe = out.find(e => e.provider === provider && e.model === model);
+    if (dupe) dupe.weight += weight; else out.push({ provider, model, weight });
+  }
+  return out; // [] when every entry malformed -> legacy (safe default)
+}
+function hashSession(id) { // FNV-1a: same session id -> same pick, always
+  let h = 0x811c9dc5;
+  for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0) / 4294967296;
+}
+function pickFromPool(pool, sessionId) {
+  const total = pool.reduce((a, e) => a + e.weight, 0);
+  const valid = typeof sessionId === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(sessionId);
+  let r = (valid ? hashSession(sessionId) : Math.random()) * total;
+  for (const e of pool) { r -= e.weight; if (r < 0) return e; }
+  return pool[pool.length - 1];
+}
+function resolvePool(env) {
+  // Usable entries [{provider:{...}, model, weight}], or null for legacy.
+  const parsed = parsePool(env.AI_POOL);
+  let entries;
+  if (parsed === null) {
+    // Starter pool only when it can actually run and the owner hasn't
+    // forced a different provider; otherwise legacy behaviour.
+    const forced = (env.AI_PROVIDER || "").toLowerCase();
+    if (forced && forced !== "openrouter") return null;
+    entries = STARTER_POOL;
+  } else entries = parsed;
+  const usable = [];
+  for (const e of entries) {
+    const p = PROVIDERS[e.provider];
+    const key = p && keyOf(env, p);
+    if (key) usable.push({ provider: { name: e.provider, ...p, key }, model: e.model, weight: e.weight });
+  }
+  return usable.length ? usable : null;
 }
 const PROVIDER_TIMEOUT_MS = 18000; // hard cap per model call — never hang
 async function callModel(provider, model, system, prompt, temperature, maxTokens) {
@@ -342,11 +429,20 @@ function angleFor(styleKey, i) {
 export async function onRequestPost({ request, env }) {
   const t0 = Date.now();
   try {
-    const provider = pickProvider(env);
-    if (!provider) return Response.json({ source: "no-key", names: [] }, { status: 501 });
     let b;
     try { b = await request.json(); } catch { return Response.json({ error: "bad json" }, { status: 400 }); }
-    const model = env.AI_MODEL || provider.defModel;
+    // Rotation (R-058): session-sticky weighted pick, next pool entry as
+    // the single fallback. Legacy single-model when no pool resolves.
+    const pool = resolvePool(env);
+    let attempts;
+    if (pool) {
+      const picked = pickFromPool(pool, b.session);
+      attempts = [picked, ...pool.filter(e => e !== picked)].slice(0, 2);
+    } else {
+      const provider = pickProvider(env);
+      if (!provider) return Response.json({ source: "no-key", names: [] }, { status: 501 });
+      attempts = [{ provider, model: env.AI_MODEL || provider.defModel }];
+    }
     const count = Math.min(Math.max(b.count || 24, 6), 36);
     const asArr = v => Array.isArray(v) ? v : (v == null ? [] : [v]); // tolerate scalar shapes — a string keywords crashed .join with an uncaught TypeError (CF 1101)
     const likedArr = asArr(b.liked), avoidArr = asArr(b.avoid);
@@ -396,27 +492,41 @@ export async function onRequestPost({ request, env }) {
       `Reply with ONLY a JSON array of name strings: ["NameOne","NameTwo"]`,
     ].filter(Boolean).join("\n");
 
-    const states = Array.from({ length: calls }, () => ({ done: false, ok: false, value: null }));
-    const pending = states.map((st, i) =>
-      callModel(provider, model, system, promptFor(i),
-        Math.min(1.3, Math.max(0.3, baseTemp + [0, 0.18, -0.1][i % 3])), maxTokens)
-        .then(v => { st.done = true; st.ok = true; st.value = v; },
-              () => { st.done = true; st.ok = false; }));
-    // Soft deadline: proceed when the pool is usable; hard-bounded by the
-    // per-call 18s timeouts, so this loop always terminates.
-    for (;;) {
-      const done = states.filter(s => s.done);
-      const okCount = states.filter(s => s.ok).length;
-      const elapsed = Date.now() - t0;
-      if (done.length === calls) break;
-      if (okCount >= 2 && elapsed >= 2500) break;      // enough pool; don't wait for a straggler
-      if (okCount >= 1 && elapsed >= 6000) break;      // one good batch beats a long wait
-      await Promise.race([Promise.allSettled(pending), sleep(200)]);
+    // Fan-out per attempt (R-058): all parallel calls use the session's
+    // model. Partial success (>=1 call) never triggers fallback — no
+    // double-spend. Only a total failure retries, once, on the next
+    // pool entry. Soft deadlines per attempt; a dead attempt is
+    // abandoned at 9s so fallback fits the frontend's 20s deadline, and
+    // the whole generation fails fast by 16s to the local engine.
+    let batches = [], usedEntry = attempts[0], fallback = false, callsMade = 0;
+    for (let a = 0; a < attempts.length; a++) {
+      const entry = attempts[a];
+      const attemptStart = Date.now();
+      const states = Array.from({ length: calls }, () => ({ done: false, ok: false, value: null }));
+      const pending = states.map((st, i) =>
+        callModel(entry.provider, entry.model, system, promptFor(i),
+          Math.min(1.3, Math.max(0.3, baseTemp + [0, 0.18, -0.1][i % 3])), maxTokens)
+          .then(v => { st.done = true; st.ok = true; st.value = v; },
+                () => { st.done = true; st.ok = false; }));
+      callsMade += calls;
+      for (;;) {
+        const done = states.filter(s => s.done);
+        const okCount = states.filter(s => s.ok).length;
+        const attemptElapsed = Date.now() - attemptStart;
+        if (done.length === calls) break;
+        if (okCount >= 2 && attemptElapsed >= 2500) break;  // enough pool; don't wait for a straggler
+        if (okCount >= 1 && attemptElapsed >= 6000) break;  // one good batch beats a long wait
+        if (okCount === 0 && a < attempts.length - 1 && attemptElapsed >= 9000) break; // dead model -> fallback
+        if (okCount === 0 && Date.now() - t0 >= 16000) break; // fail fast, never wedge
+        await Promise.race([Promise.allSettled(pending), sleep(200)]);
+      }
+      batches = states.filter(s => s.ok).map(s => s.value);
+      if (batches.length) { usedEntry = entry; fallback = a > 0; break; }
     }
-    const batches = states.filter(s => s.ok).map(s => s.value);
     if (!batches.length) {
-      return Response.json({ error: "ai provider error", provider: provider.name }, { status: 502 });
+      return Response.json({ error: "ai provider error", provider: attempts[0].provider.name, model: attempts[0].model, fallback: attempts.length > 1 }, { status: 502 });
     }
+    const provider = usedEntry.provider, model = usedEntry.model;
     // Merge + dedupe + filter.
     const words = briefWords(kwList, b.description);
     const seen = new Set();
@@ -438,7 +548,7 @@ export async function onRequestPost({ request, env }) {
     // Score every candidate, then spend RDAP checks deep into the pool:
     // best clean fit first, pattern-diverse, near-duplicates penalised so
     // checks cover genuinely different names (R-057).
-    const rdapBudget = 49 - calls; // calls + checks <= 49 (free-plan limit 50)
+    const rdapBudget = Math.max(10, 49 - callsMade); // calls + checks <= 49 (free-plan limit 50), fallback calls counted
     candidates.forEach(c => {
       c._fit = fitScore(c, words, b.style);
       c._risk = brandRisk(c._clean, words);
@@ -510,7 +620,7 @@ export async function onRequestPost({ request, env }) {
       available: candidates.filter(c => c._status === "avail").length,
       taken: candidates.filter(c => c._status === "taken").length,
       unknown: candidates.filter(c => c._status === "unknown").length,
-      calls, ms: Date.now() - t0,
+      calls: callsMade, ms: Date.now() - t0, poolSize: pool ? pool.length : 1,
       checked: toCheck.length,
       soupDemoted: candidates.filter(c => c._soup).length,
       riskDemoted: candidates.filter(c => c._risk).length,
@@ -518,7 +628,7 @@ export async function onRequestPost({ request, env }) {
     stats.takenFiltered = stats.taken; // back-compat for older frontends
     const out = candidates.slice(0, count)
       .map(c => ({ name: c.name, feedback: c.feedback, domainStatus: c._status, fit: c._fit, score: Math.round(baseScore(c) * 10) / 10, ...(c._soup ? { soup: true } : {}), ...(c._risk ? { risk: c._risk } : {}) }));
-    return Response.json({ source: "ai", provider: provider.name, model, names: out, stats });
+    return Response.json({ source: "ai", provider: provider.name, model, fallback, names: out, stats });
   } catch (e) {
     // Never hang, never 1101: clean JSON error, frontend falls back locally.
     return Response.json({ error: "ai provider error" }, { status: 502 });

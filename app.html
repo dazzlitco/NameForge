@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Business Name Generator — NameLama</title><meta name="description" content="Generate short, brandable business names with AI. Best-fit names first with .com availability highlighted, logo preview on every card.">
-<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=53"></head>
+<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=54"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
 <nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved();return false">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
@@ -123,6 +123,7 @@
     </div>
   </div>
   <p class="results-status" id="rstatus">Four quick steps above — keywords, style, randomness, settings — then hit <b>Generate names</b>. Save ♥ the names you like — the next batch leans into your taste.</p>
+  <p class="model-tag" id="model-tag" style="display:none"></p>
   <div class="first-load" id="first-load"><img src="brand/namelama-icon.svg" alt=""><p id="first-load-text">Inventing names…</p></div>
   <div class="mosaic" id="results"></div>
   <div class="empty" id="empty" style="display:none"></div>
@@ -188,8 +189,8 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=53"></script>
-<script src="cards.js?v=53"></script>
+<script src="generator.js?v=54"></script>
+<script src="cards.js?v=54"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -326,11 +327,37 @@ function clearDescription(){
 }
 
 /* ---------- generation (progressive batches) ---------- */
+/* Session id (R-058): the server hashes it to assign this session one
+   model from the rotation pool, sticky across batches. New tab/session
+   = new assignment. */
+function nlSession(){
+  try{
+    let s=sessionStorage.getItem('nl_session');
+    if(!s){
+      s=(window.crypto&&crypto.randomUUID)?crypto.randomUUID()
+        :Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+      sessionStorage.setItem('nl_session',s);
+    }
+    return s;
+  }catch(e){
+    return window._nlSession||(window._nlSession=Math.random().toString(36).slice(2,14));
+  }
+}
 function requestBody(){
   return {keywords:keywords(),description:$('desc').value.trim(),style,randomness,
     exclude:$('exclude').value.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean),
-    maxLength:+$('maxlen').value||0,count:BATCH,
+    maxLength:+$('maxlen').value||0,count:BATCH,session:nlSession(),
     liked:[...new Set([...saved,...liked])],avoid:[...seen,...disliked]};
+}
+/* Model tag (R-058): which model actually produced these names, shown
+   small and muted so fit quality can be compared per model while tuning. */
+function showModelTag(d){
+  const el=$('model-tag'); if(!el)return;
+  if(d&&d.model){
+    const short=String(d.model).split('/').pop();
+    el.textContent='model: '+short+(d.fallback?' (fallback)':'');
+    el.style.display='';
+  }else el.style.display='none';
 }
 const AI_DEADLINE_MS=20000; // hard cap: UI reaches a terminal state regardless
 async function fetchBatch(token){
@@ -345,6 +372,7 @@ async function fetchBatch(token){
       if(!r.ok)throw new Error('api '+r.status);
       const d=await r.json();
       if(!d.names||!d.names.length)throw new Error('empty');
+      showModelTag(d);
       return d.names;
     })();
     // Race a plain deadline too: even if the fetch promise never settles
@@ -611,6 +639,7 @@ async function startGenerate(){
   view='results'; syncSeg(); stashedResults=null;
   seen=new Set(); batchesLoaded=0; totalShown=0; availShown=0; aiDown=false;
   $('results').innerHTML='';
+  showModelTag(null);
   $('rstatus').textContent='Inventing names…';
   $('empty').style.display='none';
   $('more-row').classList.remove('on');
