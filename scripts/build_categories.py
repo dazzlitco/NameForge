@@ -22,7 +22,6 @@ FOOTER = """<footer>
     </div>
     <div class="foot-col"><h4>Product</h4>
       <a href="app.html">Name Generator</a>
-      <a href="name-generators.html">Name Generators by Category</a>
       <a href="domain-search.html">Domain Search</a>
       <a href="create-logo.html">Logo Maker</a>
     </div>
@@ -31,6 +30,17 @@ FOOTER = """<footer>
       <a href="index.html#concepts">Brand concepts</a>
       <a href="index.html#styles">Naming styles</a>
       <a href="index.html#demo">Live demo</a>
+    </div>
+    <div class="foot-col"><h4>Popular Generators</h4>
+      <a href="coffee-shop-name-generator.html">Coffee Shop Name Generator</a>
+      <a href="restaurant-name-generator.html">Restaurant Name Generator</a>
+      <a href="clothing-brand-name-generator.html">Clothing Brand Name Generator</a>
+      <a href="bakery-name-generator.html">Bakery Name Generator</a>
+      <a href="salon-name-generator.html">Salon Name Generator</a>
+      <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
+      <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
+      <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
+      <a href="name-generators.html">All 130 Name Generators →</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>
@@ -67,7 +77,7 @@ def head(title, desc, url, schema):
 <link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="NameLama"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og-image"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/og-image">
 <script type="application/ld+json">{json.dumps(schema)}</script>
 {GA}
-<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><link rel="stylesheet" href="styles.css?v=58"><link rel="stylesheet" href="pages.css?v=58"></head>
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><link rel="stylesheet" href="styles.css?v=59"><link rel="stylesheet" href="pages.css?v=59"></head>
 <body>
 {HEADER}
 """
