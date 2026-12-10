@@ -33,23 +33,51 @@ function genOne(style,keywords,randomness){
   if(randomness==='low'&&kw&&!name.toLowerCase().includes(kw.slice(0,3))&&Math.random()<.6) name=kw+syllable();
   return name.replace(/\s+/g,' ').trim();
 }
-function feedback(name){
+function feedback(name,keywords){
   // Local name feedback (modal). Since R-053 the AI batch returns names
-  // only — feedback tokens were ~40% of generation time — so this carries
-  // the modal. Keep it specific to the name, never invented claims.
+  // only, so this carries the modal. Every sentence is checked against the
+  // actual name (R-054): length, doubled letters, clusters, keyword root.
+  // Never assert a property the name does not have.
   const clean=name.toLowerCase().replace(/[^a-z]/g,'');
   const len=clean.length;
-  const syllables=Math.max(1,(clean.match(/[aeiouy]+/g)||[]).length);
-  const bits=[];
-  bits.push(len<=7?`Short at ${len} letters — easy to remember, type and say.`
-    :len<=10?`${len} letters and ${syllables} syllable${syllables===1?'':'s'} — a comfortable length for a brand name.`
-    :`At ${len} letters it is on the long side — check it still works spoken aloud.`);
-  if(/^[a-z]+$/i.test(name)&&!/(.)\1\1/.test(name))bits.push('Clean spelling with no doubled-letter traps.');
-  if(/[zqxvj]/.test(clean))bits.push('The uncommon letter gives it a distinctive, ownable feel.');
-  else if(/[aeiou]$/.test(clean))bits.push('Ending on a vowel makes it sound open and friendly.');
-  else if(/(.)\1/.test(clean))bits.push('The doubled letter adds a friendly, memorable rhythm.');
-  else bits.push('Good vowel balance for pronunciation.');
-  return bits.slice(0,2).join(' ');
+  let syllables=(clean.match(/[aeiouy]+/g)||[]).length;
+  if(/[^aeiou]e$/.test(clean)&&syllables>1)syllables--; // silent final e
+  syllables=Math.max(1,syllables);
+  const facts=[];
+  // Keyword root: only claimed on a real shared opening of 4+ letters.
+  let rootNote=null;
+  for(const kw of (keywords||[])){
+    const k=String(kw).toLowerCase().replace(/[^a-z]/g,'');
+    let i=0; while(i<Math.min(k.length,clean.length)&&k[i]===clean[i])i++;
+    if(i>=4){rootNote=`It keeps the “${clean.slice(0,i)}” opening of “${k}”, so the category cue is there without spelling the word out.`;break;}
+    if(k.length>=4&&clean.includes(k)){rootNote=`“${k}” sits right inside it, so what you do is clear at a glance.`;break;}
+    // Phonetic root: same opening consonant skeleton (Caffiqa ~ coffee).
+    const kCons=k.replace(/[aeiou]/g,''), cCons=clean.replace(/[aeiou]/g,'');
+    if(k.length>=4&&kCons.length>=3&&cCons.includes(kCons.slice(0,3))){
+      rootNote=`It echoes the sound of “${k}” without spelling it out, so the category cue is there but ownable.`;break;}
+  }
+  if(rootNote)facts.push(rootNote);
+  facts.push(len<=6?`Just ${len} letters — short enough to remember after hearing it once, and easy to type.`
+    :len<=8?`${len} letters, about ${syllables} syllable${syllables===1?'':'s'} — a comfortable, brandable length.`
+    :len<=11?`${len} letters and about ${syllables} syllables — longer, so check it still works spoken aloud and in a logo.`
+    :`At ${len} letters it is on the long side — say it aloud and check it survives a phone call.`);
+  const dbl=clean.match(/([a-z])\1/);
+  const cluster=clean.match(/[bcdfghjklmnpqrstvwxz]{3,}/);
+  const uncommon=[...new Set(clean.match(/[zqxvj]/g)||[])];
+  const vowelRatio=(clean.match(/[aeiou]/g)||[]).length/Math.max(1,len);
+  if(dbl)facts.push(`The doubled “${dbl[1]}” gives it a friendly, memorable rhythm — just make sure people spell it right.`);
+  else facts.push('No doubled letters, so the spelling is hard to get wrong.');
+  if(cluster)facts.push(`The “${cluster[0]}” consonant run is the one spot to test out loud for pronunciation.`);
+  else if(vowelRatio>=0.35&&vowelRatio<=0.6)facts.push('Vowels and consonants alternate evenly, which usually makes a name easy to pronounce first try.');
+  if(uncommon.length)facts.push(`The ${uncommon.map(c=>'“'+c+'”').join(' and ')} give${uncommon.length===1?'s':''} it a distinctive, ownable edge.`);
+  else if(/[aeiou]$/.test(clean))facts.push('Ending on a vowel makes it sound open and friendly.');
+  else if(/(ly|fy|io|ai|ora|iva|zen|via)$/.test(clean))facts.push('The soft ending gives it a modern, startup feel.');
+  // Deterministic pick of two supporting facts so names don't all read alike.
+  let h=0; for(const c of clean)h=(h*31+c.charCodeAt(0))>>>0;
+  const head=facts.slice(0,rootNote?2:1), rest=facts.slice(head.length);
+  const picked=[];
+  while(rest.length&&picked.length<Math.max(1,3-head.length))picked.push(rest.splice(h%rest.length,1)[0]);
+  return head.concat(picked).join(' ');
 }
 const PALETTES=[['#0e6e7e','#0a4f5c'],['#0ea5e9','#22c55e'],['#f59e0b','#ef4444'],['#111827','#6d28d9'],['#059669','#0ea5e9'],['#dc2626','#f59e0b'],['#2563eb','#7c3aed'],['#0f766e','#84cc16']];
 function palette(name){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;return PALETTES[h%PALETTES.length]}

@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Business Name Generator — NameLama</title><meta name="description" content="Generate short, brandable business names with AI. Available .com names ranked first, logo preview on every card.">
-<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=49"></head>
+<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=50"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
 <nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved();return false">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
@@ -13,14 +13,29 @@
       <p>Keywords in, brandable names out — available .coms ranked first.</p>
     </div>
     <div class="wiz-card">
-      <div class="wiz-tabs" role="tablist">
-        <button class="wiz-tab on" data-tab="style" role="tab">Name Style</button>
-        <button class="wiz-tab" data-tab="rand" role="tab">Randomness</button>
-        <button class="wiz-tab" data-tab="brand" role="tab">Brand Info</button>
-        <button class="wiz-tab" data-tab="settings" role="tab"><span class="tab-ic">⚙</span>Settings</button>
+      <ol class="wiz-steps" aria-label="Name generator steps">
+        <li><button type="button" class="wiz-step on" data-step="1" aria-current="step"><span class="step-num">1</span><span class="step-label">Brand Info</span></button></li>
+        <li><button type="button" class="wiz-step" data-step="2"><span class="step-num">2</span><span class="step-label">Name Style</span></button></li>
+        <li><button type="button" class="wiz-step" data-step="3"><span class="step-num">3</span><span class="step-label">Randomness</span></button></li>
+        <li><button type="button" class="wiz-step" data-step="4"><span class="step-num">4</span><span class="step-label">Settings</span></button></li>
+      </ol>
+      <div class="wiz-progress" aria-hidden="true"><span id="wiz-progress-fill"></span></div>
+
+      <div class="wiz-panel on" id="panel-brand" data-step-panel="1">
+        <h3>About your brand</h3>
+        <p class="wiz-sub">A few keywords is all it takes. The description is optional, but it sharpens the results.</p>
+        <div class="wiz-field">
+          <label for="kw">Keywords</label>
+          <input type="text" id="kw" placeholder="coffee, delivery, fast" autocomplete="off">
+          <p class="hint">Separate keywords with commas. Press Enter to continue.</p>
+        </div>
+        <div class="wiz-field">
+          <label for="desc">What does your business do? <span style="color:#7E8F94;font-weight:500">(optional)</span></label>
+          <textarea id="desc" rows="3" placeholder="One sentence is plenty — e.g. A subscription coffee delivery service for busy offices"></textarea>
+        </div>
       </div>
 
-      <div class="wiz-panel on" id="panel-style">
+      <div class="wiz-panel" id="panel-style" data-step-panel="2">
         <h3>What kind of name?</h3>
         <p class="wiz-sub">Pick a direction — or leave it on Auto and let NameLama mix.</p>
         <div class="opt-grid" id="styles">
@@ -35,7 +50,7 @@
         </div>
       </div>
 
-      <div class="wiz-panel" id="panel-rand">
+      <div class="wiz-panel" id="panel-rand" data-step-panel="3">
         <h3>How adventurous?</h3>
         <p class="wiz-sub">Safer names stay close to your keywords. Creative names wander further — and are more likely to be available.</p>
         <div class="opt-grid cols3" id="rand">
@@ -45,23 +60,9 @@
         </div>
       </div>
 
-      <div class="wiz-panel" id="panel-brand">
-        <h3>About your brand</h3>
-        <p class="wiz-sub">A few keywords is all it takes. The description is optional, but it sharpens the results.</p>
-        <div class="wiz-field">
-          <label for="kw">Keywords</label>
-          <input type="text" id="kw" placeholder="coffee, delivery, fast" autocomplete="off">
-          <p class="hint">Separate keywords with commas. Press Enter to generate.</p>
-        </div>
-        <div class="wiz-field">
-          <label for="desc">What does your business do? <span style="color:#7E8F94;font-weight:500">(optional)</span></label>
-          <textarea id="desc" rows="3" placeholder="One sentence is plenty — e.g. A subscription coffee delivery service for busy offices"></textarea>
-        </div>
-      </div>
-
-      <div class="wiz-panel" id="panel-settings">
+      <div class="wiz-panel" id="panel-settings" data-step-panel="4">
         <h3>Settings</h3>
-        <p class="wiz-sub">Optional fine-tuning. Everything here is remembered for next time.</p>
+        <p class="wiz-sub">Optional fine-tuning — skip straight to Generate if you like. Everything here is remembered for next time.</p>
         <div class="wiz-field">
           <label for="exclude">Blacklist words, prefixes or suffixes</label>
           <input type="text" id="exclude" placeholder="e.g. pro, tech, ly" autocomplete="off">
@@ -92,8 +93,12 @@
       </div>
 
       <div class="wiz-foot">
-        <span class="wiz-note" id="wiz-note">Free · No account · Available names ranked first</span>
-        <button class="btn generate" id="generate-btn" onclick="startGenerate()" disabled>Generate names</button>
+        <span class="wiz-note" id="wiz-note">Add a keyword or two to continue</span>
+        <span class="wiz-nav">
+          <button type="button" class="btn outline wiz-back" id="back-btn" onclick="prevStep()" style="display:none">← Back</button>
+          <button type="button" class="btn generate wiz-next" id="next-btn" onclick="nextStep()" disabled>Next →</button>
+          <button type="button" class="btn generate" id="generate-btn" onclick="startGenerate()" disabled style="display:none">Generate names</button>
+        </span>
       </div>
     </div>
   </div>
@@ -113,7 +118,7 @@
       <button class="btn outline" onclick="backToWizard()">Create New Names</button>
     </div>
   </div>
-  <p class="results-status" id="rstatus">Set your style and keywords above, then hit <b>Generate names</b>. Save ♥ the names you like — the next batch leans into your taste.</p>
+  <p class="results-status" id="rstatus">Four quick steps above — keywords, style, randomness, settings — then hit <b>Generate names</b>. Save ♥ the names you like — the next batch leans into your taste.</p>
   <div class="first-load" id="first-load"><img src="brand/namelama-icon.svg" alt=""><p id="first-load-text">Inventing names…</p></div>
   <div class="mosaic" id="results"></div>
   <div class="empty" id="empty" style="display:none"></div>
@@ -178,8 +183,8 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=49"></script>
-<script src="cards.js?v=49"></script>
+<script src="generator.js?v=50"></script>
+<script src="cards.js?v=50"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -195,10 +200,56 @@ let genToken=0;               // invalidates in-flight batches on new run
 let batchesLoaded=0, totalShown=0, availShown=0, loadingOwner=0, aiDown=false, generating=false;
 let modalItem=null;
 
-/* ---------- wizard tabs ---------- */
-document.querySelectorAll('.wiz-tab').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.wiz-tab').forEach(x=>x.classList.toggle('on',x===t));
-  document.querySelectorAll('.wiz-panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+t.dataset.tab));
+/* ---------- guided wizard steps (R-054) ----------
+   Brand Info → Name Style → Randomness → Settings → Generate.
+   Next/Back walk the steps; the indicator can revisit visited steps but
+   cannot skip ahead, and nothing past Step 1 opens without keywords. */
+let currentStep=1, maxVisitedStep=1;
+const STEP_PANELS={1:'panel-brand',2:'panel-style',3:'panel-rand',4:'panel-settings'};
+const STEP_NOTES={2:'Auto is a good default — or pick a direction, then Next.',
+  3:'Medium is balanced — then Next for optional settings.',
+  4:'Optional settings — generate when you are ready.'};
+function syncStepUI(){
+  const hasKw=keywords().length>0;
+  document.querySelectorAll('.wiz-step').forEach(b=>{
+    const n=+b.dataset.step;
+    const done=n<currentStep||(n===1&&hasKw&&currentStep>1);
+    b.classList.toggle('on',n===currentStep);
+    b.classList.toggle('done',done&&n!==currentStep);
+    b.classList.toggle('visited',n<=maxVisitedStep);
+    b.querySelector('.step-num').textContent=(done&&n!==currentStep)?'✓':n;
+    if(n===currentStep)b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+    b.disabled=generating||n>maxVisitedStep||(n>1&&!hasKw);
+  });
+  $('wiz-progress-fill').style.width=((currentStep-1)/3*100)+'%';
+  $('back-btn').style.display=currentStep>1?'':'none';
+  $('back-btn').disabled=generating;
+  $('next-btn').style.display=currentStep<4?'':'none';
+  $('next-btn').disabled=generating||(currentStep===1&&!hasKw);
+  $('generate-btn').style.display=(currentStep===4||generating)?'':'none';
+  $('wiz-note').textContent=currentStep===1
+    ?(hasKw?'Nice — hit Next to pick a name style.':'Add a keyword or two to continue')
+    :STEP_NOTES[currentStep];
+}
+function goStep(n){
+  n=Math.max(1,Math.min(4,n));
+  if(n>1&&!keywords().length){ // gentle gate, not an error shout
+    n=1; $('kw').focus();
+  }
+  const dir=n>currentStep?'fwd':n<currentStep?'back':'';
+  currentStep=n;
+  maxVisitedStep=Math.max(maxVisitedStep,n);
+  const card=document.querySelector('.wiz-card');
+  card.classList.toggle('dir-fwd',dir==='fwd');
+  card.classList.toggle('dir-back',dir==='back');
+  document.querySelectorAll('.wiz-panel').forEach(p=>p.classList.toggle('on',p.id===STEP_PANELS[n]));
+  syncStepUI();
+}
+function nextStep(){if(currentStep<4)goStep(currentStep+1);}
+function prevStep(){if(currentStep>1)goStep(currentStep-1);}
+document.querySelectorAll('.wiz-step').forEach(b=>b.onclick=()=>{
+  const n=+b.dataset.step;
+  if(n<=maxVisitedStep)goStep(n); // revisit visited steps; no skipping ahead
 });
 function optGroup(id,cb){
   document.querySelectorAll('#'+id+' .opt-card').forEach(c=>c.onclick=()=>{
@@ -211,11 +262,11 @@ optGroup('rand',v=>randomness=v);
 document.querySelectorAll('#tlds .tld-chip').forEach(c=>c.onclick=()=>{c.classList.toggle('on');savePrefs();});
 $('maxlen').oninput=e=>{$('lenval').textContent=e.target.value==0?'None':e.target.value+' letters';savePrefs();};
 ['kw','desc','exclude'].forEach(id=>$(id).addEventListener('input',()=>{savePrefs();syncGenerateBtn();}));
-$('kw').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('generate-btn').disabled)startGenerate();});
+$('kw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nextStep();}});
 
 function keywords(){return $('kw').value.toLowerCase().split(/[,\s]+/).map(s=>s.trim()).filter(Boolean)}
 function selectedTlds(){return [...document.querySelectorAll('#tlds .tld-chip.on')].map(c=>c.dataset.v)}
-function syncGenerateBtn(){syncGenButton()}
+function syncGenerateBtn(){syncGenButton();syncStepUI();}
 
 /* ---------- persistence ---------- */
 function savePrefs(){
@@ -290,6 +341,10 @@ function localBatch(){
   }
   return out;
 }
+async function waitWhileModal(token){
+  while(token===genToken&&$('modal-veil').classList.contains('on'))
+    await new Promise(r=>setTimeout(r,300));
+}
 async function nextBatch(token){
   if(loadingOwner===token)return false; // same run already fetching
   loadingOwner=token;
@@ -320,6 +375,8 @@ async function nextBatch(token){
       }
     }
     if(!fresh.length)return false;
+    await waitWhileModal(token); // in-flight batch also waits out an open modal
+    if(token!==genToken)return false;
     renderBatch(fresh);
     batchesLoaded++;
     return true;
@@ -371,19 +428,75 @@ function renderBatch(list){
     for(const [item,el] of created)insertRanked(box,el,item.domainStatus);
   });
   for(const [item,el] of created){
-    if(!item.domainStatus){ // local-engine name: check .com live, update badge
-      const dom=item.name.toLowerCase().replace(/[^a-z0-9]/g,'');
-      NameEngine.checkDomain(dom+'.com').then(r=>{
-        item.domainStatus=r.status;
-        NameCards.setStatus(el,r.status);
-        if(r.status==='avail'){
-          availShown++;updateStatusLine();
-          if(view==='results'&&el.isConnected)withScrollAnchor(box,()=>insertRanked(box,el,'avail'));
-        }
-      });
-    }
+    // Unknown ("check") statuses — RDAP stragglers past the server soft
+    // deadline, and local-engine names — resolve in the background after
+    // first render, so badges and the available count become truthful.
+    if(item.domainStatus!=='avail'&&item.domainStatus!=='taken')queueResolve(item,el,genToken);
   }
   updateStatusLine();
+}
+
+/* Background domain resolution (R-054): unknowns are checked via
+   /api/domain in chunks of 12, max 2 chunks in flight, each time-boxed,
+   one retry for still-unknown names. First render never waits on this. */
+let resolveQueue=[], resolveActive=0;
+const resolveQueued=new Set();
+function queueResolve(item,el,token){
+  const dom=item.name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const key=token+':'+dom;
+  if(resolveQueued.has(key))return;
+  resolveQueued.add(key);
+  resolveQueue.push({item,el,token,dom,attempts:0});
+  pumpResolve();
+}
+function pumpResolve(){
+  while(resolveActive<2&&resolveQueue.length){
+    const chunk=resolveQueue.splice(0,12).filter(e=>e.token===genToken&&!e.el.dataset.dismissed);
+    if(!chunk.length)continue;
+    resolveActive++;
+    resolveChunk(chunk).catch(()=>{}).finally(()=>{resolveActive--;pumpResolve();});
+  }
+}
+async function resolveChunk(chunk){
+  let byName=null;
+  try{
+    const work=fetch('/api/domain?names='+chunk.map(e=>e.dom).join(',')+'&tlds=com',
+        {signal:AbortSignal.timeout(8000)})
+      .then(r=>r.ok?r.json():Promise.reject(new Error('api')))
+      .then(d=>d.results);
+    const results=await Promise.race([work,new Promise((_,rej)=>
+      setTimeout(()=>rej(new Error('domain deadline')),9000))]);
+    byName={}; (results||[]).forEach(r=>{byName[r.name||r.domain.replace(/\.com$/,'')]=r.status;});
+  }catch(e){ byName=null; }
+  if(!byName){ // no API (mirror/offline): direct registry checks, bounded
+    byName={};
+    for(let i=0;i<chunk.length;i+=6){
+      await Promise.all(chunk.slice(i,i+6).map(async e=>{
+        try{byName[e.dom]=(await NameEngine.checkDomain(e.dom+'.com')).status;}
+        catch(err){byName[e.dom]='unknown';}
+      }));
+    }
+  }
+  for(const e of chunk){
+    const status=byName[e.dom];
+    if(status==='avail'||status==='taken')applyResolved(e,status);
+    else if(e.attempts<1&&e.token===genToken){
+      e.attempts++;
+      setTimeout(()=>{if(e.token===genToken){resolveQueue.push(e);pumpResolve();}},1500);
+    }
+  }
+}
+function applyResolved(e,status){
+  if(e.token!==genToken||e.el.dataset.dismissed)return;
+  const wasAvail=e.item.domainStatus==='avail';
+  e.item.domainStatus=status;
+  NameCards.setStatus(e.el,status);
+  if(status==='avail'&&!wasAvail){
+    availShown++; updateStatusLine();
+    if($('more-row').classList.contains('on'))showMoreRow();
+  }
+  if(view==='results'&&e.el.isConnected)
+    withScrollAnchor($('results'),()=>insertRanked($('results'),e.el,status));
 }
 function updateStatusLine(){
   if(view!=='results')return;
@@ -399,6 +512,7 @@ function syncGenButton(){
   // Cancel must also be visible where the user is looking: the results
   // header (the form scrolls off-screen during generation, R-053).
   $('cancel-btn').style.display=generating?'':'none';
+  syncStepUI();
 }
 function cancelGenerate(){
   genToken++; generating=false; syncGenButton();
@@ -409,7 +523,7 @@ function cancelGenerate(){
 }
 async function startGenerate(){
   if(generating){cancelGenerate();return;}
-  if(!keywords().length){document.querySelector('[data-tab="brand"]').click();$('kw').focus();return;}
+  if(!keywords().length){goStep(1);$('kw').focus();return;}
   savePrefs();
   const token=++genToken;
   view='results'; syncSeg(); stashedResults=null;
@@ -439,6 +553,8 @@ async function startGenerate(){
     }
     // Progressive background batches, capped; then an explicit end state.
     while(batchesLoaded<AUTO_BATCHES&&token===genToken&&view==='results'){
+      await waitWhileModal(token); // don't grow the grid behind an open modal
+      if(token!==genToken||view!=='results')break;
       $('load-row').classList.add('on');
       const more=await nextBatch(token);
       $('load-row').classList.remove('on');
@@ -486,7 +602,7 @@ function backToWizard(){
   $('first-load').classList.remove('on');
   $('load-row').classList.remove('on');
   document.getElementById('wizard').scrollIntoView({behavior:'smooth',block:'start'});
-  document.querySelector('[data-tab="brand"]').click();
+  goStep(1);
   setTimeout(()=>$('kw').focus(),450);
 }
 
@@ -495,7 +611,7 @@ function cardOpts(index){
   return {index,
     isSaved:n=>saved.includes(n),
     onToggleSave:(name,el)=>toggleSave(name,el),
-    onDislike:(name,el)=>{disliked.add(name.toLowerCase());if(el.dataset.status==='avail')availShown=Math.max(0,availShown-1);el.remove();totalShown=Math.max(0,totalShown-1);updateStatusLine();},
+    onDislike:(name,el)=>{el.dataset.dismissed='1';disliked.add(name.toLowerCase());if(el.dataset.status==='avail')availShown=Math.max(0,availShown-1);el.remove();totalShown=Math.max(0,totalShown-1);updateStatusLine();},
     onInfo:(name,item)=>openModal(item),
     onDomains:(name,item)=>openModal(item,true),
   };
@@ -552,7 +668,7 @@ function showResults(){
     box.appendChild(stashedResults); stashedResults=null;
     updateStatusLine(); showMoreRow();
   }else{
-    $('rstatus').innerHTML='Set your style and keywords above, then hit <b>Generate names</b>.';
+    $('rstatus').innerHTML='Walk the four quick steps above, then hit <b>Generate names</b>.';
   }
 }
 $('avail-only').onchange=e=>$('results').classList.toggle('avail-only',e.target.checked);
@@ -596,7 +712,7 @@ function openModal(item,focusDomains){
   hero.style.background=look.bg; hero.style.color=look.fg;
   $('modal-lockup').innerHTML=html;
   $('modal-name').textContent=NameEngine.cap(name);
-  $('modal-feedback').textContent=item.feedback||NameEngine.feedback(name);
+  $('modal-feedback').textContent=item.feedback||NameEngine.feedback(name,keywords());
   $('modal-logo').href='create-logo.html?name='+encodeURIComponent(NameEngine.cap(name));
   syncModalButtons();
   // Domain list: exact .com, prefix variants, selected TLDs.
@@ -659,9 +775,15 @@ $('modal-copy').onclick=()=>{
 
 /* ---------- init ---------- */
 loadPrefs();
-syncGenerateBtn();
 updateSavedCount();
 const q=new URLSearchParams(location.search).get('keywords');
-if(q){$('kw').value=q;syncGenerateBtn();savePrefs();startGenerate();}
+if(q&&q.trim()){
+  // Homepage hero: keywords pre-filled, Step 1 complete, land on Step 2.
+  // No auto-generation — the user walks Next → Next → Generate.
+  $('kw').value=q; savePrefs(); maxVisitedStep=2; goStep(2);
+}else{
+  goStep(1);
+}
+syncGenerateBtn();
 </script>
 </body></html>

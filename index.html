@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NameLama — AI Business Name Generator</title><meta name="description" content="NameLama generates short, brandable business names with AI. Check domain availability and preview a logo instantly.">
-<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=49"><link rel="stylesheet" href="home.css?v=49"></head>
+<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=50"><link rel="stylesheet" href="home.css?v=50"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
 <nav><a href="#demo">Live demo</a> &nbsp;·&nbsp; <a href="#concepts">Concepts</a> &nbsp;·&nbsp; <a href="#how">How it works</a> &nbsp;·&nbsp; <a href="#styles">Styles</a> &nbsp;·&nbsp; <a href="#studio">Brand studio</a></nav>
@@ -15,7 +15,7 @@
       <h1>Names that<br>become <span class="grad-text">brands.</span></h1>
       <p>Describe your idea. NameLama invents short, brandable names, checks every one against the live domain registry, and previews a logo for each — before you fall in love with a name you can't own.</p>
       <form class="heroform" onsubmit="event.preventDefault();location.href='app.html?keywords='+encodeURIComponent(document.getElementById('hero-kw').value)">
-        <input id="hero-kw" placeholder="Enter keywords, e.g. coffee delivery" required>
+        <input id="hero-kw" placeholder="Enter keywords, e.g. coffee delivery">
         <button class="btn" type="submit">Generate</button>
       </form>
       <p class="micro">Free · No account needed · Available names ranked first, taken ones marked</p>
@@ -241,11 +241,11 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=49"></script>
-<script src="assets-data.js?v=49"></script>
-<script src="logos-data.js?v=49"></script>
-<script src="cards.js?v=49"></script>
-<script src="home.js?v=49"></script>
+<script src="generator.js?v=50"></script>
+<script src="assets-data.js?v=50"></script>
+<script src="logos-data.js?v=50"></script>
+<script src="cards.js?v=50"></script>
+<script src="home.js?v=50"></script>
 <script>
 async function checkNames(){
   const base=document.getElementById('dom-input').value.toLowerCase().replace(/[^a-z0-9]/g,'');
