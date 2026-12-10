@@ -1,5 +1,12 @@
-// POST /api/generate — AI name generation v6 (NameLama), MULTI-PROVIDER,
-// PARALLEL + SOFT DEADLINES + RELEVANCE-FIRST RANKING.
+// POST /api/generate — AI name generation v7 (NameLama), MULTI-PROVIDER,
+// PARALLEL + SOFT DEADLINES + FIT-AND-AVAILABLE RANKING.
+//
+// v7 (R-057): first batch must be genuinely usable — strong fit AND
+// available. Larger pool checked deeper within the same subrequest budget;
+// tiered/quota ranking surfaces the best clean available names without
+// promoting soup; suffix-soup and expanded trademark screens demote traps;
+// root/tail diversity caps stop pattern repetition; phrase style must
+// produce actual phrases. Speed/never-wedge architecture unchanged.
 //
 // v6 (R-056, user directive 2026-12-10): "Just name availability is not a
 // required feature, the available name must be a perfect fit for that
@@ -56,8 +63,8 @@ const STYLE_GUIDE = {
   auto: "a mix led by invented-but-suggestive brandable names (like Google, Zillow), with a few evocative or compound names — every name must still point at this business",
   brandable: "invented brandable names like Google, Zillow, Kodak — coined from meaningful roots of THIS brief (blend or truncate words from the keywords, description, industry or customer feeling), suggestive of the business, never random letters",
   evocative: "evocative names like RedBull, Virgin — a vivid metaphor or image drawn from this business's world: what it does, how it feels, what the customer gains",
-  phrase: "short phrases like Dollar Shave Club — two or three real words forming a catchy phrase that says something true about this business or its customer",
-  compound: "compound words like FedEx, Microsoft, Snapchat — two meaningful word parts fused into one word, at least one part drawn from this brief's world (not the raw keyword plus a generic suffix)",
+  phrase: "short phrases like Dollar Shave Club or Swoon & Marry — EXACTLY two or three separate real words in every name, forming a catchy phrase that says something true about this business or its customer; never one fused compound word",
+  compound: "compound words like FedEx, Microsoft, Snapchat — exactly one fused word made from two meaningful parts, at least one part drawn from this brief's world and the other an unexpected image, benefit or sound (never the raw keyword plus a generic suffix, never a plain descriptive pair)",
   alternate: "alternate spellings like Lyft, Fiverr, Flickr — a real word connected to this business, respelled in a distinctive but still readable way",
   nonenglish: "names from a real foreign root like Toyota, Audi, Zara — an actual word or root from another language whose meaning or sound suits this business, not pseudo-foreign letter-soup",
   realwords: "real dictionary words like Apple, Amazon, Shell used as a brand name — chosen because their meaning or connotation fits this business, not at random",
@@ -114,7 +121,7 @@ async function checkCom(label) {
     return "unknown";
   })();
   // Soft deadline: a slow registry answer must not block first cards.
-  return Promise.race([work, sleep(1600).then(() => "unknown")]);
+  return Promise.race([work, sleep(2000).then(() => "unknown")]);
 }
 const GENERIC_SUFFIX = /(hub|ly|nest|pro|labs?|flow|wave|sync|base|spot|loop|forge|stack|wise|path|grid|lane|port|deck|hq|go|up|ify|ster)$/;
 const STOPWORDS = new Set(["the","and","for","with","that","this","from","your","you","our","are","business","company","service","services","app","online","best","new","top","get","make","made","help","helps","using","use","used","all","any","per","via"]);
@@ -175,32 +182,132 @@ function fitScore(c, words, styleKey) {
   const literal = words.some(w => w.length >= 4 && s.startsWith(w) && GENERIC_TAIL.test(s.slice(w.length)))
     || words.some(w => w.length >= 4 && s === w);
   if (literal) score -= (styleKey === "phrase" || styleKey === "realwords") ? 2 : 5;
+  // Style shape is part of fit (R-057): a "short phrase" that arrives as
+  // one fused compound, or a compound that arrives as a phrase, missed
+  // the brief however relevant its roots are.
+  const wordCount = String(c.name || "").trim().split(/\s+/).filter(Boolean).length;
+  if (styleKey === "phrase") score += (wordCount >= 2 && wordCount <= 3) ? 4 : -12;
+  else if (styleKey === "compound") score += wordCount === 1 ? 2 : -8;
+  else if (styleKey === "realwords") score += wordCount <= 2 ? 1 : -5;
+  else if (["brandable", "evocative", "alternate", "nonenglish"].includes(styleKey)) score += wordCount === 1 ? 1 : -5;
   return Math.round(score * 10) / 10;
 }
 const GENERIC_TAIL = /(care|hub|stations?|planners?|clinic|center|centre|shop|store|labs?|pro|go|up|ly|nest|base|spot|loop|forge|flow|wave|sync|wise|path|grid|lane|port|deck|hq|ify|ster|wise)$/;
-// Trademark-risk screen (R-056, Namelix benchmark #2: it suggested
-// "the knot Planners" for a wedding planner). Cheap heuristic: famous
-// brand tokens, some only risky inside their category. Flagged names are
-// demoted in ranking and carry a warning into the modal — never top-ranked.
+// Suffix-soup gate (R-057). R-056 still emitted Bookara / Readova /
+// Voltaze / Spangine / Dentuvae: a real root with a fashionable invented
+// ending tacked on. Those endings are heavily penalised unless the whole
+// name is a recognisable natural word or the ending is part of a brief
+// word itself. Penalty is large enough that soup never beats clean names
+// when alternatives exist.
+const SOUP_ENDINGS = ["ara", "ova", "aze", "gine", "vae", "alis", "lora", "ique"];
+const SOUP_NATURAL = new Set([
+  "sahara", "mascara", "camera", "nova", "supernova", "casanova",
+  "blaze", "glaze", "engine", "imagine", "larvae", "flora",
+  "boutique", "unique", "antique", "critique", "physique",
+]);
+function soupPenalty(clean, words) {
+  if (SOUP_NATURAL.has(clean)) return 0;
+  for (const ending of SOUP_ENDINGS) {
+    if (!clean.endsWith(ending) || clean.length <= ending.length + 2) continue;
+    if (words.some(w => w.endsWith(ending) && clean.includes(w.slice(0, Math.max(4, w.length - ending.length))))) return 0;
+    return 35;
+  }
+  return 0;
+}
+// Trademark-risk screen (R-056, expanded R-057 after NestleBite, WedVogue,
+// Rapidash, ElectraV and Tomegle slipped through). Famous-brand tokens,
+// publications and character/franchise names; some only risky inside their
+// category. Flagged names are demoted below every clean alternative and
+// carry a warning into the modal.
 const BRAND_TOKENS = [
-  ["theknot", ["wedd","brid","marri"]], ["knot", ["wedd","brid","marri"]],
-  ["littlelibrary", ["book","librar","read"]],
+  ["theknot", ["wedd", "brid", "marri"]], ["knot", ["wedd", "brid", "marri"]],
+  ["littlelibrary", ["book", "librar", "read"]],
+  ["nestle", null], ["vogue", null], ["electra", null], ["elektra", null],
   ["google", null], ["amazon", null], ["netflix", null], ["spotify", null],
   ["airbnb", null], ["instagram", null], ["facebook", null], ["tiktok", null],
-  ["uber", ["ride","taxi","car","charg","ev"]], ["tesla", ["ev","charg","car","electric"]],
-  ["apple", ["tech","app","software","phone"]], ["zoom", ["video","meet","call"]],
-  ["slack", ["chat","team","work"]], ["notion", ["note","productiv","workspace"]],
+  ["disney", null], ["pixar", null], ["marvel", null], ["nike", null],
+  ["adidas", null], ["lego", null], ["ikea", null], ["starbucks", null],
+  ["mcdonald", null], ["pepsi", null], ["microsoft", null], ["samsung", null],
+  ["shopify", null], ["paypal", null], ["venmo", null], ["snapchat", null],
+  ["whatsapp", null], ["pinterest", null], ["linkedin", null], ["youtube", null],
+  ["twitch", null], ["reddit", null], ["discord", null], ["pokemon", null],
+  ["uber", ["ride", "taxi", "car", "charg", "ev"]], ["tesla", ["ev", "charg", "car", "electric"]],
+  ["apple", ["tech", "app", "software", "phone"]], ["zoom", ["video", "meet", "call"]],
+  ["slack", ["chat", "team", "work"]], ["notion", ["note", "productiv", "workspace"]],
+  ["bazaar", ["wedd", "fashion", "brid"]], ["glamour", ["wedd", "fashion", "beauty"]],
+  ["cosmopolitan", ["wedd", "fashion", "beauty"]],
 ];
+// Character/franchise names that read as borrowed IP wherever they appear.
+const CHARACTER_TOKENS = [
+  "rapidash", "pikachu", "charizard", "bulbasaur", "squirtle", "eevee",
+  "snorlax", "gengar", "mewtwo", "jigglypuff", "psyduck", "magikarp",
+  "ponyta", "ninetales", "arcanine", "alakazam", "machamp", "gyarados",
+  "dragonite", "tyranitar", "gardevoir", "flygon", "milotic", "salamence",
+  "metagross", "rayquaza", "garchomp", "luxray", "roserade", "gallade",
+  "darkrai", "shaymin", "arceus", "zoroark", "volcarona", "aegislash",
+  "sylveon", "goodra", "decidueye", "incineroar", "primarina", "lucario",
+  "greninja", "umbreon", "espeon", "vaporeon", "lapras", "onix",
+];
+const GLE_NATURAL = new Set(["giggle", "wiggle", "snuggle", "juggle", "struggle", "single", "jungle", "angle", "eagle", "beagle"]);
 function brandRisk(clean, words) {
   const ctx = words.join(" ");
+  for (const token of CHARACTER_TOKENS) if (clean.includes(token)) return token;
   for (const [token, contexts] of BRAND_TOKENS) {
     if (!clean.includes(token)) continue;
     if (!contexts || contexts.some(c => ctx.includes(c))) return token;
   }
+  // Google-phonetic trap: coined -gle endings (Tomegle, Bookgle) borrow
+  // Google's sound. Real English -gle words are exempt.
+  if (/gle$/.test(clean) && clean.length >= 6 && !GLE_NATURAL.has(clean)) return "google-like -gle ending";
+  if (/^(goo|gog|goog)/.test(clean) && /(gle|gly|glee)$/.test(clean)) return "google-like";
   return null;
 }
-const AVAIL_BONUS = { avail: 6, unknown: 2, taken: 0 };
-function composite(c) { return c._fit + (AVAIL_BONUS[c._status] || 0) - (c._risk ? 8 : 0); }
+// Pattern-diversity keys (R-057): cap repeated opening roots and closing
+// tails per batch (Dent-/Gent-/Span-/Charge-, Haven/Nest/-ly/-fy...).
+const TAIL_KEYS = ["haven", "nest", "ara", "ova", "aze", "gine", "vae", "alis", "lora", "ique", "hub", "labs", "lab", "flow", "wise", "path", "base", "spot", "loop", "forge", "wave", "sync", "grid", "lane", "port", "deck", "ster", "ify", "ora", "iva", "zen", "via", "ton", "lix", "ly", "fy", "ex", "ix", "ia", "io", "ai"];
+function rootKey(clean, words) {
+  for (const w of words) {
+    const stem = w.slice(0, Math.min(6, w.length));
+    if (stem.length >= 4 && clean.startsWith(stem.slice(0, 4))) return stem.slice(0, 4);
+  }
+  return clean.slice(0, 4);
+}
+function tailKey(clean) {
+  for (const t of TAIL_KEYS) if (clean.endsWith(t) && clean.length > t.length + 2) return t;
+  return clean.slice(-4);
+}
+function diversityPenalty(c, counts) {
+  const r = counts.roots.get(c._root) || 0;
+  const t = counts.tails.get(c._tail) || 0;
+  return (r >= 3 ? (r - 2) * 10 : 0) + (t >= 3 ? (t - 2) * 10 : 0);
+}
+function notePattern(c, counts) {
+  counts.roots.set(c._root, (counts.roots.get(c._root) || 0) + 1);
+  counts.tails.set(c._tail, (counts.tails.get(c._tail) || 0) + 1);
+}
+// Availability bonus (R-057): +6 was too small against the fit spread, so
+// strong available names (Zenmolar) buried below taken ones. +12 surfaces
+// clean available names while a genuinely irrelevant available name
+// (low fit) still loses to a strong-fit taken one.
+const AVAIL_BONUS = { avail: 12, unknown: 3, taken: 0 };
+function baseScore(c) { return c._fit - c._qualityPenalty; }
+function composite(c) { return baseScore(c) + (AVAIL_BONUS[c._status] || 0); }
+function greedyOrder(list, scoreFn) {
+  const remaining = [...list];
+  const counts = { roots: new Map(), tails: new Map() };
+  const out = [];
+  while (remaining.length) {
+    let bestI = 0, bestScore = -Infinity;
+    remaining.forEach((c, i) => {
+      const sc = scoreFn(c) - diversityPenalty(c, counts);
+      if (sc > bestScore || (sc === bestScore && c._fit > remaining[bestI]._fit)) { bestScore = sc; bestI = i; }
+    });
+    const [picked] = remaining.splice(bestI, 1);
+    notePattern(picked, counts);
+    out.push(picked);
+  }
+  return out;
+}
 function nearDupe(a, b) {
   if (a === b) return true;
   const [short, long] = a.length <= b.length ? [a, b] : [b, a];
@@ -216,6 +323,21 @@ const ANGLES = [
   "Angle for this batch: evocative metaphor — names drawn from imagery, feelings and outcomes in this business's world; a customer should sense what it does or how it feels.",
   "Angle for this batch: premium and confident — polished, established-feeling names still rooted in this brief's vocabulary and connotations.",
 ];
+const PHRASE_ANGLES = [
+  "Angle for this batch: verb-led phrases — two or three separate words with energy, like Swoon & Marry or Dollar Shave Club.",
+  "Angle for this batch: image-led phrases — two or three separate words pairing a vivid image with the customer outcome.",
+  "Angle for this batch: promise-led phrases — two or three separate words that state the feeling or result this business sells.",
+];
+const COMPOUND_ANGLES = [
+  "Angle for this batch: benefit compounds — fuse a brief root with an unexpected benefit or image word into one word.",
+  "Angle for this batch: metaphor compounds — fuse a brief root with a vivid metaphor word into one word.",
+  "Angle for this batch: compressed compounds — truncate and fuse two meaningful brief words into one short ownable word.",
+];
+function angleFor(styleKey, i) {
+  if (styleKey === "phrase") return PHRASE_ANGLES[i % PHRASE_ANGLES.length];
+  if (styleKey === "compound") return COMPOUND_ANGLES[i % COMPOUND_ANGLES.length];
+  return ANGLES[i % ANGLES.length];
+}
 export async function onRequestPost({ request, env }) {
   const t0 = Date.now();
   try {
@@ -241,9 +363,12 @@ export async function onRequestPost({ request, env }) {
     // straggler once a usable pool has landed. Pool capped so model calls
     // + RDAP checks stay inside the subrequest budget.
     const calls = count <= 12 ? 2 : 3;
-    const poolTarget = Math.min(count * 2, 48);
+    // Oversample (R-057): a bigger pool checked deeper is how the first
+    // batch finds available names that also fit. RDAP budget below keeps
+    // calls + checks <= 49 subrequests regardless of pool size.
+    const poolTarget = count <= 12 ? 36 : 60;
     const perCall = Math.ceil(poolTarget / calls);
-    const maxTokens = perCall * 16 + 60; // names only, ~16 tokens per name
+    const maxTokens = perCall * 18 + 80; // names only, ~18 tokens per name
     const system = "You are a world-class brand naming expert. You invent short, brandable, original business names that fit the specific business in the brief — a name that could belong to any business is a failure, however clever it sounds.";
     const promptFor = i => [
       `Generate ${perCall} business name ideas.`,
@@ -251,16 +376,21 @@ export async function onRequestPost({ request, env }) {
       b.description ? `Business: ${b.description}` : "",
       `Style: ${style}.`,
       randomness,
-      ANGLES[i % ANGLES.length],
+      angleFor(b.style, i),
       b.maxLength ? `Each name must be at most ${b.maxLength} letters (excluding spaces).` : "Prefer names of 5-10 letters.",
       excl.length ? `Never use these words, prefixes or suffixes: ${excl.join(", ")}.` : "",
       likedArr.length ? `The user liked these names — generate more in a similar spirit, but not copies: ${likedArr.slice(0, 24).join(", ")}.` : "",
       avoid.size ? `Do NOT repeat any of these already-shown names: ${[...avoid].slice(0, 80).join(", ")}.` : "",
       `THE BRIEF IS EVERYTHING: every name must visibly connect to this business — its keywords${b.description ? ", its description above (weight it heavily)" : ""}, its industry, or the feeling its customer wants. Apply this test to each name before including it: could this name equally suit an unrelated business? If yes, discard it and invent a better-fitting one. A customer hearing the name should sense what the business is or how it feels.`,
       `HOW TO COIN: build invented names from meaningful parts — blend, truncate or echo real words from the brief's world (the way Spotify echoes "spot/identify", Zillow echoes "zillion/pillow", Kodak is short and snap-happy). Every coined name must be pronounceable on first reading and spellable after hearing it once. BANNED: random letter combinations, unpronounceable consonant clusters, names with no discernible link to the brief, keyword-plus-generic-suffix builds (keyword+hub, +ly, +nest, +pro, +go, +up, +labs, +flow, +wave, +sync, +base, +spot, +loop, +forge), and obvious dictionary compounds.`,
-      `Domain availability is a bonus, never the goal: do not sacrifice fit, meaning or pronounceability to chase an unregistered .com. Distinctive constructions rooted in the brief are welcome; meaningless letter-soup is not, however available it might be.`,
+      `Domain availability matters, but never at the cost of fit: the winning name is available AND unmistakably for this business. Plain descriptive constructions are usually already registered, so at least half your names must use a distinctive twist rooted in the brief — an unexpected meaningful second element, metaphor, respelling, foreign root or compressed blend. Meaningless letter-soup is banned however available it might be.`,
+      `BANNED CONSTRUCTIONS: do not tack fashionable invented endings onto a root — no -ara, -ova, -aze, -gine, -vae, -alis, -lora or -ique endings (Bookara, Readova, Voltaze style). Every ending must be a real word part or a natural sound a founder would choose on purpose.`,
+      `TRADEMARK SAFETY: never evoke famous brands, magazines, characters or franchises — nothing resembling Google, Nestlé, Vogue, Pokémon names, Disney, Nike or similar, and no coined -gle endings. If a name sounds like an existing famous brand, discard it.`,
+      `PATTERN DIVERSITY: at most 3 names may share the same opening root and at most 3 the same closing tail. Vary roots, metaphors and constructions across the whole list — do not produce ten variations on one prefix or suffix.`,
+      b.style === "phrase" ? `PHRASE SHAPE IS MANDATORY: every single name must be exactly two or three separate words (spaces included, ampersand allowed). One fused compound word is a failure for this style.` : "",
+      b.style === "compound" ? `COMPOUND SHAPE IS MANDATORY: every single name must be exactly one fused word. Plain descriptive pairs (keyword + stations/clinic/shop/planners) are usually taken — fuse in an unexpected second element so the compound is ownable.` : "",
       `Order your list best-fit first — the names you would pitch to this founder first go at the top.`,
-      `Distinctive twist: a plain keyword root with a plain ending is usually taken and forgettable — pair the root with an unexpected second element, image or sound so the name is ownable.`,`Rules: no hyphens, no numbers, no accented letters. Every name clearly different from the others — no variants of the same root.`,
+      `Rules: no hyphens, no numbers, no accented letters. Every name clearly different from the others — no variants of the same root.`,
       `Reply with ONLY a JSON array of name strings: ["NameOne","NameTwo"]`,
     ].filter(Boolean).join("\n");
 
@@ -303,40 +433,78 @@ export async function onRequestPost({ request, env }) {
       if (!pronounceable(clean)) return; // letter-soup gate (R-056)
       seen.add(cleanKey); candidates.push({ name, feedback: "", _clean: clean, _pos: pos });
     });
-    // Choose which candidates earn an RDAP check: best fit first, with
-    // near-duplicates demoted so checks cover diverse names.
+    // Score every candidate, then spend RDAP checks deep into the pool:
+    // best clean fit first, pattern-diverse, near-duplicates penalised so
+    // checks cover genuinely different names (R-057).
     const rdapBudget = 49 - calls; // calls + checks <= 49 (free-plan limit 50)
-    candidates.forEach(c => { c._fit = fitScore(c, words, b.style); c._risk = brandRisk(c._clean, words); });
-    candidates.sort((a, z) => z._fit - a._fit);
+    candidates.forEach(c => {
+      c._fit = fitScore(c, words, b.style);
+      c._risk = brandRisk(c._clean, words);
+      c._soup = soupPenalty(c._clean, words);
+      c._qualityPenalty = c._soup + (c._risk ? 60 : 0);
+      c._root = rootKey(c._clean, words);
+      c._tail = tailKey(c._clean);
+    });
+    const checkOrder = greedyOrder(candidates, c => baseScore(c));
     const toCheck = [], demoted = [];
-    for (const c of candidates) {
-      if (toCheck.length < rdapBudget && !toCheck.some(t => nearDupe(t._clean, c._clean))) toCheck.push(c);
+    for (const c of checkOrder) {
+      const dupePenalty = toCheck.some(t => nearDupe(t._clean, c._clean));
+      if (toCheck.length < rdapBudget && !dupePenalty) toCheck.push(c);
       else demoted.push(c);
     }
-    // Fill any leftover check budget with demoted near-dupes rather than
-    // showing them as "unknown" — an unchecked slot is a wasted slot.
-    for (let i = demoted.length - 1; i >= 0 && toCheck.length < rdapBudget; i--) {
-      toCheck.push(demoted.splice(i, 1)[0]);
-    }
+    // Fill leftover check budget from demoted candidates in fit order —
+    // checking deeper is how available fits are found, never waste a slot.
+    demoted.sort((a, z) => baseScore(z) - baseScore(a));
+    while (toCheck.length < rdapBudget && demoted.length) toCheck.push(demoted.shift());
     const statuses = await Promise.all(toCheck.map(c => checkCom(c._clean)));
     toCheck.forEach((c, i) => c._status = statuses[i]);
     demoted.forEach(c => c._status = "unknown");
     candidates = [...toCheck, ...demoted];
 
-    // Rank by fit x availability (R-056): available+high-fit first, but a
-    // high-fit taken name outranks an irrelevant available one. Taken names
-    // stay visible and marked — fit is the product, availability the bonus.
-    candidates.sort((a, z) => composite(z) - composite(a) || z._fit - a._fit);
+    // Tiered/quota ranking (R-057): order by fit x availability with
+    // diversity caps, then guarantee the first batch surfaces the best
+    // clean available names (target >=8 of 24) when the pool has them —
+    // swapping in available fits above the fit floor, never soup, never
+    // trademark risks, never irrelevant names.
+    const ordered = greedyOrder(candidates, c => composite(c));
+    const quota = Math.min(Math.ceil(count / 3), 12);
+    const cleanAvail = c => c._status === "avail" && !c._risk && !c._soup && c._fit >= 8;
+    let selected = ordered.slice(0, count);
+    const rest = ordered.slice(count);
+    let availInBatch = selected.filter(c => c._status === "avail").length;
+    if (availInBatch < quota) {
+      const swapIns = rest.filter(cleanAvail).sort((a, z) => z._fit - a._fit);
+      for (const cand of swapIns) {
+        if (availInBatch >= quota) break;
+        // Replace the lowest-ranked non-available selected name.
+        let replaceI = -1;
+        for (let i = selected.length - 1; i >= 0; i--) {
+          if (selected[i]._status !== "avail") { replaceI = i; break; }
+        }
+        if (replaceI < 0) break;
+        rest.push(selected[replaceI]);
+        selected[replaceI] = cand;
+        rest.splice(rest.indexOf(cand), 1);
+        availInBatch++;
+      }
+    }
+    candidates = [
+      ...greedyOrder(selected, c => composite(c)),
+      ...greedyOrder(rest, c => composite(c)),
+    ];
     const stats = {
       pool: candidates.length,
       available: candidates.filter(c => c._status === "avail").length,
       taken: candidates.filter(c => c._status === "taken").length,
       unknown: candidates.filter(c => c._status === "unknown").length,
       calls, ms: Date.now() - t0,
+      checked: toCheck.length,
+      soupDemoted: candidates.filter(c => c._soup).length,
+      riskDemoted: candidates.filter(c => c._risk).length,
     };
     stats.takenFiltered = stats.taken; // back-compat for older frontends
     const out = candidates.slice(0, count)
-      .map(c => ({ name: c.name, feedback: c.feedback, domainStatus: c._status, fit: c._fit, ...(c._risk ? { risk: c._risk } : {}) }));
+      .map(c => ({ name: c.name, feedback: c.feedback, domainStatus: c._status, fit: c._fit, score: Math.round(baseScore(c) * 10) / 10, ...(c._soup ? { soup: true } : {}), ...(c._risk ? { risk: c._risk } : {}) }));
     return Response.json({ source: "ai", provider: provider.name, model, names: out, stats });
   } catch (e) {
     // Never hang, never 1101: clean JSON error, frontend falls back locally.

@@ -23,7 +23,7 @@ function genOne(style,keywords,randomness){
     case 'compound': name=compound(kw); break;
     case 'alternate': name=altSpell(kw||rnd(REAL))+(Math.random()<.3?rnd(['ly','fy']):''); break;
     case 'evocative': name=rnd(EVOC_A)+rnd(EVOC_B); break;
-    case 'phrase': name=(rnd(PREFIXES)+' '+(kw||rnd(REAL))).trim(); break;
+    case 'phrase': name=rnd([cap(rnd(EVOC_A))+' '+cap(kw||rnd(REAL)),cap(rnd(['Swoon','Ever','Golden','Bright','Wild','Pure','True']))+' & '+cap(kw||rnd(REAL)),cap(rnd(['Meet','Find','Love','Say','Go']))+' '+cap(kw||rnd(REAL)),cap(kw||rnd(REAL))+' '+cap(rnd(EVOC_B))]); break;
     case 'nonenglish': name=rnd(NONEN)+(Math.random()<.35?rnd(['a','o','']):''); break;
     case 'realwords': name=(kw&&Math.random()<.5?kw:rnd(REAL)); break;
     default: // auto / all
@@ -34,58 +34,59 @@ function genOne(style,keywords,randomness){
   return name.replace(/\s+/g,' ').trim();
 }
 function feedback(name,keywords,description){
-  // Local name feedback (modal). Since R-053 the AI batch returns names
-  // only, so this carries the modal. Every sentence is checked against the
-  // actual name (R-054): length, doubled letters, clusters, keyword root.
-  // Never assert a property the name does not have.
+  // Local name feedback (modal). R-057: lead with the actual brief
+  // connection — every claimed root/benefit word is checked against the
+  // name and the brief (Gentisafe must surface gentle + safe, not filler).
   const clean=name.toLowerCase().replace(/[^a-z]/g,'');
   const len=clean.length;
   let syllables=(clean.match(/[aeiouy]+/g)||[]).length;
-  if(/[^aeiou]e$/.test(clean)&&syllables>1)syllables--; // silent final e
+  if(/[^aeiou]e$/.test(clean)&&syllables>1)syllables--;
   syllables=Math.max(1,syllables);
+  const briefWords=[...(keywords||[]),...String(description||'').toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/)]
+    .map(w=>String(w).toLowerCase().replace(/[^a-z]/g,''))
+    .filter((w,i,a)=>w.length>=3&&a.indexOf(w)===i&&!['the','and','for','with','that','this','from','your','business','service','services','online','app'].includes(w));
+  const connections=[];
+  const addConn=(label,meaning,score)=>{if(!connections.some(c=>c.label===label))connections.push({label,meaning,score});};
+  // Exact benefit/brief words inside the name are the strongest signal.
+  for(const w of briefWords){
+    if(w.length>=4&&clean.includes(w))addConn(w,`“${w}” is right inside the name`,100+w.length);
+  }
+  // Stem echoes: gent~gentle, seren~serene, sooth~soothe, dent~dental.
+  const STEMS={gent:'gentle',seren:'serene',sooth:'soothe',calm:'calm',safe:'safe',smile:'smile',molar:'molar',dent:'dental',groom:'grooming',brew:'brewing',caff:'coffee',koff:'coffee',volt:'voltage',charg:'charging',lingu:'language',habla:'speaking',chat:'conversation',book:'books',read:'reading',page:'pages',story:'stories',wed:'wedding',vow:'vows',swoon:'romance',marry:'marriage',fit:'fitness',flex:'strength',pulse:'energy',glow:'glow',skin:'skin',bake:'baking',crumb:'crumbs',paw:'paws',wag:'a wagging tail',nomad:'travel',roam:'roaming',zen:'calm',data:'data',metric:'metrics',signal:'signal',insight:'insight'};
+  for(const [stem,meaning] of Object.entries(STEMS)){
+    if(!clean.includes(stem))continue;
+    const inBrief=briefWords.some(w=>w.startsWith(stem.slice(0,4))||stem.startsWith(w.slice(0,4))||meaning.split(' ').some(m=>briefWords.includes(m)));
+    addConn(stem,`“${stem}” points at ${meaning}`,inBrief?90+stem.length:55+stem.length);
+  }
+  // Shared openings with brief words (brew~brewing, groom~grooming).
+  for(const w of briefWords){
+    let i=0;while(i<Math.min(w.length,clean.length)&&w[i]===clean[i])i++;
+    if(i>=4)addConn(clean.slice(0,i),`it keeps the “${clean.slice(0,i)}” opening of “${w}”`,80+i);
+    else{
+      const wCons=w.replace(/[aeiou]/g,''),cCons=clean.replace(/[aeiou]/g,'');
+      if(w.length>=4&&wCons.length>=3&&cCons.includes(wCons.slice(0,3)))
+        addConn(w,`it echoes the sound of “${w}” without spelling it out`,60);
+    }
+  }
+  connections.sort((a,b)=>b.score-a.score);
+  const top=connections.slice(0,2);
   const facts=[];
-  // Keyword root: only claimed on a real shared opening of 4+ letters.
-  let rootNote=null;
-  const descWords=String(description||'').toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/)
-    .filter(w=>w.length>=4&&!['the','and','for','with','that','this','from','your','business','service','services'].includes(w));
-  for(const kw of [...(keywords||[]),...descWords]){
-    const k=String(kw).toLowerCase().replace(/[^a-z]/g,'');
-    let i=0; while(i<Math.min(k.length,clean.length)&&k[i]===clean[i])i++;
-    if(i>=4){rootNote=`It keeps the “${clean.slice(0,i)}” opening of “${k}”, so the category cue is there without spelling the word out.`;break;}
-    if(k.length>=4&&clean.includes(k)){rootNote=`“${k}” sits right inside it, so what you do is clear at a glance.`;break;}
-    // Phonetic root: same opening consonant skeleton (Caffiqa ~ coffee).
-    const kCons=k.replace(/[aeiou]/g,''), cCons=clean.replace(/[aeiou]/g,'');
-    if(k.length>=4&&kCons.length>=3&&cCons.includes(kCons.slice(0,3))){
-      rootNote=`It echoes the sound of “${k}” without spelling it out, so the category cue is there but ownable.`;break;}
-  }
-  if(!rootNote){
-    // Industry-root lexicon: only claimed when the root is literally in
-    // the name, so the fit explanation stays factual (R-056).
-    const ROOTS={paw:'the pet connection',wag:'a happy dog',brew:'brewing',bean:'coffee beans',roast:'roasting',caff:'coffee',koff:'coffee',mug:'the cup in hand',sip:'the first sip',fit:'fitness',flex:'strength and movement',pulse:'energy and heart-rate',gym:'the workout',data:'data',metric:'measurement',insight:'insight from numbers',signal:'finding the signal',groom:'grooming',calm:'calm',gentle:'gentleness',nomad:'travel',voyage:'the journey',roam:'roaming',glow:'radiant skin',skin:'skincare',bake:'baking',crumb:'fresh baking',oven:'the oven',dent:'dentistry',smile:'the smile',book:'books',page:'the page',chapter:'a chapter',story:'stories',volt:'electric power',charge:'charging',zap:'a fast charge',lane:'the highway',wed:'the wedding',marry:'marriage',swoon:'romance',vow:'the vows',lingua:'language',hola:'Spanish conversation',habla:'speaking Spanish',chat:'conversation',learn:'learning',calm:'calm',zen:'calm'};
-    for(const r of Object.keys(ROOTS)) if(clean.includes(r)){rootNote=`“${cap(r)}” inside it points straight at ${ROOTS[r]}, so the fit reads instantly.`;break;}
-  }
-  if(rootNote)facts.push(rootNote);
+  if(top.length===2)facts.push(`${cap(top[0].meaning)} and ${top[1].meaning}, so the fit for this brief reads instantly.`);
+  else if(top.length===1)facts.push(`${cap(top[0].meaning)}, so the connection to this brief is clear without spelling the whole category out.`);
   facts.push(len<=6?`Just ${len} letters — short enough to remember after hearing it once, and easy to type.`
-    :len<=8?`${len} letters, about ${syllables} syllable${syllables===1?'':'s'} — a comfortable, brandable length.`
-    :len<=11?`${len} letters and about ${syllables} syllables — longer, so check it still works spoken aloud and in a logo.`
+    :len<=11?`${len} letters, about ${syllables} syllable${syllables===1?'':'s'} — a comfortable, brandable length.`
     :`At ${len} letters it is on the long side — say it aloud and check it survives a phone call.`);
   const dbl=clean.match(/([a-z])\1/);
   const cluster=clean.match(/[bcdfghjklmnpqrstvwxz]{3,}/);
-  const uncommon=[...new Set(clean.match(/[zqxvj]/g)||[])];
-  const vowelRatio=(clean.match(/[aeiou]/g)||[]).length/Math.max(1,len);
   if(dbl)facts.push(`The doubled “${dbl[1]}” gives it a friendly, memorable rhythm — just make sure people spell it right.`);
-  else facts.push('No doubled letters, so the spelling is hard to get wrong.');
-  if(cluster)facts.push(`The “${cluster[0]}” consonant run is the one spot to test out loud for pronunciation.`);
-  else if(vowelRatio>=0.35&&vowelRatio<=0.6)facts.push('Vowels and consonants alternate evenly, which usually makes a name easy to pronounce first try.');
-  if(uncommon.length)facts.push(`The ${uncommon.map(c=>'“'+c+'”').join(' and ')} give${uncommon.length===1?'s':''} it a distinctive, ownable edge.`);
-  else if(/[aeiou]$/.test(clean))facts.push('Ending on a vowel makes it sound open and friendly.');
-  else if(/(ly|fy|io|ai|ora|iva|zen|via)$/.test(clean))facts.push('The soft ending gives it a modern, startup feel.');
-  // Deterministic pick of two supporting facts so names don't all read alike.
-  let h=0; for(const c of clean)h=(h*31+c.charCodeAt(0))>>>0;
-  const head=facts.slice(0,rootNote?2:1), rest=facts.slice(head.length);
-  const picked=[];
-  while(rest.length&&picked.length<Math.max(1,3-head.length))picked.push(rest.splice(h%rest.length,1)[0]);
-  return head.concat(picked).join(' ');
+  else if(cluster)facts.push(`The “${cluster[0]}” consonant run is the one spot to test out loud for pronunciation.`);
+  else{
+    const vowelRatio=(clean.match(/[aeiou]/g)||[]).length/Math.max(1,len);
+    if(vowelRatio>=0.35&&vowelRatio<=0.6)facts.push('Vowels and consonants alternate evenly, which usually makes a name easy to pronounce first try.');
+    else if(/[aeiou]$/.test(clean))facts.push('Ending on a vowel makes it sound open and friendly.');
+    else facts.push('No doubled letters, so the spelling is hard to get wrong.');
+  }
+  return facts.slice(0,3).join(' ');
 }
 const PALETTES=[['#0e6e7e','#0a4f5c'],['#0ea5e9','#22c55e'],['#f59e0b','#ef4444'],['#111827','#6d28d9'],['#059669','#0ea5e9'],['#dc2626','#f59e0b'],['#2563eb','#7c3aed'],['#0f766e','#84cc16']];
 function palette(name){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;return PALETTES[h%PALETTES.length]}

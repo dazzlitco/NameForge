@@ -261,3 +261,8 @@ input[type=range].wiz-range{width:100%;accent-color:#0E6E7E;height:28px}
 @media(max-width:599px){.m-act{padding:6px 8px;font-size:11px}.m-actions{max-width:calc(100% - 58px)}.mcard:hover .m-save .m-save-txt,.mcard.show-actions .m-save .m-save-txt{max-width:0;margin-left:0}.m-save.saved .m-save-txt{max-width:52px;margin-left:5px}}
 
 .mi-risk{background:#FFF4E5;border:1px solid #F2A81D;color:#7A4D00;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0}
+/* Description carried-over warning (R-057) */
+.wiz-field textarea.carried{border-color:#F2A81D;background:#FFF9EC}
+.desc-carried{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:10px 12px;border:1px solid #F2A81D;border-radius:10px;background:#FFF9EC;color:#7A4A00;font-size:13px;font-weight:600}
+.desc-clear{flex:none;border:1px solid #C47F0A;background:#fff;color:#7A4A00;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.desc-clear:hover{background:#F2A81D;color:#0F2226}

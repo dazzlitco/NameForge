@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Business Name Generator — NameLama</title><meta name="description" content="Generate short, brandable business names with AI. Best-fit names first with .com availability highlighted, logo preview on every card.">
-<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=52"></head>
+<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=53"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
 <nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved();return false">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
@@ -32,6 +32,10 @@
         <div class="wiz-field">
           <label for="desc">What does your business do? <span style="color:#7E8F94;font-weight:500">(optional)</span></label>
           <textarea id="desc" rows="3" placeholder="One sentence is plenty — e.g. A subscription coffee delivery service for busy offices"></textarea>
+          <div class="desc-carried" id="desc-carried" style="display:none">
+            <span>⚠ This description was carried over from your previous keywords — check it still fits this brief.</span>
+            <button type="button" class="desc-clear" onclick="clearDescription()">Clear description</button>
+          </div>
         </div>
       </div>
 
@@ -184,8 +188,8 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=52"></script>
-<script src="cards.js?v=52"></script>
+<script src="generator.js?v=53"></script>
+<script src="cards.js?v=53"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -200,6 +204,9 @@ let view='results';           // 'results' | 'saved'
 let genToken=0;               // invalidates in-flight batches on new run
 let batchesLoaded=0, totalShown=0, availShown=0, loadingOwner=0, aiDown=false, generating=false, hasGenerated=false;
 let modalItem=null;
+let activeFetchController=null;      // abort handle for the in-flight batch
+const cancelledTokens=new Set();     // explicit cancel invalidation (R-057)
+let lastBriefKwKey='', lastBriefDesc=''; // description-contamination guard
 
 /* ---------- guided wizard steps (R-054) ----------
    Brand Info → Name Style → Randomness → Settings → Generate.
@@ -274,7 +281,7 @@ optGroup('styles',v=>style=v);
 optGroup('rand',v=>randomness=v);
 document.querySelectorAll('#tlds .tld-chip').forEach(c=>c.onclick=()=>{c.classList.toggle('on');savePrefs();});
 $('maxlen').oninput=e=>{$('lenval').textContent=e.target.value==0?'None':e.target.value+' letters';savePrefs();};
-['kw','desc','exclude'].forEach(id=>$(id).addEventListener('input',()=>{savePrefs();syncGenerateBtn();}));
+['kw','desc','exclude'].forEach(id=>$(id).addEventListener('input',()=>{savePrefs();syncGenerateBtn();checkDescriptionCarry();}));
 $('kw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nextStep();}});
 
 function keywords(){return $('kw').value.toLowerCase().split(/[,\s]+/).map(s=>s.trim()).filter(Boolean)}
@@ -290,7 +297,7 @@ function savePrefs(){
 }
 function loadPrefs(){
   let p=null; try{p=JSON.parse(localStorage.getItem('nl_prefs')||'null')}catch(e){}
-  if(!p)return;
+  if(!p)return null;
   if(p.style){style=p.style;document.querySelectorAll('#styles .opt-card').forEach(c=>c.classList.toggle('on',c.dataset.v===style));}
   if(p.randomness){randomness=p.randomness;document.querySelectorAll('#rand .opt-card').forEach(c=>c.classList.toggle('on',c.dataset.v===randomness));}
   if(p.keywords)$('kw').value=p.keywords;
@@ -298,6 +305,24 @@ function loadPrefs(){
   if(p.exclude)$('exclude').value=p.exclude;
   if(p.maxLength){$('maxlen').value=p.maxLength;$('lenval').textContent=p.maxLength+' letters';}
   if(Array.isArray(p.tlds)&&p.tlds.length)document.querySelectorAll('#tlds .tld-chip').forEach(c=>c.classList.toggle('on',p.tlds.includes(c.dataset.v)));
+  return p;
+}
+/* Description contamination guard (R-057): a description written for a
+   previous brief must never silently steer a new one. When keywords move
+   away from the brief the description belongs to, flag it in place with a
+   clear affordance — never silently delete the user's text. */
+function kwKey(){return keywords().join(' ')}
+function checkDescriptionCarry(){
+  const desc=$('desc').value.trim();
+  const carried=!!(desc&&lastBriefKwKey&&kwKey()!==lastBriefKwKey&&desc===lastBriefDesc);
+  $('desc-carried').style.display=carried?'':'none';
+  $('desc').classList.toggle('carried',carried);
+}
+function clearDescription(){
+  $('desc').value=''; lastBriefDesc='';
+  $('desc-carried').style.display='none';
+  $('desc').classList.remove('carried');
+  savePrefs(); syncGenerateBtn(); $('desc').focus();
 }
 
 /* ---------- generation (progressive batches) ---------- */
@@ -308,8 +333,10 @@ function requestBody(){
     liked:[...new Set([...saved,...liked])],avoid:[...seen,...disliked]};
 }
 const AI_DEADLINE_MS=20000; // hard cap: UI reaches a terminal state regardless
-async function fetchBatch(){
+async function fetchBatch(token){
+  if(cancelledTokens.has(token))throw new Error('cancelled');
   const ctl=new AbortController();
+  activeFetchController=ctl;
   const timer=setTimeout(()=>ctl.abort(),AI_DEADLINE_MS);
   try{
     const work=(async()=>{
@@ -324,10 +351,11 @@ async function fetchBatch(){
     // (abort ignored, stalled connection), the UI moves on to local names.
     return await Promise.race([work,new Promise((_,rej)=>
       setTimeout(()=>rej(new Error('ai deadline')),AI_DEADLINE_MS+1000))]);
-  }finally{clearTimeout(timer)}
+  }finally{clearTimeout(timer);if(activeFetchController===ctl)activeFetchController=null;}
 }
 const GENERIC=new Set(['app','web','pro','hub','lab','labs','go','my','get','try','use','ren','ai','io','hq','ly','fy','name','brand','shop','store','online','site','tech','soft','cloud','data','media','group','world','best','top','one','all','new','free','easy','fast','smart']);
-function qualityOk(name,kws,maxlen){
+const SOUP_END=/(ara|ova|aze|gine|vae|alis|lora|ique)$/;
+function qualityOk(name,kws,maxlen,allowSoup){
   const clean=name.toLowerCase().replace(/[^a-z0-9]/g,'');
   const minLen=maxlen&&maxlen<4?3:4; // no fragments like "App"/"Ren"
   if(clean.length<minLen)return false;
@@ -338,6 +366,7 @@ function qualityOk(name,kws,maxlen){
   const vr=(clean.match(/[aeiouy]/g)||[]).length/clean.length;
   if(vr<0.2||vr>0.72)return false;
   if(/[aeiou]{3,}|(aa|ii|uu)$|[bcdfghjklmnpqrstvwxz]{4,}|[zqxvj][bcdfgjklmnpqrstvwxz]|[bcdfghjklmnpqrstvwxz][zqxj]|q(?![u])/.test(clean))return false;
+  if(!allowSoup&&SOUP_END.test(clean)&&!['sahara','mascara','camera','nova','blaze','glaze','engine','imagine','larvae','flora','boutique','unique','antique'].includes(clean))return false; // suffix-soup gate (R-057)
   return true;
 }
 function localBatch(){
@@ -359,19 +388,20 @@ function localBatch(){
   return out;
 }
 async function waitWhileModal(token){
-  while(token===genToken&&$('modal-veil').classList.contains('on'))
+  while(token===genToken&&!cancelledTokens.has(token)&&$('modal-veil').classList.contains('on'))
     await new Promise(r=>setTimeout(r,300));
 }
 async function nextBatch(token){
+  if(cancelledTokens.has(token)||token!==genToken)return false;
   if(loadingOwner===token)return false; // same run already fetching
   loadingOwner=token;
   try{
     let names=null;
     if(!aiDown){
-      try{names=await fetchBatch();}
+      try{names=await fetchBatch(token);}
       catch(e){aiDown=true;}
     }
-    if(token!==genToken)return false;
+    if(token!==genToken||cancelledTokens.has(token))return false;
     if(!names||!names.length)names=localBatch();
     const kws=keywords(), maxlen=+$('maxlen').value;
     const fresh=[];
@@ -379,7 +409,7 @@ async function nextBatch(token){
       if(!n||!n.name)continue;
       const k=String(n.name).toLowerCase().replace(/[^a-z0-9]/g,'');
       if(seen.has(k)||disliked.has(k))continue;
-      if(!qualityOk(String(n.name),kws,maxlen))continue;
+      if(!qualityOk(String(n.name),kws,maxlen,true))continue; // server already demotes soup/risk; don't shrink the batch here
       seen.add(k); fresh.push(n);
     }
     if(!fresh.length){
@@ -393,7 +423,7 @@ async function nextBatch(token){
     }
     if(!fresh.length)return false;
     await waitWhileModal(token); // in-flight batch also waits out an open modal
-    if(token!==genToken)return false;
+    if(token!==genToken||cancelledTokens.has(token))return false;
     renderBatch(fresh);
     batchesLoaded++;
     return true;
@@ -403,10 +433,10 @@ async function nextBatch(token){
     if(loadingOwner===token)loadingOwner=0;
   }
 }
-/* Global ranking (R-056 relevance-first): cards order by fit x availability
-   composite — the server's fit score plus an availability bonus (avail +6,
-   unknown +2, taken 0) — across the whole grid, not just within a batch.
-   A high-fit taken name outranks an irrelevant available one. */
+/* Global ranking (R-057 fit-and-available): cards order by the server's
+   base score (fit minus soup/trademark penalties) plus an availability
+   bonus (avail +12, unknown +3, taken 0) across the whole grid, so
+   auto-batch re-ranking can never promote soup above clean names. */
 function fitOf(item){
   if(typeof item.fit==='number')return item.fit;
   // Local-engine names carry no server fit: estimate from keyword overlap
@@ -423,8 +453,9 @@ function fitOf(item){
   return f;
 }
 function compositeOf(el){
-  const bonus=el.dataset.status==='avail'?6:el.dataset.status==='taken'?0:2;
-  return (+el.dataset.fit||0)+bonus;
+  const bonus=el.dataset.status==='avail'?12:el.dataset.status==='taken'?0:3;
+  const base=el.dataset.score!==undefined&&el.dataset.score!==''?+el.dataset.score:(+el.dataset.fit||0);
+  return base+bonus;
 }
 function insertRanked(box,el,status){
   el.dataset.status=status||'unknown';
@@ -454,7 +485,7 @@ function renderBatch(list){
   const created=[];
   list.forEach((item,i)=>{
     let el;
-    try{el=NameCards.create(item,cardOpts(i));el.dataset.fit=fitOf(item);}
+    try{el=NameCards.create(item,cardOpts(i));el.dataset.fit=fitOf(item);el.dataset.score=(typeof item.score==='number'?item.score:fitOf(item));if(item.soup)el.dataset.soup='1';if(item.risk)el.dataset.risk=item.risk;}
     catch(e){return;} // skip a broken card, keep the batch alive
     created.push([item,el]);
     totalShown++;
@@ -553,8 +584,17 @@ function syncGenButton(){
   $('create-new-btn').style.display=hasGenerated?'':'none';
   syncStepUI();
 }
+function invalidateGeneration(){
+  // Explicit invalidation (R-057): mark the token cancelled, abort the
+  // in-flight fetch, and purge queued domain resolutions — queued
+  // auto-batches must stop, not just the current request.
+  cancelledTokens.add(genToken);
+  if(activeFetchController){try{activeFetchController.abort();}catch(e){}activeFetchController=null;}
+  resolveQueue=resolveQueue.filter(e=>e.token!==genToken);
+  genToken++; generating=false;
+}
 function cancelGenerate(){
-  genToken++; generating=false; syncGenButton();
+  invalidateGeneration(); syncGenButton();
   $('first-load').classList.remove('on');
   $('load-row').classList.remove('on');
   if(totalShown&&view==='results')showMoreRow();
@@ -564,6 +604,8 @@ async function startGenerate(){
   if(generating){cancelGenerate();return;}
   if(!keywords().length){goStep(1);$('kw').focus();return;}
   savePrefs();
+  lastBriefKwKey=kwKey(); lastBriefDesc=$('desc').value.trim();
+  $('desc-carried').style.display='none'; $('desc').classList.remove('carried');
   hasGenerated=true;
   const token=++genToken;
   view='results'; syncSeg(); stashedResults=null;
@@ -592,15 +634,15 @@ async function startGenerate(){
       return;
     }
     // Progressive background batches, capped; then an explicit end state.
-    while(batchesLoaded<AUTO_BATCHES&&token===genToken&&view==='results'){
+    while(batchesLoaded<AUTO_BATCHES&&token===genToken&&!cancelledTokens.has(token)&&view==='results'){
       await waitWhileModal(token); // don't grow the grid behind an open modal
-      if(token!==genToken||view!=='results')break;
+      if(token!==genToken||cancelledTokens.has(token)||view!=='results')break;
       $('load-row').classList.add('on');
       const more=await nextBatch(token);
       $('load-row').classList.remove('on');
       if(!more)break;
     }
-    if(token===genToken&&view==='results')showMoreRow();
+    if(token===genToken&&!cancelledTokens.has(token)&&view==='results')showMoreRow();
   }catch(e){
     if(token===genToken&&view==='results'&&!totalShown){
       $('results').innerHTML='';
@@ -629,7 +671,7 @@ async function loadMore(){
   let ok=false;
   try{ok=await nextBatch(token);}catch(e){ok=false;}
   $('load-row').classList.remove('on');
-  if(token===genToken){
+  if(token===genToken&&!cancelledTokens.has(token)){
     generating=false; syncGenButton();
     if(view==='results'){
       if(!ok)$('more-note').textContent='That batch came back empty — try tweaking the keywords or style.';
@@ -638,7 +680,7 @@ async function loadMore(){
   }
 }
 function backToWizard(){
-  genToken++; generating=false; syncGenButton();
+  invalidateGeneration(); syncGenButton();
   $('first-load').classList.remove('on');
   $('load-row').classList.remove('on');
   document.getElementById('wizard').scrollIntoView({behavior:'smooth',block:'start'});
@@ -673,7 +715,7 @@ function syncSeg(){
 let stashedResults=null; // result cards preserved while viewing Saved
 function showSaved(){
   if(view==='saved')return;
-  genToken++; generating=false; syncGenButton();
+  invalidateGeneration(); syncGenButton();
   view='saved'; syncSeg();
   $('load-row').classList.remove('on');
   $('more-row').classList.remove('on');
@@ -817,13 +859,22 @@ $('modal-copy').onclick=()=>{
 };
 
 /* ---------- init ---------- */
-loadPrefs();
+const savedPrefs=loadPrefs();
 updateSavedCount();
 const q=new URLSearchParams(location.search).get('keywords');
 if(q&&q.trim()){
   // Homepage hero: keywords pre-filled, Step 1 complete, land on Step 2.
   // No auto-generation — the user walks Next → Next → Generate.
-  $('kw').value=q; savePrefs(); maxVisitedStep=2; goStep(2);
+  $('kw').value=q;
+  // Hero keywords + a persisted description from a different brief =
+  // contamination risk: flag the description, don't silently reuse it.
+  if(savedPrefs&&savedPrefs.description&&savedPrefs.keywords&&
+     q.toLowerCase().split(/[,\s]+/).filter(Boolean).join(' ')!==
+     String(savedPrefs.keywords).toLowerCase().split(/[,\s]+/).filter(Boolean).join(' ')){
+    lastBriefKwKey=String(savedPrefs.keywords).toLowerCase().split(/[,\s]+/).filter(Boolean).join(' ');
+    lastBriefDesc=String(savedPrefs.description).trim();
+  }
+  savePrefs(); checkDescriptionCarry(); maxVisitedStep=2; goStep(2);
 }else{
   goStep(1);
 }
