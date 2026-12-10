@@ -231,7 +231,7 @@ export async function onRequestPost({ request, env }) {
       `HOW TO COIN: build invented names from meaningful parts — blend, truncate or echo real words from the brief's world (the way Spotify echoes "spot/identify", Zillow echoes "zillion/pillow", Kodak is short and snap-happy). Every coined name must be pronounceable on first reading and spellable after hearing it once. BANNED: random letter combinations, unpronounceable consonant clusters, names with no discernible link to the brief, keyword-plus-generic-suffix builds (keyword+hub, +ly, +nest, +pro, +go, +up, +labs, +flow, +wave, +sync, +base, +spot, +loop, +forge), and obvious dictionary compounds.`,
       `Domain availability is a bonus, never the goal: do not sacrifice fit, meaning or pronounceability to chase an unregistered .com. Distinctive constructions rooted in the brief are welcome; meaningless letter-soup is not, however available it might be.`,
       `Order your list best-fit first — the names you would pitch to this founder first go at the top.`,
-      `Rules: no hyphens, no numbers. Every name clearly different from the others — no variants of the same root.`,
+      `Distinctive twist: a plain keyword root with a plain ending is usually taken and forgettable — pair the root with an unexpected second element, image or sound so the name is ownable.`,`Rules: no hyphens, no numbers, no accented letters. Every name clearly different from the others — no variants of the same root.`,
       `Reply with ONLY a JSON array of name strings: ["NameOne","NameTwo"]`,
     ].filter(Boolean).join("\n");
 
