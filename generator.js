@@ -34,12 +34,21 @@ function genOne(style,keywords,randomness){
   return name.replace(/\s+/g,' ').trim();
 }
 function feedback(name){
-  const len=name.replace(/\s/g,'').length;
+  // Local name feedback (modal). Since R-053 the AI batch returns names
+  // only — feedback tokens were ~40% of generation time — so this carries
+  // the modal. Keep it specific to the name, never invented claims.
+  const clean=name.toLowerCase().replace(/[^a-z]/g,'');
+  const len=clean.length;
+  const syllables=Math.max(1,(clean.match(/[aeiouy]+/g)||[]).length);
   const bits=[];
-  bits.push(len<=8?'Short and memorable.':'A little long — shorter names are easier to recall.');
-  if(/^[a-z]+$/i.test(name)&&!/(.)\1\1/.test(name))bits.push('Clean spelling, easy to say aloud.');
-  if(/[aeiou]/i.test(name))bits.push('Good vowel balance for pronunciation.');
-  bits.push(len<=10?'Strong brandable potential.':'Consider a shorter variant for the domain.');
+  bits.push(len<=7?`Short at ${len} letters — easy to remember, type and say.`
+    :len<=10?`${len} letters and ${syllables} syllable${syllables===1?'':'s'} — a comfortable length for a brand name.`
+    :`At ${len} letters it is on the long side — check it still works spoken aloud.`);
+  if(/^[a-z]+$/i.test(name)&&!/(.)\1\1/.test(name))bits.push('Clean spelling with no doubled-letter traps.');
+  if(/[zqxvj]/.test(clean))bits.push('The uncommon letter gives it a distinctive, ownable feel.');
+  else if(/[aeiou]$/.test(clean))bits.push('Ending on a vowel makes it sound open and friendly.');
+  else if(/(.)\1/.test(clean))bits.push('The doubled letter adds a friendly, memorable rhythm.');
+  else bits.push('Good vowel balance for pronunciation.');
   return bits.slice(0,2).join(' ');
 }
 const PALETTES=[['#0e6e7e','#0a4f5c'],['#0ea5e9','#22c55e'],['#f59e0b','#ef4444'],['#111827','#6d28d9'],['#059669','#0ea5e9'],['#dc2626','#f59e0b'],['#2563eb','#7c3aed'],['#0f766e','#84cc16']];

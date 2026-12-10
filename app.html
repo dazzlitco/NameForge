@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Business Name Generator — NameLama</title><meta name="description" content="Generate short, brandable business names with AI. Available .com names ranked first, logo preview on every card.">
-<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=48"></head>
+<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=49"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
 <nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved();return false">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
@@ -109,6 +109,7 @@
         <button id="seg-results" class="on" onclick="showResults()">Results</button>
         <button id="seg-saved" onclick="showSaved()">♥ Saved (<span id="savedcount">0</span>)</button>
       </div>
+      <button class="btn outline" id="cancel-btn" onclick="cancelGenerate()" style="display:none">✕ Cancel</button>
       <button class="btn outline" onclick="backToWizard()">Create New Names</button>
     </div>
   </div>
@@ -116,7 +117,7 @@
   <div class="first-load" id="first-load"><img src="brand/namelama-icon.svg" alt=""><p id="first-load-text">Inventing names…</p></div>
   <div class="mosaic" id="results"></div>
   <div class="empty" id="empty" style="display:none"></div>
-  <div class="load-row" id="load-row"><span class="spin"></span><span>Loading more names…</span></div>
+  <div class="load-row" id="load-row"><span class="spin"></span><span>Loading more names…</span><button class="btn outline load-cancel" onclick="cancelGenerate()">✕ Cancel</button></div>
   <div class="more-row" id="more-row">
     <p id="more-note"></p>
     <button class="btn dark" id="more-btn" onclick="loadMore()">Generate more names</button>
@@ -177,8 +178,8 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=48"></script>
-<script src="cards.js?v=48"></script>
+<script src="generator.js?v=49"></script>
+<script src="cards.js?v=49"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -328,25 +329,60 @@ async function nextBatch(token){
     if(loadingOwner===token)loadingOwner=0;
   }
 }
+/* Global ranking (R-053): as batches append, available cards are inserted
+   before the first non-available card (unknown before taken), so "available
+   ranked first" holds across the whole grid, not just within a batch. */
+function rankOfStatus(s){return s==='avail'?0:s==='taken'?2:1}
+function insertRanked(box,el,status){
+  const r=rankOfStatus(status);
+  if(r===2){box.appendChild(el);return;}
+  const ref=[...box.children].find(c=>c.classList.contains('mcard')&&rankOfStatus(c.dataset.status)>r);
+  if(ref)box.insertBefore(el,ref); else box.appendChild(el);
+}
+/* Inserting above the viewport would shove what the user is reading down.
+   Anchor on the first partially-visible card and compensate the scroll. */
+function withScrollAnchor(box,fn){
+  let anchor=null,before=0;
+  try{
+    anchor=[...box.children].find(c=>c.getBoundingClientRect().bottom>0);
+    if(anchor)before=anchor.getBoundingClientRect().top;
+  }catch(e){}
+  fn();
+  try{
+    if(anchor&&anchor.isConnected&&window.scrollY>0){
+      const delta=anchor.getBoundingClientRect().top-before;
+      if(delta)window.scrollBy(0,delta);
+    }
+  }catch(e){}
+}
 function renderBatch(list){
   const box=$('results');
   if(box.querySelector('.skel-card'))box.innerHTML='';
+  const created=[];
   list.forEach((item,i)=>{
     let el;
-    try{el=NameCards.create(item,cardOpts(totalShown+i));}
+    try{el=NameCards.create(item,cardOpts(i));}
     catch(e){return;} // skip a broken card, keep the batch alive
-    box.appendChild(el);
+    created.push([item,el]);
     totalShown++;
     if(item.domainStatus==='avail')availShown++;
+  });
+  withScrollAnchor(box,()=>{
+    for(const [item,el] of created)insertRanked(box,el,item.domainStatus);
+  });
+  for(const [item,el] of created){
     if(!item.domainStatus){ // local-engine name: check .com live, update badge
       const dom=item.name.toLowerCase().replace(/[^a-z0-9]/g,'');
       NameEngine.checkDomain(dom+'.com').then(r=>{
         item.domainStatus=r.status;
         NameCards.setStatus(el,r.status);
-        if(r.status==='avail'){availShown++;updateStatusLine();}
+        if(r.status==='avail'){
+          availShown++;updateStatusLine();
+          if(view==='results'&&el.isConnected)withScrollAnchor(box,()=>insertRanked(box,el,'avail'));
+        }
       });
     }
-  });
+  }
   updateStatusLine();
 }
 function updateStatusLine(){
@@ -360,6 +396,9 @@ function syncGenButton(){
   const b=$('generate-btn');
   b.textContent=generating?'✕ Cancel generation':'Generate names';
   b.disabled=!generating&&keywords().length===0;
+  // Cancel must also be visible where the user is looking: the results
+  // header (the form scrolls off-screen during generation, R-053).
+  $('cancel-btn').style.display=generating?'':'none';
 }
 function cancelGenerate(){
   genToken++; generating=false; syncGenButton();
@@ -456,7 +495,7 @@ function cardOpts(index){
   return {index,
     isSaved:n=>saved.includes(n),
     onToggleSave:(name,el)=>toggleSave(name,el),
-    onDislike:(name,el)=>{disliked.add(name.toLowerCase());el.remove();totalShown=Math.max(0,totalShown-1);updateStatusLine();},
+    onDislike:(name,el)=>{disliked.add(name.toLowerCase());if(el.dataset.status==='avail')availShown=Math.max(0,availShown-1);el.remove();totalShown=Math.max(0,totalShown-1);updateStatusLine();},
     onInfo:(name,item)=>openModal(item),
     onDomains:(name,item)=>openModal(item,true),
   };

@@ -1,20 +1,31 @@
-// POST /api/generate — AI name generation v4 (NameLama), MULTI-PROVIDER,
-// PARALLEL + HARD TIMEOUTS + AVAILABILITY RANKING.
+// POST /api/generate — AI name generation v5 (NameLama), MULTI-PROVIDER,
+// PARALLEL + SOFT DEADLINES + AVAILABILITY RANKING.
 //
-// Why v4 (R-050 benchmark): v3 asked one giant model call for a 2x pool, then
-// ran a second SEQUENTIAL top-up round, with no timeout on the provider
-// fetch. Measured: count=24 took 230s and died (HTTP 530); count=6 took
-// ~14–16s. Namelix shows first cards in ~3–5s. v4 therefore:
-//   1. Splits the pool across 2–3 CONCURRENT model calls (smaller asks,
-//      max_tokens sized to the ask) with an 18s hard timeout per call.
-//   2. Checks every candidate's .com against Verisign RDAP in parallel.
-//      Subrequest budget respected: model calls + RDAP checks <= ~44
-//      (Cloudflare free-plan limit is 50 subrequests per request).
-//   3. NO sequential top-up round. Returns one response with names ranked
-//      available-first, then unknown, then taken (explicitly marked) —
-//      the frontend streams further batches in the background instead.
-//   4. Any provider failure returns a clean JSON error fast; the frontend
-//      falls back to the local engine. The handler never hangs.
+// v4 (R-051) fixed the hang/slowness architecture: parallel calls, hard
+// timeouts, no sequential top-up. v5 (R-053) tunes speed + availability
+// yield against measured baselines (2026-12-10, live):
+//   BEFORE: count=24 server ~4.5s; fitness app pool 1/39 .com-available,
+//           coffee shop 8/39. First cards perceived 10–15s in Chrome.
+// Changes:
+//   1. Names-only model output (JSON array of strings). Per-name AI
+//      feedback was ~40% of output tokens and the modal already falls
+//      back to local feedback — dropping it roughly halves generation
+//      time and funds a bigger candidate pool at the same latency.
+//   2. Bigger pool: count=24 -> 3 calls x 16 = ~48 candidates; RDAP
+//      checks capped at 41 so calls + checks <= 44 subrequests
+//      (Cloudflare free-plan limit is 50).
+//   3. Soft deadlines: proceed once >=2 model calls have landed and
+//      2.5s have elapsed (never wait for the slowest straggler when we
+//      already hold a full pool); RDAP stragglers past 1.6s report
+//      "unknown" instead of blocking the response.
+//   4. Availability-first prompt: ban keyword+generic-suffix builds and
+//      dictionary compounds (almost always registered); require mostly
+//      fully-invented roots with uncommon letter combinations, 6-10
+//      letters. Near-duplicate suppression spends RDAP checks on
+//      diverse candidates; scoring penalises keyword chunks and
+//      generic suffixes when choosing which candidates to check.
+//   5. Unchanged guarantees: 18s hard timeout per provider call, clean
+//      fast JSON errors, no sequential rounds, handler never hangs.
 //
 // Providers / keys / env switches: see PROVIDERS below. AI_PROVIDER forces a
 // provider, AI_MODEL overrides the model slug. No key -> 501 {source:"no-key"}
@@ -22,17 +33,17 @@
 //
 // Body: {keywords:[], description, style, randomness, exclude:[], maxLength,
 //        count, liked:[], avoid:[]}
-// Returns: {names:[{name, feedback, domainStatus}], source:"ai", provider,
+// Returns: {names:[{name, feedback:"", domainStatus}], source:"ai", provider,
 //           model, stats:{pool, available, taken, unknown, calls, ms}}
 const STYLE_GUIDE = {
-  auto: "a mix of the styles below",
+  auto: "mostly invented brandable names (like Google, Zillow), with a few evocative or compound names mixed in",
   brandable: "invented brandable names like Google, Rolex, Kodak — coined, short, memorable, not dictionary words",
-  evocative: "evocative names like RedBull, Forever21 — a vivid word combination that suggests a feeling or image",
-  phrase: "short phrases like Dollar Shave Club — two or three real words forming a catchy phrase",
-  compound: "compound words like FedEx, Microsoft, Facebook — two word parts fused into one word",
+  evocative: "evocative names like RedBull, Forever21 — a vivid word combination that suggests a feeling or image; prefer uncommon words and surprising pairings",
+  phrase: "short phrases like Dollar Shave Club — two or three real words forming a catchy phrase; prefer uncommon words and surprising pairings",
+  compound: "compound words like FedEx, Microsoft, Facebook — two word parts fused into one word; fuse unexpected parts, not the obvious keyword plus a generic suffix",
   alternate: "alternate spellings like Lyft, Fiverr, Flickr — a real word respelled in a distinctive way",
   nonenglish: "non-English sounding words like Toyota, Audi, Zara — elegant foreign-feel words",
-  realwords: "real dictionary words like Apple, Amazon, Shell used as a brand name",
+  realwords: "real dictionary words like Apple, Amazon, Shell used as a brand name; prefer less common, evocative words over everyday ones",
 };
 const PROVIDERS = {
   openrouter: { keyEnv: "OPENROUTER_API_KEY", url: "https://openrouter.ai/api/v1/chat/completions", format: "openai", defModel: "openai/gpt-4o-mini" },
@@ -72,32 +83,50 @@ async function callModel(provider, model, system, prompt, temperature, maxTokens
     : (data.choices?.[0]?.message?.content || "");
   const parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
   if (!Array.isArray(parsed)) throw new Error("provider returned non-array");
-  return parsed.filter(x => x && x.name).map(x => ({ name: String(x.name).trim(), feedback: String(x.feedback || "").trim() }));
+  // Names-only output; tolerate {name} objects from older prompts/providers.
+  return parsed.map(x => typeof x === "string" ? x.trim() : String(x?.name || "").trim()).filter(Boolean);
 }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function checkCom(label) {
-  try {
-    const r = await fetch(`https://rdap.verisign.com/com/v1/domain/${label}.com`, { signal: AbortSignal.timeout(3500), headers: { Accept: "application/rdap+json" } });
-    if (r.status === 404) return "avail";
-    if (r.ok) return "taken";
-  } catch { /* unknown */ }
-  return "unknown";
+  const work = (async () => {
+    try {
+      const r = await fetch(`https://rdap.verisign.com/com/v1/domain/${label}.com`, { signal: AbortSignal.timeout(3500), headers: { Accept: "application/rdap+json" } });
+      if (r.status === 404) return "avail";
+      if (r.ok) return "taken";
+    } catch { /* unknown */ }
+    return "unknown";
+  })();
+  // Soft deadline: a slow registry answer must not block first cards.
+  return Promise.race([work, sleep(1600).then(() => "unknown")]);
 }
-function brandScore(name) {
-  const s = name.replace(/\s/g, "");
+const GENERIC_SUFFIX = /(hub|ly|nest|pro|labs?|flow|wave|sync|base|spot|loop|forge|stack|wise|path|grid|lane|port|deck|hq|go|up|ify|ster)$/;
+function brandScore(name, kwChunks) {
+  const s = name.toLowerCase().replace(/[^a-z0-9]/g, "");
   let score = 0;
-  if (s.length >= 5 && s.length <= 9) score += 3; else if (s.length <= 12) score += 1;
-  const vowels = (s.match(/[aeiou]/gi) || []).length;
+  if (s.length >= 6 && s.length <= 9) score += 3; else if (s.length >= 5 && s.length <= 11) score += 1;
+  const vowels = (s.match(/[aeiou]/g) || []).length;
   const ratio = vowels / Math.max(s.length, 1);
   if (ratio >= 0.3 && ratio <= 0.55) score += 2;               // pronounceable
   if (!/(.)\1\1/.test(s)) score += 1;                            // no triple letters
-  if (/^[a-z]+$/i.test(s)) score += 1;                           // clean single token
+  if (/^[a-z]+$/.test(s)) score += 1;                            // clean single token
+  if (GENERIC_SUFFIX.test(s)) score -= 2;                        // keyword+suffix builds are usually registered
+  if (kwChunks.some(k => k.length >= 3 && s.includes(k))) score -= 2; // contains a keyword chunk
+  if (/[zqxvj]/.test(s)) score += 1;                             // uncommon letters -> likelier unregistered
   return score;
+}
+function nearDupe(a, b) {
+  if (a === b) return true;
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  if (long.startsWith(short) && long.length - short.length <= 2) return true;
+  // Shared 5-letter prefix with similar length: variants of one idea.
+  if (short.length >= 6 && a.slice(0, 5) === b.slice(0, 5) && Math.abs(a.length - b.length) <= 2) return true;
+  return false;
 }
 // Per-call creative angle so parallel calls don't converge on the same names.
 const ANGLES = [
   "Angle for this batch: playful and friendly — names that feel warm and approachable.",
+  "Angle for this batch: maximum distinctiveness — deeply coined, unusual letter combinations, names nobody else would think of. Availability matters more than literal relevance here.",
   "Angle for this batch: premium and confident — names that feel established and high-end.",
-  "Angle for this batch: minimal and modern — short, clean, tech-forward names.",
 ];
 export async function onRequestPost({ request, env }) {
   const t0 = Date.now();
@@ -110,21 +139,24 @@ export async function onRequestPost({ request, env }) {
     const count = Math.min(Math.max(b.count || 24, 6), 36);
     const asArr = v => Array.isArray(v) ? v : (v == null ? [] : [v]); // tolerate scalar shapes — a string keywords crashed .join with an uncaught TypeError (CF 1101)
     const likedArr = asArr(b.liked), avoidArr = asArr(b.avoid);
-    const keywords = asArr(b.keywords).slice(0, 8).join(", ");
+    const kwList = asArr(b.keywords).slice(0, 8);
+    const keywords = kwList.join(", ");
+    const kwChunks = kwList.map(k => String(k).toLowerCase().replace(/[^a-z0-9]/g, "")).filter(k => k.length >= 3);
     const style = STYLE_GUIDE[b.style] || STYLE_GUIDE.auto;
     const randomness = { low: "Stay close to the keywords — direct and relevant.", medium: "Balance relevance with creativity.", high: "Be highly creative and abstract — surprising, startup-style names." }[b.randomness] || "";
-    const baseTemp = b.randomness === "high" ? 1.15 : b.randomness === "low" ? 0.55 : 0.9;
+    const baseTemp = b.randomness === "high" ? 1.15 : b.randomness === "low" ? 0.55 : 0.95;
     const excl = asArr(b.exclude).map(e => String(e).toLowerCase());
     const avoid = new Set([...avoidArr, ...likedArr].map(s => String(s).toLowerCase()));
 
-    // Parallel fan-out: smaller concurrent asks finish far sooner than one
-    // giant call, and there is no sequential top-up round. Pool is capped so
-    // model calls + RDAP checks stay inside the subrequest budget.
+    // Parallel fan-out with a soft deadline: smaller concurrent asks finish
+    // far sooner than one giant call, and we never wait for the slowest
+    // straggler once a usable pool has landed. Pool capped so model calls
+    // + RDAP checks stay inside the subrequest budget.
     const calls = count <= 12 ? 2 : 3;
-    const poolTarget = Math.min(Math.ceil(count * 1.6), 40);
+    const poolTarget = Math.min(count * 2, 48);
     const perCall = Math.ceil(poolTarget / calls);
-    const maxTokens = perCall * 45 + 140; // ~45 tokens per name incl. feedback
-    const system = "You are a world-class brand naming expert, the kind of engine behind Namelix. You invent short, brandable, original business names that a founder could actually register and build a brand on.";
+    const maxTokens = perCall * 16 + 60; // names only, ~16 tokens per name
+    const system = "You are a world-class brand naming expert. You invent short, brandable, original business names that a founder could actually register and build a brand on.";
     const promptFor = i => [
       `Generate ${perCall} business name ideas.`,
       keywords ? `Keywords: ${keywords}.` : "",
@@ -132,52 +164,68 @@ export async function onRequestPost({ request, env }) {
       `Style: ${style}.`,
       randomness,
       ANGLES[i % ANGLES.length],
-      b.maxLength ? `Each name must be at most ${b.maxLength} letters (excluding spaces).` : "Prefer names of 5-10 letters.",
+      b.maxLength ? `Each name must be at most ${b.maxLength} letters (excluding spaces).` : "Prefer names of 6-10 letters — shorter names are almost always already registered.",
       excl.length ? `Never use these words, prefixes or suffixes: ${excl.join(", ")}.` : "",
       likedArr.length ? `The user liked these names — generate more in a similar spirit, but not copies: ${likedArr.slice(0, 24).join(", ")}.` : "",
       avoid.size ? `Do NOT repeat any of these already-shown names: ${[...avoid].slice(0, 80).join(", ")}.` : "",
-      `CRITICAL — domain reality: almost every real English word, and most obvious two-word compounds (X + hub/ly/nest/pro), already has its .com registered. Favour COINED names: invented roots, blended fragments of the keywords, unexpected vowel patterns, respellings — names that sound like real brands but are not dictionary entries.`,
-      `Rules: pronounceable on first reading, easy to spell after hearing once, no hyphens, no numbers, no lazy filler suffixes. Every name different.`,
-      `Reply with ONLY a JSON array of objects: [{"name":"...","feedback":"max 6 words on why it works"}]`,
+      `CRITICAL — domain reality: we check every name's .com and rank available ones first. Almost every real English word, every obvious two-word compound, and every keyword-plus-generic-suffix build (keyword+hub, +ly, +nest, +pro, +go, +up, +labs, +flow, +wave, +sync, +base, +spot, +loop, +forge) already has its .com registered — avoid all of those constructions. At least two thirds of your names must be FULLY INVENTED words: not in any dictionary, not containing a keyword as a recognizable chunk. Invent new roots — blend word fragments, swap vowels, use uncommon letter combinations (z, x, q, v, j, k inside the word), unexpected endings. Think of how Kodak, Xerox, Zillow, Spotify were coined: familiar sounds, never-before-seen words.`,
+      `Rules: pronounceable on first reading, easy to spell after hearing once, no hyphens, no numbers. Every name clearly different from the others — no variants of the same root.`,
+      `Reply with ONLY a JSON array of name strings: ["NameOne","NameTwo"]`,
     ].filter(Boolean).join("\n");
 
-    const settled = await Promise.allSettled(
-      Array.from({ length: calls }, (_, i) =>
-        callModel(provider, model, system, promptFor(i),
-          Math.min(1.3, Math.max(0.3, baseTemp + [0, 0.15, -0.1][i % 3])), maxTokens))
-    );
-    const batches = settled.filter(s => s.status === "fulfilled").map(s => s.value);
+    const states = Array.from({ length: calls }, () => ({ done: false, ok: false, value: null }));
+    const pending = states.map((st, i) =>
+      callModel(provider, model, system, promptFor(i),
+        Math.min(1.3, Math.max(0.3, baseTemp + [0, 0.18, -0.1][i % 3])), maxTokens)
+        .then(v => { st.done = true; st.ok = true; st.value = v; },
+              () => { st.done = true; st.ok = false; }));
+    // Soft deadline: proceed when the pool is usable; hard-bounded by the
+    // per-call 18s timeouts, so this loop always terminates.
+    for (;;) {
+      const done = states.filter(s => s.done);
+      const okCount = states.filter(s => s.ok).length;
+      const elapsed = Date.now() - t0;
+      if (done.length === calls) break;
+      if (okCount >= 2 && elapsed >= 2500) break;      // enough pool; don't wait for a straggler
+      if (okCount >= 1 && elapsed >= 6000) break;      // one good batch beats a long wait
+      await Promise.race([Promise.allSettled(pending), sleep(200)]);
+    }
+    const batches = states.filter(s => s.ok).map(s => s.value);
     if (!batches.length) {
       return Response.json({ error: "ai provider error", provider: provider.name }, { status: 502 });
     }
     // Merge + dedupe + filter.
     const seen = new Set();
     let candidates = [];
-    for (const batch of batches) for (const n of batch) {
-      const k = n.name.toLowerCase();
+    for (const batch of batches) for (const name of batch) {
+      const k = name.toLowerCase();
       if (seen.has(k) || avoid.has(k) || excl.some(e => k.includes(e))) continue;
-      if (b.maxLength && n.name.replace(/\s/g, "").length > b.maxLength) continue;
-      const clean = n.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (b.maxLength && name.replace(/\s/g, "").length > b.maxLength) continue;
+      const clean = k.replace(/[^a-z0-9]/g, "");
       const minLen = b.maxLength && b.maxLength < 4 ? 3 : 4; // no fragments ("App", "Ren")
       if (clean.length < minLen) continue;
       if (["app","web","pro","hub","lab","name","brand","shop","store","online","site","tech","cloud","data","media","group","best","top","one","all","new","free","easy","fast","smart"].includes(clean)) continue;
-      if (asArr(b.keywords).some(k => String(k).toLowerCase().replace(/[^a-z0-9]/g, "") === clean)) continue; // never echo a keyword
-      seen.add(k); candidates.push(n);
+      if (kwChunks.includes(clean)) continue; // never echo a keyword
+      seen.add(k); candidates.push({ name, feedback: "", _clean: clean });
     }
-    // Cap RDAP checks to the subrequest budget; check the strongest first.
+    // Choose which candidates earn an RDAP check: strongest first, with
+    // near-duplicates demoted so checks cover diverse names.
     const rdapBudget = 44 - calls;
-    candidates.sort((a, z) => brandScore(z.name) - brandScore(a.name));
-    const toCheck = candidates.slice(0, rdapBudget);
-    const unchecked = candidates.slice(rdapBudget);
-    const statuses = await Promise.all(toCheck.map(c => checkCom(c.name.toLowerCase().replace(/[^a-z0-9]/g, ""))));
+    candidates.sort((a, z) => brandScore(z.name, kwChunks) - brandScore(a.name, kwChunks));
+    const toCheck = [], demoted = [];
+    for (const c of candidates) {
+      if (toCheck.length < rdapBudget && !toCheck.some(t => nearDupe(t._clean, c._clean))) toCheck.push(c);
+      else demoted.push(c);
+    }
+    const statuses = await Promise.all(toCheck.map(c => checkCom(c._clean)));
     toCheck.forEach((c, i) => c._status = statuses[i]);
-    unchecked.forEach(c => c._status = "unknown");
-    candidates = [...toCheck, ...unchecked];
+    demoted.forEach(c => c._status = "unknown");
+    candidates = [...toCheck, ...demoted];
 
     // Rank: available first, then unknown, then taken (marked, not hidden) —
     // brandability breaks ties. One response, no waiting for perfection.
     const rankOf = s => s === "avail" ? 0 : s === "unknown" ? 1 : 2;
-    candidates.sort((a, z) => rankOf(a._status) - rankOf(z._status) || brandScore(z.name) - brandScore(a.name));
+    candidates.sort((a, z) => rankOf(a._status) - rankOf(z._status) || brandScore(z.name, kwChunks) - brandScore(a.name, kwChunks));
     const stats = {
       pool: candidates.length,
       available: candidates.filter(c => c._status === "avail").length,
