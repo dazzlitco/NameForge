@@ -158,9 +158,9 @@ input[type=range].wiz-range{width:100%;accent-color:#0E6E7E;height:28px}
 .switch input:checked+.track::after{left:21px}
 .results-status{font-size:14px;color:#55666B;margin:2px 0 16px;min-height:20px}
 .mosaic{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-@media(max-width:1180px){.mosaic{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:900px){.mosaic{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:620px){.mosaic{grid-template-columns:repeat(2,1fr);gap:10px}}
+@media(max-width:1099px){.mosaic{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:819px){.mosaic{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:599px){.mosaic{grid-template-columns:repeat(2,1fr);gap:10px}}
 .mosaic.avail-only .mcard[data-status="taken"],.mosaic.avail-only .mcard[data-status="unknown"]{display:none}
 
 /* Mosaic logo card */
@@ -186,13 +186,13 @@ input[type=range].wiz-range{width:100%;accent-color:#0E6E7E;height:28px}
 .m-badge .m-badge-txt.always{max-width:60px}
 .mcard:hover .m-badge .m-badge-txt,.mcard.show-actions .m-badge .m-badge-txt{max-width:60px}
 .m-plain{position:absolute;top:10px;left:12px;z-index:2;font-size:13px;font-weight:700;background:rgba(255,255,255,.94);color:#0F2226;border-radius:8px;padding:4px 9px;opacity:0;transform:translateY(-4px);transition:all .2s ease;pointer-events:none;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.m-actions{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;gap:6px;opacity:0;transform:translateY(5px);transition:all .2s ease}
+.m-actions{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 104px);opacity:0;transform:translateY(5px);transition:all .2s ease}
 .mcard:hover .m-plain,.mcard.show-actions .m-plain{opacity:1;transform:none}
 .mcard:hover .m-actions,.mcard.show-actions .m-actions{opacity:1;transform:none}
 .m-act{border:0;background:rgba(255,255,255,.95);color:#0F2226;font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;box-shadow:0 2px 8px rgba(15,34,38,.18);transition:all .15s}
 .m-act:hover{background:#fff;transform:translateY(-1px)}
 .m-act svg{width:14px;height:14px}
-.m-save{position:absolute;right:10px;bottom:10px;z-index:2;border:0;background:rgba(255,255,255,.95);color:#0F2226;font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:8px;cursor:pointer;display:inline-flex;align-items:center;gap:0;box-shadow:0 2px 8px rgba(15,34,38,.18);transition:all .2s ease}
+.m-save{position:absolute;right:10px;bottom:10px;z-index:3;border:0;background:rgba(255,255,255,.95);color:#0F2226;font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:8px;cursor:pointer;display:inline-flex;align-items:center;gap:0;box-shadow:0 2px 8px rgba(15,34,38,.18);transition:all .2s ease}
 .m-save svg{width:16px;height:16px;flex:none}
 .m-save .m-save-txt{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s ease,margin .25s ease}
 .mcard:hover .m-save .m-save-txt,.mcard.show-actions .m-save .m-save-txt,.m-save.saved .m-save-txt{max-width:52px;margin-left:5px}
@@ -233,3 +233,5 @@ input[type=range].wiz-range{width:100%;accent-color:#0E6E7E;height:28px}
 .tm-row{display:flex;flex-wrap:wrap;gap:8px}
 .modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .modal-actions .btn{flex:1;text-align:center;min-width:140px}
+
+@media(max-width:599px){.m-act{padding:6px 8px;font-size:11px}.m-actions{max-width:calc(100% - 58px)}.mcard:hover .m-save .m-save-txt,.mcard.show-actions .m-save .m-save-txt{max-width:0;margin-left:0}.m-save.saved .m-save-txt{max-width:52px;margin-left:5px}}

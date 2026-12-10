@@ -157,7 +157,11 @@ export async function onRequestPost({ request, env }) {
       const k = n.name.toLowerCase();
       if (seen.has(k) || avoid.has(k) || excl.some(e => k.includes(e))) continue;
       if (b.maxLength && n.name.replace(/\s/g, "").length > b.maxLength) continue;
-      if (n.name.replace(/[^a-z0-9]/gi, "").length < 3) continue;
+      const clean = n.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const minLen = b.maxLength && b.maxLength < 4 ? 3 : 4; // no fragments ("App", "Ren")
+      if (clean.length < minLen) continue;
+      if (["app","web","pro","hub","lab","name","brand","shop","store","online","site","tech","cloud","data","media","group","best","top","one","all","new","free","easy","fast","smart"].includes(clean)) continue;
+      if (asArr(b.keywords).some(k => String(k).toLowerCase().replace(/[^a-z0-9]/g, "") === clean)) continue; // never echo a keyword
       seen.add(k); candidates.push(n);
     }
     // Cap RDAP checks to the subrequest budget; check the strongest first.

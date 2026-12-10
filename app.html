@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Business Name Generator — NameLama</title><meta name="description" content="Generate short, brandable business names with AI. Available .com names ranked first, logo preview on every card.">
-<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=47"></head>
+<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=48"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
 <nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved();return false">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
@@ -177,8 +177,8 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=47"></script>
-<script src="cards.js?v=47"></script>
+<script src="generator.js?v=48"></script>
+<script src="cards.js?v=48"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -191,7 +191,7 @@ let liked=JSON.parse(localStorage.getItem('nf_liked')||'[]');
 let seen=new Set(), disliked=new Set();
 let view='results';           // 'results' | 'saved'
 let genToken=0;               // invalidates in-flight batches on new run
-let batchesLoaded=0, totalShown=0, availShown=0, loading=false, aiDown=false;
+let batchesLoaded=0, totalShown=0, availShown=0, loadingOwner=0, aiDown=false, generating=false;
 let modalItem=null;
 
 /* ---------- wizard tabs ---------- */
@@ -214,7 +214,7 @@ $('kw').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('generate-btn').di
 
 function keywords(){return $('kw').value.toLowerCase().split(/[,\s]+/).map(s=>s.trim()).filter(Boolean)}
 function selectedTlds(){return [...document.querySelectorAll('#tlds .tld-chip.on')].map(c=>c.dataset.v)}
-function syncGenerateBtn(){$('generate-btn').disabled=keywords().length===0}
+function syncGenerateBtn(){syncGenButton()}
 
 /* ---------- persistence ---------- */
 function savePrefs(){
@@ -242,61 +242,99 @@ function requestBody(){
     maxLength:+$('maxlen').value||0,count:BATCH,
     liked:[...new Set([...saved,...liked])],avoid:[...seen,...disliked]};
 }
+const AI_DEADLINE_MS=20000; // hard cap: UI reaches a terminal state regardless
 async function fetchBatch(){
   const ctl=new AbortController();
-  const timer=setTimeout(()=>ctl.abort(),25000); // never hang the UI
+  const timer=setTimeout(()=>ctl.abort(),AI_DEADLINE_MS);
   try{
-    const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(requestBody()),signal:ctl.signal});
-    if(!r.ok)throw new Error('api '+r.status);
-    const d=await r.json();
-    if(!d.names||!d.names.length)throw new Error('empty');
-    return d.names;
+    const work=(async()=>{
+      const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(requestBody()),signal:ctl.signal});
+      if(!r.ok)throw new Error('api '+r.status);
+      const d=await r.json();
+      if(!d.names||!d.names.length)throw new Error('empty');
+      return d.names;
+    })();
+    // Race a plain deadline too: even if the fetch promise never settles
+    // (abort ignored, stalled connection), the UI moves on to local names.
+    return await Promise.race([work,new Promise((_,rej)=>
+      setTimeout(()=>rej(new Error('ai deadline')),AI_DEADLINE_MS+1000))]);
   }finally{clearTimeout(timer)}
+}
+const GENERIC=new Set(['app','web','pro','hub','lab','labs','go','my','get','try','use','ren','ai','io','hq','ly','fy','name','brand','shop','store','online','site','tech','soft','cloud','data','media','group','world','best','top','one','all','new','free','easy','fast','smart']);
+function qualityOk(name,kws,maxlen){
+  const clean=name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const minLen=maxlen&&maxlen<4?3:4; // no fragments like "App"/"Ren"
+  if(clean.length<minLen)return false;
+  if(GENERIC.has(clean))return false;
+  if(kws.includes(clean))return false; // never echo a keyword back as a "name"
+  if(maxlen&&clean.length>maxlen)return false;
+  return true;
 }
 function localBatch(){
   const kws=keywords(), excl=requestBody().exclude, maxlen=+$('maxlen').value;
   const favSuffix=saved.map(s=>s.slice(-2));
-  const out=[]; let guard=0;
-  while(out.length<BATCH&&guard++<900){
+  const out=[], inBatch=new Set();
+  const deadline=Date.now()+3000; // wall-clock bound as well as attempt bound
+  let guard=0;
+  while(out.length<BATCH&&guard++<4000&&Date.now()<deadline){
     let n=NameEngine.genOne(style,kws,randomness);
     if(favSuffix.length&&Math.random()<.25)n=n.replace(/.{2}$/,favSuffix[Math.floor(Math.random()*favSuffix.length)]);
-    const clean=n.replace(/\s/g,'');
-    if(clean.length<3)continue;
-    if(maxlen&&clean.length>maxlen)continue;
+    if(!qualityOk(n,kws,maxlen))continue;
     if(excl.some(e=>n.toLowerCase().includes(e)))continue;
-    if(seen.has(n.toLowerCase())||disliked.has(n.toLowerCase()))continue;
+    const k=n.toLowerCase();
+    if(seen.has(k)||disliked.has(k)||inBatch.has(k))continue;
+    inBatch.add(k);
     out.push({name:n,feedback:'',domainStatus:undefined});
   }
   return out;
 }
 async function nextBatch(token){
-  if(loading)return false;
-  loading=true;
-  let names=null;
-  if(!aiDown){
-    try{names=await fetchBatch();}
-    catch(e){aiDown=true;}
+  if(loadingOwner===token)return false; // same run already fetching
+  loadingOwner=token;
+  try{
+    let names=null;
+    if(!aiDown){
+      try{names=await fetchBatch();}
+      catch(e){aiDown=true;}
+    }
+    if(token!==genToken)return false;
+    if(!names||!names.length)names=localBatch();
+    const kws=keywords(), maxlen=+$('maxlen').value;
+    const fresh=[];
+    for(const n of names){
+      if(!n||!n.name)continue;
+      const k=String(n.name).toLowerCase();
+      if(seen.has(k)||disliked.has(k))continue;
+      if(!qualityOk(String(n.name),kws,maxlen))continue;
+      seen.add(k); fresh.push(n);
+    }
+    if(!fresh.length){
+      // AI batch unusable (all duplicates/fragments): one local top-up so
+      // the user always gets cards instead of a dead end.
+      for(const n of localBatch()){
+        const k=n.name.toLowerCase();
+        if(seen.has(k)||disliked.has(k))continue;
+        seen.add(k); fresh.push(n);
+      }
+    }
+    if(!fresh.length)return false;
+    renderBatch(fresh);
+    batchesLoaded++;
+    return true;
+  }catch(e){
+    return false; // a batch failure must never wedge the UI
+  }finally{
+    if(loadingOwner===token)loadingOwner=0;
   }
-  if(token!==genToken){loading=false;return false;}
-  if(!names)names=localBatch();
-  const fresh=[];
-  for(const n of names){
-    const k=n.name.toLowerCase();
-    if(seen.has(k)||disliked.has(k))continue;
-    seen.add(k); fresh.push(n);
-  }
-  loading=false;
-  if(!fresh.length)return false;
-  renderBatch(fresh);
-  batchesLoaded++;
-  return true;
 }
 function renderBatch(list){
   const box=$('results');
   if(box.querySelector('.skel-card'))box.innerHTML='';
   list.forEach((item,i)=>{
-    const el=NameCards.create(item,cardOpts(totalShown+i));
+    let el;
+    try{el=NameCards.create(item,cardOpts(totalShown+i));}
+    catch(e){return;} // skip a broken card, keep the batch alive
     box.appendChild(el);
     totalShown++;
     if(item.domainStatus==='avail')availShown++;
@@ -318,13 +356,27 @@ function updateStatusLine(){
   if(aiDown)msg+=' · Live AI is busy right now — showing instant ideas, domain checks still live';
   $('rstatus').textContent=msg;
 }
+function syncGenButton(){
+  const b=$('generate-btn');
+  b.textContent=generating?'✕ Cancel generation':'Generate names';
+  b.disabled=!generating&&keywords().length===0;
+}
+function cancelGenerate(){
+  genToken++; generating=false; syncGenButton();
+  $('first-load').classList.remove('on');
+  $('load-row').classList.remove('on');
+  if(totalShown&&view==='results')showMoreRow();
+  else if(view==='results'){$('results').innerHTML='';$('rstatus').innerHTML='Generation cancelled. Adjust the keywords and hit <b>Generate names</b>.';}
+}
 async function startGenerate(){
+  if(generating){cancelGenerate();return;}
   if(!keywords().length){document.querySelector('[data-tab="brand"]').click();$('kw').focus();return;}
   savePrefs();
   const token=++genToken;
   view='results'; syncSeg(); stashedResults=null;
   seen=new Set(); batchesLoaded=0; totalShown=0; availShown=0; aiDown=false;
   $('results').innerHTML='';
+  $('rstatus').textContent='Inventing names…';
   $('empty').style.display='none';
   $('more-row').classList.remove('on');
   $('load-row').classList.remove('on');
@@ -335,44 +387,64 @@ async function startGenerate(){
   const stepTimer=setInterval(()=>{si=Math.min(si+1,steps.length-1);$('first-load-text').textContent=steps[si];},1400);
   $('results').innerHTML=Array.from({length:10},()=>'<div class="skel-card"></div>').join('');
   $('results-wrap').scrollIntoView({behavior:'smooth',block:'start'});
-  const ok=await nextBatch(token);
-  clearInterval(stepTimer);
-  if(token!==genToken)return;
-  $('first-load').classList.remove('on');
-  if(!ok||!totalShown){
-    $('results').innerHTML='';
-    $('empty').style.display='block';
-    $('empty').innerHTML='No names came back that time — try different keywords or a different style.';
-    $('rstatus').textContent='';
-    return;
-  }
-  // Progressive background batches, capped; then an explicit end state.
-  while(batchesLoaded<AUTO_BATCHES&&token===genToken&&view==='results'){
-    $('load-row').classList.add('on');
-    const more=await nextBatch(token);
+  generating=true; syncGenButton();
+  try{
+    const ok=await nextBatch(token);
+    if(token!==genToken)return;
+    if(!ok||!totalShown){
+      $('results').innerHTML='';
+      $('empty').style.display='block';
+      $('empty').innerHTML='No names came back that time — try different keywords or a different style. <button class="btn outline" onclick="startGenerate()">Try again</button>';
+      $('rstatus').textContent='';
+      return;
+    }
+    // Progressive background batches, capped; then an explicit end state.
+    while(batchesLoaded<AUTO_BATCHES&&token===genToken&&view==='results'){
+      $('load-row').classList.add('on');
+      const more=await nextBatch(token);
+      $('load-row').classList.remove('on');
+      if(!more)break;
+    }
+    if(token===genToken&&view==='results')showMoreRow();
+  }catch(e){
+    if(token===genToken&&view==='results'&&!totalShown){
+      $('results').innerHTML='';
+      $('empty').style.display='block';
+      $('empty').innerHTML='Something went wrong generating names. <button class="btn outline" onclick="startGenerate()">Try again</button>';
+      $('rstatus').textContent='';
+    }
+  }finally{
+    // Terminal state is guaranteed: spinner + step timer always stop.
+    clearInterval(stepTimer);
+    $('first-load').classList.remove('on');
     $('load-row').classList.remove('on');
-    if(!more)break;
+    if(token===genToken){generating=false;syncGenButton();}
   }
-  if(token===genToken&&view==='results')showMoreRow();
 }
 function showMoreRow(){
   $('more-note').textContent=`That's ${totalShown} names so far — ${availShown} with .com available. Want another batch?`;
   $('more-row').classList.add('on');
 }
 async function loadMore(){
-  if(loading)return;
+  if(generating)return;
   const token=genToken;
+  generating=true; syncGenButton();
   $('more-row').classList.remove('on');
   $('load-row').classList.add('on');
-  const ok=await nextBatch(token);
+  let ok=false;
+  try{ok=await nextBatch(token);}catch(e){ok=false;}
   $('load-row').classList.remove('on');
-  if(token===genToken&&view==='results'){
-    if(!ok)$('more-note').textContent='That batch came back empty — try tweaking the keywords or style.';
-    showMoreRow();
+  if(token===genToken){
+    generating=false; syncGenButton();
+    if(view==='results'){
+      if(!ok)$('more-note').textContent='That batch came back empty — try tweaking the keywords or style.';
+      showMoreRow();
+    }
   }
 }
 function backToWizard(){
-  genToken++; loading=false;
+  genToken++; generating=false; syncGenButton();
+  $('first-load').classList.remove('on');
   $('load-row').classList.remove('on');
   document.getElementById('wizard').scrollIntoView({behavior:'smooth',block:'start'});
   document.querySelector('[data-tab="brand"]').click();
@@ -406,7 +478,7 @@ function syncSeg(){
 let stashedResults=null; // result cards preserved while viewing Saved
 function showSaved(){
   if(view==='saved')return;
-  genToken++; loading=false;
+  genToken++; generating=false; syncGenButton();
   view='saved'; syncSeg();
   $('load-row').classList.remove('on');
   $('more-row').classList.remove('on');
@@ -459,7 +531,8 @@ function domRow(domain,stateHTML){
 }
 function stateHTML(status,domain){
   const lbl=status==='avail'?'● Likely available':status==='taken'?'● Registered':'○ Check at registrar';
-  return `<b class="${status}">${lbl}</b><a target="_blank" rel="noopener" href="https://www.namecheap.com/domains/registration/results/?domain=${domain}">register →</a>`;
+  if(status==='taken')return `<b class="${status}">${lbl}</b>`; // no Register link for a taken domain
+  return `<b class="${status}">${lbl}</b><a target="_blank" rel="noopener" href="https://www.namecheap.com/domains/registration/results/?domain=${domain}">Register →</a>`;
 }
 async function checkIntoRow(domain,promise){
   try{
@@ -469,9 +542,12 @@ async function checkIntoRow(domain,promise){
   }catch(e){/* leave checking state */}
 }
 function apiDomain(name,tlds){
-  return fetch(`/api/domain?name=${encodeURIComponent(name)}&tlds=${tlds.join(',')}`)
+  const work=fetch(`/api/domain?name=${encodeURIComponent(name)}&tlds=${tlds.join(',')}`,
+      {signal:AbortSignal.timeout(8000)})
     .then(r=>r.ok?r.json():Promise.reject(new Error('api')))
     .then(d=>d.results);
+  return Promise.race([work,new Promise((_,rej)=>
+    setTimeout(()=>rej(new Error('domain deadline')),9000))]);
 }
 function openModal(item,focusDomains){
   modalItem=item;

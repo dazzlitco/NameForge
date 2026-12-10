@@ -1,11 +1,11 @@
 # Namelix Clone / NameLama — STATUS
-Last updated: 2026-12-10 (R-051 speed/flow/design rebuild)
+Last updated: 2026-12-10 (R-052 live hang fix)
 
 ## Current state
 - Repo: https://github.com/dazzlitco/NameLama (public, main; renamed from dazzlitco/Zeonym by owner 2026-12-10, old URL 301-redirects) — every build step pushed. Source at `~/workspace/namelix-site/` (static site, no build step).
-- **LIVE: https://zeonym.pages.dev/** (user's new Cloudflare Pages project "zeonym", 2026-12-06) — serves the full site; /api/domain verified working (200, fast); **/api/generate LIVE with AI** — owner added OPENROUTER_API_KEY + AI_PROVIDER=openrouter + AI_MODEL=openai/gpt-4o-mini and redeployed; verified 2026-12-06 ~13:38 PST returning source:"ai" via OpenRouter gpt-4o-mini (the earlier 501 "no-key" state is resolved).
+- **LIVE: https://namelama.pages.dev/** (Cloudflare Pages project renamed/recreated for the NameLama brand, 2026-12-10; zeonym.pages.dev now NXDOMAIN) — serves the full site; deployed files verified byte-identical to repo. Env vars: user confirmed 2026-12-10 ~05:23 PST they are live on the namelama project; NOTE direct POSTs to /api/generate at ~05:20 PST returned 501 {"source":"no-key"} — if vars were added after that or set on Preview only, a redeploy is needed for them to take effect. Re-test /api/generate after each push until source:"ai" is seen on namelama.pages.dev.
 - Mirror: https://dazzlitco.github.io/NameLama/ (GitHub Pages, same repo content, demo engine only — no /api functions).
-- The old nameforge-9xh.pages.dev stopped resolving on 2026-12-06 and is superseded by the zeonym project.
+- Old addresses nameforge-9xh.pages.dev and zeonym.pages.dev no longer resolve; namelama.pages.dev is the live one.
 - **BRAND: NameLama — namelama.com** (user decision 2026-12-10, R-048; RDAP-verified unregistered, no exact-name conflict). Replaces Zeonym (locked R-028, retired as unsuitable for a naming app; zeonym.com purchase was never confirmed). Repo rename DONE 2026-12-10 (dazzlitco/NameLama). Owner steps pending: buy namelama.com, attach custom domain.
 
 ## What the site is now
@@ -16,9 +16,15 @@ Last updated: 2026-12-10 (R-051 speed/flow/design rebuild)
 - Privacy + Terms (privacy.html, terms.html): honest in-house drafts matching real data flows; lawyer pass still recommended before public launch.
 - Footer identical on all 6 pages: 4 link columns, Dazzlit credit line, "© 2026 NameLama. All rights reserved." bar.
 - Backend (functions/api/): generate.js v4 — multi-provider (9 providers via AI_PROVIDER/AI_MODEL; OpenRouter primary per user decision), 2–3 CONCURRENT model calls with 18s hard timeouts, no sequential top-up, RDAP checks capped to the subrequest budget (≤44 total), one response ranked available → unknown → taken (marked); domain.js — server RDAP batch (unconfirmed = "unknown", never guessed).
-- All CSS/JS references carry ?v=47 version strings (R-051 bump).
+- All CSS/JS references carry ?v=48 version strings (R-052 bump).
 
-## Latest: R-051 speed/flow/design rebuild (2026-12-10)
+## Latest: R-052 live generation hang — diagnosed + fixed (2026-12-10)
+- Live test at namelama.pages.dev: generation stalled in "Ranking available names first…" (coffee shop 0 cards/6 min; fitness app 3 taken cards then stall). Root cause reproduced in jsdom: cards.js lookFor() used signed >> on an unsigned hash → negative icon index for ~50% of names → iconSVG threw inside renderBatch → startGenerate (no try/finally) left the spinner running forever. Fixed with unsigned >>> shifts.
+- Hardening: per-card render containment, owner-token batch loading, 21s hard deadline race on the AI fetch (never-settling fetch falls through to local names), guaranteed terminal state in finally, Generate→Cancel button with real cancellation, bounded local batching (attempts + wall-clock), RDAP/modal domain deadlines.
+- Also fixed: no Register link for registered domains in the modal; Save pill no longer overlaps Domains; mosaic 5 cols from 1100px; quality floor both paths (min 4 letters, generic-fragment blocklist, keyword-echo rejected — no more "App"/"Ren").
+- Tests: jsdom frontend harness (501→254ms first cards/96 terminal; AI 300ms→334ms; AI 500→157ms; RDAP hang→102ms; fetch-never-settles→21.2s deadline, terminal) + server harness (AI 300ms→389ms ranked; provider 500→502/1ms; provider hang→502/18s; no-key→501; RDAP hang→200/3.7s). Live re-test in user's Chrome still required to claim speed fixed.
+
+## Earlier: R-051 speed/flow/design rebuild (2026-12-10)
 - Trigger: user complaint (very slow, awkward flow) + live Namelix benchmark (R-050: first cards ~3–5s, progressive streaming, wizard tabs, mosaic logo cards, more-info modal). Diagnosis: count=24 took 230s/HTTP 530 — one giant model call + sequential top-up + no provider timeout + subrequest-limit pressure.
 - Rebuilt: generate.js v4 (parallel calls, hard timeouts, availability ranking, clean fast errors), wizard-card app with persistent settings, progressive batch streaming with explicit end state, shared cards.js mosaic design (app + homepage), more-info modal with prefix-variant domains + 5-register trademark links. Deliberately not copied: thematic pills, premium/sponsored cards, hover-only actions, unfiltered taken names.
 - Earlier: R-049 NameLama rebrand (2026-12-10)
@@ -37,7 +43,7 @@ Last updated: 2026-12-10 (R-051 speed/flow/design rebuild)
 - Records (this file + RECORD_REGISTER.md) are mirrored in the repo root so any future AI can continue from them; never put secrets in them.
 
 ## Next steps (owner / pending)
-1. Owner: buy namelama.com and attach it as the Cloudflare Pages custom domain (app intended at app.namelama.com). Repo rename to dazzlitco/NameLama already done 2026-12-10. Until the domain is attached, live URL stays zeonym.pages.dev.
+1. Owner: buy namelama.com and attach it as the Cloudflare Pages custom domain (app intended at app.namelama.com). Repo rename to dazzlitco/NameLama already done 2026-12-10. Until the domain is attached, live URL stays namelama.pages.dev.
 2. Production model switch at public launch (parked until then).
 3. Production outlined-vector NameLama wordmark (noted in brand/BRAND.md).
 4. Known product gaps if building resumes: in-app multi-register trademark search; full brand-identity kit generator.

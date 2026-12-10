@@ -49,7 +49,9 @@ async function checkDomain(domain){
   const tld=domain.split('.').pop();
   if(tld==='com'||tld==='net'){
     try{
-      const res=await fetch('https://rdap.verisign.com/'+tld+'/v1/domain/'+domain,{signal:AbortSignal.timeout(3500)});
+      const res=await Promise.race([
+        fetch('https://rdap.verisign.com/'+tld+'/v1/domain/'+domain,{signal:AbortSignal.timeout(3500)}),
+        new Promise((_,rej)=>setTimeout(()=>rej(new Error('rdap timeout')),4000))]); // hard deadline even if abort is ignored
       if(res.status===404)return{status:'avail',label:'● Likely available'};
       if(res.ok)return{status:'taken',label:'● Registered'};
     }catch(e){/* fall through to unknown */}

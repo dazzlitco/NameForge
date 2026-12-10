@@ -60,7 +60,7 @@ function iconSVG(ic,size){
 function lookFor(name){
   const h=hash(name.toLowerCase());
   const [bg,fg]=PALETTES[h%PALETTES.length];
-  return {bg,fg,treat:h%8,icon:ICONS[(h>>4)%ICONS.length],markKind:(h>>7)%10}; // 0-3 icon, 4-6 letter, 7-9 none
+  return {bg,fg,treat:h%8,icon:ICONS[(h>>>4)%ICONS.length],markKind:(h>>>7)%10}; // >>> not >> : signed shift made the index negative for ~50% of names (R-052 hang) // 0-3 icon, 4-6 letter, 7-9 none
 }
 function lockupHTML(name){
   const look=lookFor(name);
