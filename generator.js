@@ -88,7 +88,7 @@ function feedback(name,keywords,description){
   }
   return facts.slice(0,3).join(' ');
 }
-const PALETTES=[['#0e6e7e','#0a4f5c'],['#0ea5e9','#22c55e'],['#f59e0b','#ef4444'],['#111827','#6d28d9'],['#059669','#0ea5e9'],['#dc2626','#f59e0b'],['#2563eb','#7c3aed'],['#0f766e','#84cc16']];
+const PALETTES=[['#074539','#053228'],['#0ea5e9','#22c55e'],['#f59e0b','#ef4444'],['#111827','#6d28d9'],['#059669','#0ea5e9'],['#dc2626','#f59e0b'],['#2563eb','#7c3aed'],['#0f766e','#84cc16']];
 function palette(name){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;return PALETTES[h%PALETTES.length]}
 // Real domain check for .com/.net via Verisign RDAP (CORS-enabled). Other TLDs: honest "verify" link.
 async function checkDomain(domain){

@@ -108,7 +108,7 @@ showStyle('brandable');
 
 /* ---------- 6 · BRAND STUDIO ---------- */
 const PALETTES=[
-  {name:'NameLama Teal',c1:'#1593A8',c2:'#0A4F5C',accent:'#F2A81D'},
+  {name:'NameLama Green',c1:'#0E8563',c2:'#053228',accent:'#B5EA29'},
   {name:'Ocean Deep',c1:'#0EA5E9',c2:'#0C4A6E',accent:'#FACC15'},
   {name:'Sunset Studio',c1:'#F97316',c2:'#9D174D',accent:'#FDE68A'},
   {name:'Forest Floor',c1:'#22C55E',c2:'#14532D',accent:'#FDE68A'},

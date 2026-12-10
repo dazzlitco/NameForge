@@ -8,21 +8,21 @@
 /* Curated card palettes: [background, foreground]. Brand teal/amber/sand/ink
    lead; tasteful others follow. Light backgrounds get ink text. */
 const PALETTES=[
-  ['linear-gradient(135deg,#1593A8,#0A4F5C)','#FFFFFF'],
-  ['linear-gradient(135deg,#F2A81D,#C47F0A)','#0F2226'],
-  ['#F7F3EA','#0F2226'],
-  ['linear-gradient(135deg,#0F2226,#1D363D)','#FFFFFF'],
-  ['linear-gradient(135deg,#0E6E7E,#17B978)','#FFFFFF'],
+  ['linear-gradient(135deg,#0E8563,#053228)','#FFFFFF'],
+  ['linear-gradient(135deg,#F59E0B,#B45309)','#1F1305'],
+  ['#F4F7EC','#0A2019'],
+  ['linear-gradient(135deg,#0A2019,#17332A)','#FFFFFF'],
+  ['linear-gradient(135deg,#074539,#0A7C55)','#FFFFFF'],
   ['linear-gradient(135deg,#FF8A5C,#E4572E)','#FFFFFF'],
   ['linear-gradient(135deg,#38BDF8,#2563EB)','#FFFFFF'],
-  ['#FDF3E0','#7A4A00'],
+  ['#F2F9DC','#7A4A00'],
   ['linear-gradient(135deg,#8B5CF6,#6D28D9)','#FFFFFF'],
   ['linear-gradient(135deg,#34D399,#047857)','#FFFFFF'],
   ['#FFF1F2','#881337'],
   ['linear-gradient(135deg,#F97316,#9D174D)','#FFFFFF'],
   ['linear-gradient(135deg,#64748B,#0F172A)','#FFFFFF'],
-  ['#EFF5F4','#0A4F5C'],
-  ['linear-gradient(135deg,#FACC15,#F59E0B)','#0F2226'],
+  ['#EEF5EF','#053228'],
+  ['linear-gradient(135deg,#FACC15,#F59E0B)','#0A2019'],
   ['linear-gradient(135deg,#EC4899,#BE185D)','#FFFFFF'],
 ];
 /* Icon glyphs (24x24 grid) — subset of the Logo Maker library in logo.js. */
