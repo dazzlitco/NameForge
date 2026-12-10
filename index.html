@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NameLama — AI Business Name Generator</title><meta name="description" content="NameLama generates short, brandable business names with AI. Check domain availability and preview a logo instantly.">
-<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=46"><link rel="stylesheet" href="home.css?v=46"></head>
+<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=47"><link rel="stylesheet" href="home.css?v=47"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
 <nav><a href="#demo">Live demo</a> &nbsp;·&nbsp; <a href="#concepts">Concepts</a> &nbsp;·&nbsp; <a href="#how">How it works</a> &nbsp;·&nbsp; <a href="#styles">Styles</a> &nbsp;·&nbsp; <a href="#studio">Brand studio</a></nav>
@@ -18,7 +18,7 @@
         <input id="hero-kw" placeholder="Enter keywords, e.g. coffee delivery" required>
         <button class="btn" type="submit">Generate</button>
       </form>
-      <p class="micro">Free · No account needed · Taken names are filtered out, not shown</p>
+      <p class="micro">Free · No account needed · Available names ranked first, taken ones marked</p>
     </div>
     <div class="stage rv">
       <div class="stage-card">
@@ -57,8 +57,8 @@
       <button class="btn coral" id="demo-go">Generate names</button>
     </div>
     <p class="demo-status" id="demo-status">Live on this page — results checked against the Verisign registry.</p>
-    <div class="results demo-results" id="demo-results"></div>
-    <div style="text-align:center;margin-top:26px"><a class="btn outline light" href="app.html">Open the full generator — all 9 styles, exclusions, saved-name learning →</a></div>
+    <div class="mosaic demo-results" id="demo-results"></div>
+    <div style="text-align:center;margin-top:26px"><a class="btn outline light" href="app.html">Open the full generator — every style, exclusions, saved-name learning →</a></div>
   </div>
 </section>
 
@@ -149,7 +149,7 @@
     </div>
     <div class="card step rv">
       <svg class="step-anim" viewBox="0 0 64 64"><line x1="10" y1="22" x2="54" y2="22" stroke="#C9DDE0" stroke-width="4" stroke-linecap="round"/><line x1="10" y1="42" x2="54" y2="42" stroke="#C9DDE0" stroke-width="4" stroke-linecap="round"/><circle class="knob k1" cx="24" cy="22" r="6" fill="#0E6E7E"/><circle class="knob k2" cx="42" cy="42" r="6" fill="#F2A81D"/></svg>
-      <h3>2. Steer the style</h3><p>Nine naming styles, three randomness levels, exclusions and a length cap — you direct, the AI invents.</p>
+      <h3>2. Steer the style</h3><p>Eight naming styles, three randomness levels, exclusions and a length cap — you direct, the AI invents.</p>
     </div>
     <div class="card step rv">
       <svg class="step-anim" viewBox="0 0 64 64"><path class="heartp" d="M32 52 C10 36 8 22 17 15 C24 10 32 15 32 22 C32 15 40 10 47 15 C56 22 54 36 32 52Z" fill="#F2A81D"/></svg>
@@ -160,11 +160,11 @@
 
 <!-- 5 · STYLE EXPLORER -->
 <section class="section" id="styles" style="background:#F7F3EA;max-width:none"><div class="sec-inner">
-  <h2 class="rv">Nine ways to name</h2>
+  <h2 class="rv">Eight ways to name</h2>
   <p class="sub rv">Tap a style — fresh examples generate on the spot.</p>
   <div class="chips style-tabs rv" id="style-tabs"></div>
   <p class="style-desc rv" id="style-desc"></p>
-  <div class="results demo-results" id="style-results"></div>
+  <div class="mosaic demo-results" id="style-results"></div>
   <div style="text-align:center;margin-top:24px"><a class="btn dark" href="app.html">Try this style in the generator →</a></div>
 </div></section>
 
@@ -241,10 +241,11 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=46"></script>
-<script src="assets-data.js?v=46"></script>
-<script src="logos-data.js?v=46"></script>
-<script src="home.js?v=46"></script>
+<script src="generator.js?v=47"></script>
+<script src="assets-data.js?v=47"></script>
+<script src="logos-data.js?v=47"></script>
+<script src="cards.js?v=47"></script>
+<script src="home.js?v=47"></script>
 <script>
 async function checkNames(){
   const base=document.getElementById('dom-input').value.toLowerCase().replace(/[^a-z0-9]/g,'');

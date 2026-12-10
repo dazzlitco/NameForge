@@ -1,5 +1,5 @@
 # Namelix Clone / NameLama — STATUS
-Last updated: 2026-12-10 (R-049 rebrand)
+Last updated: 2026-12-10 (R-051 speed/flow/design rebuild)
 
 ## Current state
 - Repo: https://github.com/dazzlitco/NameLama (public, main; renamed from dazzlitco/Zeonym by owner 2026-12-10, old URL 301-redirects) — every build step pushed. Source at `~/workspace/namelix-site/` (static site, no build step).
@@ -10,15 +10,18 @@ Last updated: 2026-12-10 (R-049 rebrand)
 
 ## What the site is now
 - Homepage (index.html): animated hero + working keyword form, live demo section (real generator inline), "Why a branded name?" (bubble cluster with real brand logos — Google centre + user-supplied Netflix, Alphabet, Roblox, Meta, Disney+, YouTube, DeepSeek, Spotify, Amazon — plus the live Shrink Ray widget), concepts gallery (4 AI brand boards), How it works, Style explorer, Brand studio, domain-checker strip, CTA, full footer.
-- /app (app.html): Namelix-style generator — independently scrolling control panel, progress panel + skeleton cards during generation, name cards with availability badge, Like/Dislike/Save (localStorage nf_liked / nf_saved; liked+saved names feed the AI prompt), Namecheap domain links, More-info expander (feedback, per-TLD checks, USPTO screen link, logo handoff). AI-first via /api/generate with local-engine fallback; R-042 speed pass (max 2 rounds, capped tokens/feedback, 3.5s RDAP timeouts).
+- /app (app.html): centred wizard card on teal gradient — tabs Name Style (8 styles with examples) / Randomness (Safer/Balanced/More creative) / Brand Info / Settings (blacklist, max-length slider, 13 TLD toggles); settings + keywords persist (nl_prefs) and pre-fill; homepage hero carries keywords in and auto-starts. Results: 5-column mosaic of logo-preview cards (cards.js, shared with homepage demo), green ✓ .com badge / explicit taken label, heart save, hover/tap actions, more-info modal (feedback, exact + try/get/my + TLD domain list, US/UK/CA/AU/EU trademark links, logo handoff). Progressive batches: 24 immediately, up to 3 more auto-appended, explicit Generate-more end state; "Available .com only" filter; Saved view in same grid (nf_liked/nf_saved feed the AI prompt).
 - Logo Maker (create-logo.html + logo.js): 36-icon library + letter mode, 12 palettes + custom colours, 10 typefaces, 6 layouts, 5 mark shapes, 4 backgrounds, fine-tune sliders, Shuffle/Undo, saved designs (localStorage zeonym_logos), 8 variations per render, font-embedded SVG/PNG exports (512/1024/2048), favicon + app icon, Copy SVG.
 - Domain Search (domain-search.html): 9-TLD live checker (.com/.net via Verisign RDAP; others honestly "unknown") + similar-names generator.
 - Privacy + Terms (privacy.html, terms.html): honest in-house drafts matching real data flows; lawyer pass still recommended before public launch.
 - Footer identical on all 6 pages: 4 link columns, Dazzlit credit line, "© 2026 NameLama. All rights reserved." bar.
-- Backend (functions/api/): generate.js — multi-provider (9 providers via AI_PROVIDER/AI_MODEL; OpenRouter primary per user decision), v3 availability-first generation (server RDAP filter, brandability ranking, domainStatus + stats); domain.js — server RDAP batch (unconfirmed = "unknown", never guessed).
-- All CSS/JS references carry ?v=46 version strings (R-049 rebrand bump).
+- Backend (functions/api/): generate.js v4 — multi-provider (9 providers via AI_PROVIDER/AI_MODEL; OpenRouter primary per user decision), 2–3 CONCURRENT model calls with 18s hard timeouts, no sequential top-up, RDAP checks capped to the subrequest budget (≤44 total), one response ranked available → unknown → taken (marked); domain.js — server RDAP batch (unconfirmed = "unknown", never guessed).
+- All CSS/JS references carry ?v=47 version strings (R-051 bump).
 
-## Latest: R-049 NameLama rebrand (2026-12-10)
+## Latest: R-051 speed/flow/design rebuild (2026-12-10)
+- Trigger: user complaint (very slow, awkward flow) + live Namelix benchmark (R-050: first cards ~3–5s, progressive streaming, wizard tabs, mosaic logo cards, more-info modal). Diagnosis: count=24 took 230s/HTTP 530 — one giant model call + sequential top-up + no provider timeout + subrequest-limit pressure.
+- Rebuilt: generate.js v4 (parallel calls, hard timeouts, availability ranking, clean fast errors), wizard-card app with persistent settings, progressive batch streaming with explicit end state, shared cards.js mosaic design (app + homepage), more-info modal with prefix-variant domains + 5-register trademark links. Deliberately not copied: thematic pills, premium/sponsored cards, hover-only actions, unfiltered taken names.
+- Earlier: R-049 NameLama rebrand (2026-12-10)
 - Identity v2: geometric llama-head mark (amber muzzle/inner ears) in a petrol-teal squircle; two-tone wordmark "Name" ink / "Lama" teal; palette Lama Teal #0E6E7E / Teal Deep #0A4F5C / Teal Bright #1593A8 / Lama Amber #F2A81D / Lama Ink #0F2226 / Sand #F7F3EA / Mist #F2F6F5 (Available Green #17B978 kept); Space Grotesk + Inter unchanged. Masters in brand/namelama-*.svg, system in brand/BRAND.md, board at namelama-brand-board.html (project records). Zeonym v1 files kept for history.
 - Applied to all 6 pages + CSS palette remap + default palette "NameLama Teal"; favicon → brand/namelama-icon.svg; contact emails privacy@namelama.com / legal@namelama.com; localStorage keys unchanged (zeonym_logos kept). Grep-verified zero user-visible "Zeonym" in site code.
 

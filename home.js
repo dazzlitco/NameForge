@@ -17,27 +17,29 @@ const gio=new IntersectionObserver(es=>es.forEach(e=>{
 }),{rootMargin:'600px'});
 const gal=$('#concepts'); if(gal) gio.observe(gal);
 
-/* ---------- shared card renderer ---------- */
-function cardHTML(name,feedback){
-  const [c1,c2]=NameEngine.palette(name);
-  return `<div class="logoprev" style="background:linear-gradient(135deg,${c1},${c2})"><span class="mark">${name.trim()[0].toUpperCase()}</span>${NameEngine.cap(name)}</div>
-  <div class="nm">${NameEngine.cap(name)}</div>
-  <div class="dom" data-dom="${name.toLowerCase().replace(/[^a-z0-9]/g,'')}"></div>
-  <div class="feedback"><b>AI feedback:</b> ${feedback||NameEngine.feedback(name)}</div>`;
+/* ---------- shared mosaic card renderer (cards.js) ---------- */
+let homeSaved=JSON.parse(localStorage.getItem('nf_saved')||'[]');
+function homeCardOpts(index){
+  return {index,
+    isSaved:n=>homeSaved.includes(n),
+    onToggleSave:(name,el)=>{
+      if(homeSaved.includes(name))homeSaved=homeSaved.filter(s=>s!==name); else homeSaved.push(name);
+      localStorage.setItem('nf_saved',JSON.stringify(homeSaved));
+      NameCards.refreshSave(el,homeSaved.includes(name));
+    },
+    onDislike:(name,el)=>el.remove(),
+    onInfo:()=>{location.href='app.html?keywords='+encodeURIComponent($('#demo-kw')?$('#demo-kw').value:'');},
+    onDomains:()=>{location.href='app.html?keywords='+encodeURIComponent($('#demo-kw')?$('#demo-kw').value:'');},
+  };
 }
-function checkInto(el,name,tlds,preStatus){
-  const dom=name.toLowerCase().replace(/[^a-z0-9]/g,'');
-  const box=el.querySelector('.dom'); if(!box)return;
-  box.innerHTML=tlds.map(t=>`<div>${dom}.${t} — <b class="unknown">checking…</b></div>`).join('');
-  tlds.forEach(async t=>{
-    const row=[...box.querySelectorAll('div')].find(d=>d.textContent.startsWith(dom+'.'+t)); if(!row)return;
-    if(t==='com'&&preStatus){
-      const lbl=preStatus==='avail'?'● Likely available':preStatus==='taken'?'● Registered':'○ Check availability';
-      row.innerHTML=`${dom}.com — <b class="${preStatus}">${lbl}</b>`; return;
-    }
-    const r=await NameEngine.checkDomain(dom+'.'+t);
-    row.innerHTML=`${dom}.${t} — <b class="${r.status}">${r.label}</b>`;
-  });
+function renderHomeCard(box,item,index){
+  const el=NameCards.create(item,homeCardOpts(index));
+  box.appendChild(el);
+  if(!item.domainStatus){
+    const dom=item.name.toLowerCase().replace(/[^a-z0-9]/g,'');
+    NameEngine.checkDomain(dom+'.com').then(r=>{item.domainStatus=r.status;NameCards.setStatus(el,r.status);});
+  }
+  return el;
 }
 
 /* ---------- 2 · LIVE DEMO ---------- */
@@ -51,10 +53,12 @@ async function demoGenerate(){
   box.innerHTML=''; status.textContent='Generating…';
   let names=null, ai=false;
   try{
-    const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},
+    const ctl=new AbortController(); const timer=setTimeout(()=>ctl.abort(),25000);
+    const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
       body:JSON.stringify({keywords:kws,description:'',style:demoStyle,randomness:'medium',exclude:[],maxLength:0,count:12,liked:[],avoid:[]})});
+    clearTimeout(timer);
     if(r.ok){const d=await r.json(); if(d.names&&d.names.length){names=d.names; ai=true;
-      status.textContent=`AI generated — ${d.stats?d.stats.available+' with .com available ('+d.stats.takenFiltered+' taken names filtered out)':'live results'}.`;}}
+      status.textContent=`AI generated — ${d.stats?d.stats.available+' with .com available, ranked first (taken names marked)':'live results'}.`;}}
   }catch(e){/* fall through to local */}
   if(!names){
     const seen=new Set(), out=[];
@@ -67,12 +71,7 @@ async function demoGenerate(){
     }
     names=out; status.textContent='Showing locally generated ideas — open the full generator for live AI + registry-checked batches.';
   }
-  names.slice(0,12).forEach(n=>{
-    const el=document.createElement('div'); el.className='namecard';
-    el.innerHTML=cardHTML(n.name,n.feedback);
-    box.appendChild(el);
-    checkInto(el,n.name,['com'],n.domainStatus);
-  });
+  names.slice(0,12).forEach((n,i)=>renderHomeCard(box,n,i));
 }
 $('#demo-go').onclick=demoGenerate;
 demoGenerate();
@@ -103,10 +102,7 @@ function showStyle(key){
     if(n.replace(/\s/g,'').length<3||seen.has(n.toLowerCase()))continue;
     seen.add(n.toLowerCase()); out.push(n);
   }
-  out.forEach(n=>{
-    const el=document.createElement('div'); el.className='namecard';
-    el.innerHTML=cardHTML(n); box.appendChild(el); checkInto(el,n,['com']);
-  });
+  out.forEach((n,i)=>renderHomeCard(box,{name:n},i));
 }
 showStyle('brandable');
 

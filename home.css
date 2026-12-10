@@ -191,3 +191,9 @@ section[id]{scroll-margin-top:86px}
 .bub.b8 img{width:92%;height:92%}
 
 .stage-word .lama-amber{color:#F2A81D}
+
+/* Mosaic demo grids (R-051) */
+.demo-results{grid-template-columns:repeat(4,1fr)}
+#style-results{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.demo-results{grid-template-columns:repeat(3,1fr)}#style-results{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.demo-results,#style-results{grid-template-columns:repeat(2,1fr)}}

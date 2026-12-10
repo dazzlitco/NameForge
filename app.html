@@ -1,63 +1,153 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Business Name Generator — NameLama</title><link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=46"></head>
+<title>Business Name Generator — NameLama</title><meta name="description" content="Generate short, brandable business names with AI. Available .com names ranked first, logo preview on every card.">
+<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=47"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
 <nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved();return false">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
 
-<div class="appwrap">
-<aside class="panel">
-  <h3>Brand info</h3>
-  <label>Keywords (comma separated)<input type="text" id="kw" placeholder="coffee, delivery, fast"></label>
-  <label>Business description<textarea id="desc" rows="3" placeholder="A one-sentence description of your business or product"></textarea></label>
+<!-- WIZARD -->
+<section class="wiz-wrap" id="wizard">
+  <div class="wiz-inner">
+    <div class="wiz-head">
+      <h1>Name your business</h1>
+      <p>Keywords in, brandable names out — available .coms ranked first.</p>
+    </div>
+    <div class="wiz-card">
+      <div class="wiz-tabs" role="tablist">
+        <button class="wiz-tab on" data-tab="style" role="tab">Name Style</button>
+        <button class="wiz-tab" data-tab="rand" role="tab">Randomness</button>
+        <button class="wiz-tab" data-tab="brand" role="tab">Brand Info</button>
+        <button class="wiz-tab" data-tab="settings" role="tab"><span class="tab-ic">⚙</span>Settings</button>
+      </div>
 
-  <h3>Name style</h3>
-  <div class="chips" id="styles">
-    <button class="chip on" data-v="auto">Auto</button>
-    <button class="chip" data-v="brandable">Brandable</button>
-    <button class="chip" data-v="evocative">Evocative</button>
-    <button class="chip" data-v="phrase">Short phrase</button>
-    <button class="chip" data-v="compound">Compound words</button>
-    <button class="chip" data-v="alternate">Alternate spelling</button>
-    <button class="chip" data-v="nonenglish">Non-English words</button>
-    <button class="chip" data-v="realwords">Real words</button>
+      <div class="wiz-panel on" id="panel-style">
+        <h3>What kind of name?</h3>
+        <p class="wiz-sub">Pick a direction — or leave it on Auto and let NameLama mix.</p>
+        <div class="opt-grid" id="styles">
+          <button class="opt-card on" data-v="auto"><b>Auto</b><span>A mix of every style below</span></button>
+          <button class="opt-card" data-v="brandable"><b>Brandable</b><span>Invented words, like Google, Zillow</span></button>
+          <button class="opt-card" data-v="evocative"><b>Evocative</b><span>A feeling or image, like RedBull, Virgin</span></button>
+          <button class="opt-card" data-v="phrase"><b>Short phrase</b><span>Real words combined, like Dollar Shave Club</span></button>
+          <button class="opt-card" data-v="compound"><b>Compound</b><span>Two words fused, like Snapchat, FedEx</span></button>
+          <button class="opt-card" data-v="alternate"><b>Alternate spelling</b><span>A twist on a word, like Lyft, Froot Loops</span></button>
+          <button class="opt-card" data-v="nonenglish"><b>Non-English</b><span>Borrowed beauty, like Nike, Volvo</span></button>
+          <button class="opt-card" data-v="realwords"><b>Real words</b><span>Dictionary words, like Apple, Amazon</span></button>
+        </div>
+      </div>
+
+      <div class="wiz-panel" id="panel-rand">
+        <h3>How adventurous?</h3>
+        <p class="wiz-sub">Safer names stay close to your keywords. Creative names wander further — and are more likely to be available.</p>
+        <div class="opt-grid cols3" id="rand">
+          <button class="opt-card" data-v="low"><b>Low</b><span>Safer names — direct and relevant</span></button>
+          <button class="opt-card on" data-v="medium"><b>Medium</b><span>Balanced — relevance with creativity</span></button>
+          <button class="opt-card" data-v="high"><b>High</b><span>More creative names — abstract, surprising</span></button>
+        </div>
+      </div>
+
+      <div class="wiz-panel" id="panel-brand">
+        <h3>About your brand</h3>
+        <p class="wiz-sub">A few keywords is all it takes. The description is optional, but it sharpens the results.</p>
+        <div class="wiz-field">
+          <label for="kw">Keywords</label>
+          <input type="text" id="kw" placeholder="coffee, delivery, fast" autocomplete="off">
+          <p class="hint">Separate keywords with commas. Press Enter to generate.</p>
+        </div>
+        <div class="wiz-field">
+          <label for="desc">What does your business do? <span style="color:#7E8F94;font-weight:500">(optional)</span></label>
+          <textarea id="desc" rows="3" placeholder="One sentence is plenty — e.g. A subscription coffee delivery service for busy offices"></textarea>
+        </div>
+      </div>
+
+      <div class="wiz-panel" id="panel-settings">
+        <h3>Settings</h3>
+        <p class="wiz-sub">Optional fine-tuning. Everything here is remembered for next time.</p>
+        <div class="wiz-field">
+          <label for="exclude">Blacklist words, prefixes or suffixes</label>
+          <input type="text" id="exclude" placeholder="e.g. pro, tech, ly" autocomplete="off">
+        </div>
+        <div class="wiz-field">
+          <label for="maxlen">Maximum name length: <b id="lenval">None</b></label>
+          <input type="range" class="wiz-range" id="maxlen" min="0" max="25" value="0">
+          <p class="hint">5–25 letters, or slide fully left for no cap.</p>
+        </div>
+        <div class="wiz-field">
+          <label>Check these domain extensions</label>
+          <div class="tld-row" id="tlds">
+            <button type="button" class="tld-chip on" data-v="com">.com</button>
+            <button type="button" class="tld-chip" data-v="co">.co</button>
+            <button type="button" class="tld-chip" data-v="io">.io</button>
+            <button type="button" class="tld-chip" data-v="ai">.ai</button>
+            <button type="button" class="tld-chip" data-v="app">.app</button>
+            <button type="button" class="tld-chip" data-v="org">.org</button>
+            <button type="button" class="tld-chip" data-v="net">.net</button>
+            <button type="button" class="tld-chip" data-v="ca">.ca</button>
+            <button type="button" class="tld-chip" data-v="co.uk">.co.uk</button>
+            <button type="button" class="tld-chip" data-v="fr">.fr</button>
+            <button type="button" class="tld-chip" data-v="nl">.nl</button>
+            <button type="button" class="tld-chip" data-v="ch">.ch</button>
+            <button type="button" class="tld-chip" data-v="eu">.eu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wiz-foot">
+        <span class="wiz-note" id="wiz-note">Free · No account · Available names ranked first</span>
+        <button class="btn generate" id="generate-btn" onclick="startGenerate()" disabled>Generate names</button>
+      </div>
+    </div>
   </div>
+</section>
 
-  <h3>Randomness</h3>
-  <div class="chips" id="rand">
-    <button class="chip" data-v="low">Low — most direct</button>
-    <button class="chip on" data-v="medium">Medium</button>
-    <button class="chip" data-v="high">High — most creative</button>
+<!-- RESULTS -->
+<main class="results-wrap" id="results-wrap">
+  <div class="results-head">
+    <h2 id="rtitle">Your name ideas</h2>
+    <div class="results-tools">
+      <label class="switch" title="Hide names whose .com is registered"><input type="checkbox" id="avail-only"><span class="track"></span>Available .com only</label>
+      <div class="seg" role="tablist">
+        <button id="seg-results" class="on" onclick="showResults()">Results</button>
+        <button id="seg-saved" onclick="showSaved()">♥ Saved (<span id="savedcount">0</span>)</button>
+      </div>
+      <button class="btn outline" onclick="backToWizard()">Create New Names</button>
+    </div>
   </div>
-
-  <h3>Optional settings</h3>
-  <label>Exclude words / prefixes / suffixes<input type="text" id="exclude" placeholder="e.g. pro, tech, ly"></label>
-  <label>Maximum length: <b id="lenval">None</b>
-  <input type="range" id="maxlen" min="0" max="25" value="0" style="width:100%"></label>
-  <p style="font-size:13px;color:#666">Range 5–25 letters, or 0 / None for no cap.</p>
-
-  <h3>Check domains</h3>
-  <div id="tlds">
-    <label><input type="checkbox" value="com" checked> .com</label>
-    <label><input type="checkbox" value="co"> .co</label>
-    <label><input type="checkbox" value="io"> .io</label>
-    <label><input type="checkbox" value="ai"> .ai</label>
-    <label><input type="checkbox" value="app"> .app</label>
-    <label><input type="checkbox" value="org"> .org</label>
-    <label><input type="checkbox" value="net"> .net</label>
+  <p class="results-status" id="rstatus">Set your style and keywords above, then hit <b>Generate names</b>. Save ♥ the names you like — the next batch leans into your taste.</p>
+  <div class="first-load" id="first-load"><img src="brand/namelama-icon.svg" alt=""><p id="first-load-text">Inventing names…</p></div>
+  <div class="mosaic" id="results"></div>
+  <div class="empty" id="empty" style="display:none"></div>
+  <div class="load-row" id="load-row"><span class="spin"></span><span>Loading more names…</span></div>
+  <div class="more-row" id="more-row">
+    <p id="more-note"></p>
+    <button class="btn dark" id="more-btn" onclick="loadMore()">Generate more names</button>
   </div>
-  <button class="btn" style="width:100%;margin-top:16px" onclick="generate(true)">Generate names</button>
-</aside>
-
-<main>
-  <div class="toolbar"><h2 id="rtitle">Your name ideas</h2>
-  <div><button class="btn outline" onclick="showSaved()">♥ Saved (<span id="savedcount">0</span>)</button>
-  <button class="btn" onclick="generate(false)">Create new names</button></div></div>
-  <div class="progress" id="progress"><div class="pstep"><span class="spin"></span><span id="pstep-text">Inventing names…</span></div><div class="ptrack"><div class="pfill" id="pfill"></div></div></div>
-  <div id="results" class="results"></div>
-  <div id="empty" class="empty">Enter keywords on the left and hit <b>Generate names</b>.<br>Save ♥ the names you like — the generator learns from them and improves the next batch.</div>
-  <div style="text-align:center;margin-top:22px"><button class="btn dark" id="morebtn" style="display:none" onclick="generate(false)">Load more names</button></div>
 </main>
+
+<!-- MORE-INFO MODAL -->
+<div class="modal-veil" id="modal-veil" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-hero" id="modal-hero">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      <span id="modal-lockup"></span>
+    </div>
+    <div class="modal-body">
+      <h2 id="modal-name"></h2>
+      <p class="mi-feedback" id="modal-feedback"></p>
+      <h4>Domains</h4>
+      <div class="dom-list" id="modal-domains"></div>
+      <h4>Trademark check</h4>
+      <div class="tm-row" id="modal-tm"></div>
+      <p class="hint" style="font-size:12.5px;color:#7E8F94;margin-top:8px">A quick first screen in each register — not legal clearance.</p>
+      <div class="modal-actions">
+        <button class="btn outline" id="modal-save">♥ Save</button>
+        <button class="btn outline" id="modal-like">More like this</button>
+        <button class="btn outline" id="modal-copy">Copy name</button>
+        <a class="btn" id="modal-logo" href="create-logo.html">Make its logo →</a>
+      </div>
+    </div>
+  </div>
 </div>
+
 <footer>
   <div class="foot-grid">
     <div class="foot-brand">
@@ -87,146 +177,376 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=46"></script>
+<script src="generator.js?v=47"></script>
+<script src="cards.js?v=47"></script>
 <script>
-let style='auto', randomness='medium', seen=new Set(), disliked=[];
+"use strict";
+const $=id=>document.getElementById(id);
+const BATCH=24, AUTO_BATCHES=4;
+
+/* ---------- state ---------- */
+let style='auto', randomness='medium';
 let saved=JSON.parse(localStorage.getItem('nf_saved')||'[]');
 let liked=JSON.parse(localStorage.getItem('nf_liked')||'[]');
-function chipGroup(id,cb){document.querySelectorAll('#'+id+' .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#'+id+' .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');cb(c.dataset.v)})}
-chipGroup('styles',v=>style=v); chipGroup('rand',v=>randomness=v);
-document.getElementById('maxlen').oninput=e=>{document.getElementById('lenval').textContent=e.target.value==0?'None':e.target.value+' letters'};
-function updateSavedCount(){document.getElementById('savedcount').textContent=saved.length}
-function keywords(){return document.getElementById('kw').value.toLowerCase().split(/[,\s]+/).map(s=>s.trim()).filter(Boolean)}
+let seen=new Set(), disliked=new Set();
+let view='results';           // 'results' | 'saved'
+let genToken=0;               // invalidates in-flight batches on new run
+let batchesLoaded=0, totalShown=0, availShown=0, loading=false, aiDown=false;
+let modalItem=null;
 
-/* ---- progress ---- */
-const PSTEPS=['Inventing names with AI…','Checking domains against the registry…','Filtering out taken names…','Ranking by brandability…'];
-let pTimer=null;
-function progressStart(){
-  const p=document.getElementById('progress'); p.classList.add('on');
-  const fill=document.getElementById('pfill'), txt=document.getElementById('pstep-text');
-  let step=0, w=6; fill.style.width=w+'%'; txt.textContent=PSTEPS[0];
-  clearInterval(pTimer);
-  pTimer=setInterval(()=>{ w=Math.min(92,w+Math.random()*13); fill.style.width=w+'%';
-    if(step<PSTEPS.length-1 && w>28*(step+1)){step++; txt.textContent=PSTEPS[step];} },450);
-  const box=document.getElementById('results');
-  box.innerHTML=Array.from({length:6},()=>'<div class="skel"><div class="sk" style="height:118px"></div><div class="sk" style="height:20px;margin-top:14px;width:60%"></div><div class="sk" style="height:14px;margin-top:10px;width:85%"></div></div>').join('');
+/* ---------- wizard tabs ---------- */
+document.querySelectorAll('.wiz-tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.wiz-tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('.wiz-panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+t.dataset.tab));
+});
+function optGroup(id,cb){
+  document.querySelectorAll('#'+id+' .opt-card').forEach(c=>c.onclick=()=>{
+    document.querySelectorAll('#'+id+' .opt-card').forEach(x=>x.classList.toggle('on',x===c));
+    cb(c.dataset.v); savePrefs();
+  });
 }
-function progressDone(){
-  clearInterval(pTimer);
-  const fill=document.getElementById('pfill'); fill.style.width='100%';
-  setTimeout(()=>{document.getElementById('progress').classList.remove('on'); fill.style.width='4%';},420);
+optGroup('styles',v=>style=v);
+optGroup('rand',v=>randomness=v);
+document.querySelectorAll('#tlds .tld-chip').forEach(c=>c.onclick=()=>{c.classList.toggle('on');savePrefs();});
+$('maxlen').oninput=e=>{$('lenval').textContent=e.target.value==0?'None':e.target.value+' letters';savePrefs();};
+['kw','desc','exclude'].forEach(id=>$(id).addEventListener('input',()=>{savePrefs();syncGenerateBtn();}));
+$('kw').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('generate-btn').disabled)startGenerate();});
+
+function keywords(){return $('kw').value.toLowerCase().split(/[,\s]+/).map(s=>s.trim()).filter(Boolean)}
+function selectedTlds(){return [...document.querySelectorAll('#tlds .tld-chip.on')].map(c=>c.dataset.v)}
+function syncGenerateBtn(){$('generate-btn').disabled=keywords().length===0}
+
+/* ---------- persistence ---------- */
+function savePrefs(){
+  try{localStorage.setItem('nl_prefs',JSON.stringify({
+    style,randomness,keywords:$('kw').value,description:$('desc').value,
+    exclude:$('exclude').value,maxLength:+$('maxlen').value,tlds:selectedTlds()
+  }))}catch(e){}
+}
+function loadPrefs(){
+  let p=null; try{p=JSON.parse(localStorage.getItem('nl_prefs')||'null')}catch(e){}
+  if(!p)return;
+  if(p.style){style=p.style;document.querySelectorAll('#styles .opt-card').forEach(c=>c.classList.toggle('on',c.dataset.v===style));}
+  if(p.randomness){randomness=p.randomness;document.querySelectorAll('#rand .opt-card').forEach(c=>c.classList.toggle('on',c.dataset.v===randomness));}
+  if(p.keywords)$('kw').value=p.keywords;
+  if(p.description)$('desc').value=p.description;
+  if(p.exclude)$('exclude').value=p.exclude;
+  if(p.maxLength){$('maxlen').value=p.maxLength;$('lenval').textContent=p.maxLength+' letters';}
+  if(Array.isArray(p.tlds)&&p.tlds.length)document.querySelectorAll('#tlds .tld-chip').forEach(c=>c.classList.toggle('on',p.tlds.includes(c.dataset.v)));
 }
 
-let aiMode=null;
-async function generate(reset){
-  const kws=keywords(); const excl=document.getElementById('exclude').value.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
-  const maxlen=+document.getElementById('maxlen').value;
-  const tlds=[...document.querySelectorAll('#tlds input:checked')].map(i=>i.value);
-  if(reset){seen=new Set(); document.getElementById('results').innerHTML=''}
-  progressStart();
-  if(aiMode!==false){
-    try{
-      const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keywords:kws,description:document.getElementById('desc').value,style,randomness,exclude:excl,maxLength:maxlen||0,count:24,liked:[...saved,...liked],avoid:[...seen]})});
-      if(r.ok){const d=await r.json(); if(d.names&&d.names.length){aiMode=true;
-        const out=d.names.filter(n=>!seen.has(n.name.toLowerCase())).map(n=>{seen.add(n.name.toLowerCase());return{name:n.name,tlds,feedback:n.feedback,domainStatus:n.domainStatus}});
-        progressDone(); render(out); document.getElementById('empty').style.display='none'; document.getElementById('morebtn').style.display='inline-block';
-        document.getElementById('rtitle').textContent=d.stats?`Your name ideas — ${d.stats.available} with .com available (filtered out ${d.stats.takenFiltered} taken)`:'Your name ideas — AI generated'; return;
-      }}
-      aiMode=false;
-    }catch(e){aiMode=false}
-  }
+/* ---------- generation (progressive batches) ---------- */
+function requestBody(){
+  return {keywords:keywords(),description:$('desc').value.trim(),style,randomness,
+    exclude:$('exclude').value.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean),
+    maxLength:+$('maxlen').value||0,count:BATCH,
+    liked:[...new Set([...saved,...liked])],avoid:[...seen,...disliked]};
+}
+async function fetchBatch(){
+  const ctl=new AbortController();
+  const timer=setTimeout(()=>ctl.abort(),25000); // never hang the UI
+  try{
+    const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(requestBody()),signal:ctl.signal});
+    if(!r.ok)throw new Error('api '+r.status);
+    const d=await r.json();
+    if(!d.names||!d.names.length)throw new Error('empty');
+    return d.names;
+  }finally{clearTimeout(timer)}
+}
+function localBatch(){
+  const kws=keywords(), excl=requestBody().exclude, maxlen=+$('maxlen').value;
   const favSuffix=saved.map(s=>s.slice(-2));
   const out=[]; let guard=0;
-  while(out.length<24&&guard++<600){
+  while(out.length<BATCH&&guard++<900){
     let n=NameEngine.genOne(style,kws,randomness);
-    if(favSuffix.length&&Math.random()<.25) n=n.replace(/.{2}$/,favSuffix[Math.floor(Math.random()*favSuffix.length)]);
+    if(favSuffix.length&&Math.random()<.25)n=n.replace(/.{2}$/,favSuffix[Math.floor(Math.random()*favSuffix.length)]);
     const clean=n.replace(/\s/g,'');
     if(clean.length<3)continue;
     if(maxlen&&clean.length>maxlen)continue;
     if(excl.some(e=>n.toLowerCase().includes(e)))continue;
-    if(seen.has(n.toLowerCase())||disliked.includes(n.toLowerCase()))continue;
-    seen.add(n.toLowerCase()); out.push({name:n,tlds});
+    if(seen.has(n.toLowerCase())||disliked.has(n.toLowerCase()))continue;
+    out.push({name:n,feedback:'',domainStatus:undefined});
   }
-  await new Promise(r=>setTimeout(r,150));
-  progressDone(); render(out);
-  document.getElementById('empty').style.display='none';
-  document.getElementById('morebtn').style.display='inline-block';
-  document.getElementById('rtitle').textContent='Your name ideas';
+  return out;
 }
-
-/* ---- icons ---- */
-const IC={
- like:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22V11L12 2.5c1.8 0 3 1.3 3 3L14.4 9H20a2 2 0 0 1 2 2.4l-1.2 8.1A2 2 0 0 1 18.8 21H7z"/><path d="M7 11H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg>',
- dislike:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2v11L12 21.5c-1.8 0-3-1.3-3-3L9.6 15H4a2 2 0 0 1-2-2.4L3.2 4.5A2 2 0 0 1 5.2 3H17z"/><path d="M17 13h3a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1h-3"/></svg>',
- heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.7 3 7 5 5 7.5 5c1.7 0 3.4.9 4.5 2.4C13.1 5.9 14.8 5 16.5 5 19 5 21 7 21 9.7c0 3.9-3.4 7.3-9 11z"/></svg>',
- globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>',
- info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg>'};
-
-function render(list){
-  const box=document.getElementById('results');
-  list.forEach(({name,tlds,feedback,domainStatus})=>{
-    const [c1,c2]=NameEngine.palette(name); const dom=name.toLowerCase().replace(/[^a-z0-9]/g,'');
-    let h=0; for(const ch of name) h=(h*33+ch.charCodeAt(0))>>>0;
-    const lf='lf-'+(h%4), round=(h%2)?'50%':'12px';
-    const el=document.createElement('div'); el.className='namecard';
-    el.innerHTML=`<div class="logoprev ${lf}" style="background:linear-gradient(135deg,${c1},${c2})"><span class="badge">… checking</span><span class="wm"><span class="mark" style="border-radius:${round}">${name.trim()[0].toUpperCase()}</span>${NameEngine.cap(name)}</span></div>
-    <div class="nm">${NameEngine.cap(name)}</div>
-    <div class="actions">
-      <button class="iconbtn like ${liked.includes(name)?'liked':''}" title="Like — more names like this">${IC.like}<span>Like</span></button>
-      <button class="iconbtn dislike" title="Dislike — hide names like this">${IC.dislike}<span>Dislike</span></button>
-      <button class="iconbtn save ${saved.includes(name)?'saved':''}" title="Save to favourites">${IC.heart}<span>${saved.includes(name)?'Saved':'Save'}</span></button>
-      <a class="iconbtn" target="_blank" title="Check / register this domain on Namecheap" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}.com">${IC.globe}<span>Domain</span></a>
-      <button class="iconbtn info" title="More info">${IC.info}<span>More info</span></button>
-    </div>
-    <div class="moreinfo">
-      <div class="feedback"><b>AI feedback:</b> ${feedback||NameEngine.feedback(name)}</div>
-      <div class="dom" style="margin-top:10px">${tlds.map(t=>`<div><span>${dom}.${t}</span><b class="unknown">checking…</b></div>`).join('')}</div>
-      <div class="mi-row">
-        <a class="iconbtn" target="_blank" href="https://tmsearch.uspto.gov/search/search-information">™ Trademark screen</a>
-        <a class="iconbtn" href="create-logo.html?name=${encodeURIComponent(NameEngine.cap(name))}">Make its logo →</a>
-        <button class="iconbtn copy">Copy name</button>
-      </div>
-    </div>`;
-    const badge=el.querySelector('.badge');
-    const setBadge=(status)=>{
-      if(status==='avail'){badge.className='badge avail';badge.textContent='✓ Available'}
-      else if(status==='taken'){badge.className='badge taken';badge.textContent='✕ Taken'}
-      else{badge.className='badge';badge.textContent='○ Check in info'}
-    };
-    el.querySelector('.like').onclick=e=>{const b=e.currentTarget;
-      if(liked.includes(name)){liked=liked.filter(s=>s!==name);b.classList.remove('liked')}
-      else{liked.push(name);b.classList.add('liked')}
-      localStorage.setItem('nf_liked',JSON.stringify(liked));};
-    el.querySelector('.save').onclick=e=>{const b=e.currentTarget;
-      if(saved.includes(name)){saved=saved.filter(s=>s!==name);b.classList.remove('saved');b.querySelector('span').textContent='Save'}
-      else{saved.push(name);b.classList.add('saved');b.querySelector('span').textContent='Saved'}
-      localStorage.setItem('nf_saved',JSON.stringify(saved));updateSavedCount();};
-    el.querySelector('.dislike').onclick=()=>{disliked.push(name.toLowerCase());el.remove();};
-    el.querySelector('.info').onclick=()=>el.querySelector('.moreinfo').classList.toggle('open');
-    el.querySelector('.copy').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(NameEngine.cap(name));e.currentTarget.querySelector('span')?0:e.currentTarget.textContent='Copied ✓';};
+async function nextBatch(token){
+  if(loading)return false;
+  loading=true;
+  let names=null;
+  if(!aiDown){
+    try{names=await fetchBatch();}
+    catch(e){aiDown=true;}
+  }
+  if(token!==genToken){loading=false;return false;}
+  if(!names)names=localBatch();
+  const fresh=[];
+  for(const n of names){
+    const k=n.name.toLowerCase();
+    if(seen.has(k)||disliked.has(k))continue;
+    seen.add(k); fresh.push(n);
+  }
+  loading=false;
+  if(!fresh.length)return false;
+  renderBatch(fresh);
+  batchesLoaded++;
+  return true;
+}
+function renderBatch(list){
+  const box=$('results');
+  if(box.querySelector('.skel-card'))box.innerHTML='';
+  list.forEach((item,i)=>{
+    const el=NameCards.create(item,cardOpts(totalShown+i));
     box.appendChild(el);
-    if(domainStatus && tlds.includes('com')) setBadge(domainStatus);
-    tlds.forEach(async t=>{
-      const row=[...el.querySelectorAll('.dom div')].find(d=>d.querySelector('span')&&d.querySelector('span').textContent===dom+'.'+t);
-      if(t==='com'&&domainStatus){
-        const lbl=domainStatus==='avail'?'● Likely available':domainStatus==='taken'?'● Registered':'○ Check availability';
-        if(row)row.innerHTML=`<span>${dom}.com</span><span><b class="${domainStatus}">${lbl}</b> <a target="_blank" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}.com">register →</a></span>`; return;
-      }
-      const res=await NameEngine.checkDomain(dom+'.'+t);
-      if(row)row.innerHTML=`<span>${dom}.${t}</span><span><b class="${res.status}">${res.label}</b> <a target="_blank" href="https://www.namecheap.com/domains/registration/results/?domain=${dom}.${t}">register →</a></span>`;
-      if(t==='com') setBadge(res.status);
-    });
+    totalShown++;
+    if(item.domainStatus==='avail')availShown++;
+    if(!item.domainStatus){ // local-engine name: check .com live, update badge
+      const dom=item.name.toLowerCase().replace(/[^a-z0-9]/g,'');
+      NameEngine.checkDomain(dom+'.com').then(r=>{
+        item.domainStatus=r.status;
+        NameCards.setStatus(el,r.status);
+        if(r.status==='avail'){availShown++;updateStatusLine();}
+      });
+    }
   });
+  updateStatusLine();
 }
+function updateStatusLine(){
+  if(view!=='results')return;
+  $('rtitle').textContent='Your name ideas';
+  let msg=`${totalShown} names · ${availShown} with .com available, ranked first`;
+  if(aiDown)msg+=' · Live AI is busy right now — showing instant ideas, domain checks still live';
+  $('rstatus').textContent=msg;
+}
+async function startGenerate(){
+  if(!keywords().length){document.querySelector('[data-tab="brand"]').click();$('kw').focus();return;}
+  savePrefs();
+  const token=++genToken;
+  view='results'; syncSeg(); stashedResults=null;
+  seen=new Set(); batchesLoaded=0; totalShown=0; availShown=0; aiDown=false;
+  $('results').innerHTML='';
+  $('empty').style.display='none';
+  $('more-row').classList.remove('on');
+  $('load-row').classList.remove('on');
+  // Brief branded loading state + skeleton mosaic until batch 1 lands.
+  $('first-load').classList.add('on');
+  const steps=['Inventing names…','Checking domains against the registry…','Ranking available names first…'];
+  let si=0; $('first-load-text').textContent=steps[0];
+  const stepTimer=setInterval(()=>{si=Math.min(si+1,steps.length-1);$('first-load-text').textContent=steps[si];},1400);
+  $('results').innerHTML=Array.from({length:10},()=>'<div class="skel-card"></div>').join('');
+  $('results-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+  const ok=await nextBatch(token);
+  clearInterval(stepTimer);
+  if(token!==genToken)return;
+  $('first-load').classList.remove('on');
+  if(!ok||!totalShown){
+    $('results').innerHTML='';
+    $('empty').style.display='block';
+    $('empty').innerHTML='No names came back that time — try different keywords or a different style.';
+    $('rstatus').textContent='';
+    return;
+  }
+  // Progressive background batches, capped; then an explicit end state.
+  while(batchesLoaded<AUTO_BATCHES&&token===genToken&&view==='results'){
+    $('load-row').classList.add('on');
+    const more=await nextBatch(token);
+    $('load-row').classList.remove('on');
+    if(!more)break;
+  }
+  if(token===genToken&&view==='results')showMoreRow();
+}
+function showMoreRow(){
+  $('more-note').textContent=`That's ${totalShown} names so far — ${availShown} with .com available. Want another batch?`;
+  $('more-row').classList.add('on');
+}
+async function loadMore(){
+  if(loading)return;
+  const token=genToken;
+  $('more-row').classList.remove('on');
+  $('load-row').classList.add('on');
+  const ok=await nextBatch(token);
+  $('load-row').classList.remove('on');
+  if(token===genToken&&view==='results'){
+    if(!ok)$('more-note').textContent='That batch came back empty — try tweaking the keywords or style.';
+    showMoreRow();
+  }
+}
+function backToWizard(){
+  genToken++; loading=false;
+  $('load-row').classList.remove('on');
+  document.getElementById('wizard').scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelector('[data-tab="brand"]').click();
+  setTimeout(()=>$('kw').focus(),450);
+}
+
+/* ---------- cards ---------- */
+function cardOpts(index){
+  return {index,
+    isSaved:n=>saved.includes(n),
+    onToggleSave:(name,el)=>toggleSave(name,el),
+    onDislike:(name,el)=>{disliked.add(name.toLowerCase());el.remove();totalShown=Math.max(0,totalShown-1);updateStatusLine();},
+    onInfo:(name,item)=>openModal(item),
+    onDomains:(name,item)=>openModal(item,true),
+  };
+}
+function toggleSave(name,el){
+  if(saved.includes(name))saved=saved.filter(s=>s!==name); else saved.push(name);
+  localStorage.setItem('nf_saved',JSON.stringify(saved));
+  updateSavedCount();
+  document.querySelectorAll(`.mcard[data-name="${CSS.escape(name)}"]`).forEach(c=>NameCards.refreshSave(c,saved.includes(name)));
+  if(view==='saved'&&!saved.includes(name))showSaved();
+}
+function updateSavedCount(){$('savedcount').textContent=saved.length}
+
+/* ---------- saved / results views ---------- */
+function syncSeg(){
+  $('seg-results').classList.toggle('on',view==='results');
+  $('seg-saved').classList.toggle('on',view==='saved');
+}
+let stashedResults=null; // result cards preserved while viewing Saved
 function showSaved(){
-  const box=document.getElementById('results'); box.innerHTML='';
-  document.getElementById('rtitle').textContent='Saved names';
-  document.getElementById('progress').classList.remove('on');
-  if(!saved.length){box.innerHTML='<div class="empty">No saved names yet. Generate names and tap Save.</div>';return}
-  render(saved.map(name=>({name,tlds:['com']})));
+  if(view==='saved')return;
+  genToken++; loading=false;
+  view='saved'; syncSeg();
+  $('load-row').classList.remove('on');
+  $('more-row').classList.remove('on');
+  $('first-load').classList.remove('on');
+  $('rtitle').textContent='Saved names';
+  const box=$('results');
+  stashedResults=document.createDocumentFragment();
+  while(box.firstChild)stashedResults.appendChild(box.firstChild);
+  if(!saved.length){
+    $('empty').style.display='block';
+    $('empty').innerHTML='No saved names yet. Generate names and tap the ♥ on the ones you love.';
+    $('rstatus').textContent='';
+    return;
+  }
+  $('empty').style.display='none';
+  $('rstatus').textContent=`${saved.length} saved name${saved.length===1?'':'s'} — stored in this browser, no account needed.`;
+  saved.forEach((name,i)=>{
+    const item={name,feedback:'',domainStatus:undefined};
+    const el=NameCards.create(item,cardOpts(i));
+    box.appendChild(el);
+    const dom=name.toLowerCase().replace(/[^a-z0-9]/g,'');
+    NameEngine.checkDomain(dom+'.com').then(r=>{item.domainStatus=r.status;NameCards.setStatus(el,r.status);});
+  });
+  $('results-wrap').scrollIntoView({behavior:'smooth',block:'start'});
 }
-const q=new URLSearchParams(location.search).get('keywords');
-if(q){document.getElementById('kw').value=q;generate(true)}
+function showResults(){
+  if(view==='results')return;
+  view='results'; syncSeg();
+  $('empty').style.display='none';
+  const box=$('results'); box.innerHTML='';
+  if(stashedResults&&stashedResults.childNodes.length){
+    box.appendChild(stashedResults); stashedResults=null;
+    updateStatusLine(); showMoreRow();
+  }else{
+    $('rstatus').innerHTML='Set your style and keywords above, then hit <b>Generate names</b>.';
+  }
+}
+$('avail-only').onchange=e=>$('results').classList.toggle('avail-only',e.target.checked);
+
+/* ---------- more-info modal ---------- */
+const TM_LINKS=[
+  ['United States','https://tmsearch.uspto.gov/search/search-information'],
+  ['United Kingdom','https://www.gov.uk/search-for-trademark'],
+  ['Canada','https://ised-isde.canada.ca/cipo/trademark-search/srch'],
+  ['Australia','https://search.ipaustralia.gov.au/trademarks/search/quick'],
+  ['European Union','https://euipo.europa.eu/eSearch/#basic'],
+];
+function domRow(domain,stateHTML){
+  return `<div class="dom-row" data-domain="${domain}"><span class="dom-name">${domain}</span><span class="dom-state">${stateHTML}</span></div>`;
+}
+function stateHTML(status,domain){
+  const lbl=status==='avail'?'● Likely available':status==='taken'?'● Registered':'○ Check at registrar';
+  return `<b class="${status}">${lbl}</b><a target="_blank" rel="noopener" href="https://www.namecheap.com/domains/registration/results/?domain=${domain}">register →</a>`;
+}
+async function checkIntoRow(domain,promise){
+  try{
+    const r=await promise;
+    const row=document.querySelector(`.dom-row[data-domain="${domain}"] .dom-state`);
+    if(row)row.innerHTML=stateHTML(r.status,domain);
+  }catch(e){/* leave checking state */}
+}
+function apiDomain(name,tlds){
+  return fetch(`/api/domain?name=${encodeURIComponent(name)}&tlds=${tlds.join(',')}`)
+    .then(r=>r.ok?r.json():Promise.reject(new Error('api')))
+    .then(d=>d.results);
+}
+function openModal(item,focusDomains){
+  modalItem=item;
+  const name=item.name, dom=name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const {look,html}=NameCards.lockupHTML(name);
+  const hero=$('modal-hero');
+  hero.style.background=look.bg; hero.style.color=look.fg;
+  $('modal-lockup').innerHTML=html;
+  $('modal-name').textContent=NameEngine.cap(name);
+  $('modal-feedback').textContent=item.feedback||NameEngine.feedback(name);
+  $('modal-logo').href='create-logo.html?name='+encodeURIComponent(NameEngine.cap(name));
+  syncModalButtons();
+  // Domain list: exact .com, prefix variants, selected TLDs.
+  const tlds=selectedTlds();
+  const rows=[dom+'.com','try'+dom+'.com','get'+dom+'.com','my'+dom+'.com',
+    ...tlds.filter(t=>t!=='com').map(t=>dom+'.'+t)];
+  $('modal-domains').innerHTML=rows.map(d=>domRow(d,'<b class="unknown">checking…</b>')).join('');
+  if(item.domainStatus){
+    const row=document.querySelector(`.dom-row[data-domain="${dom}.com"] .dom-state`);
+    if(row)row.innerHTML=stateHTML(item.domainStatus,dom+'.com');
+  }else{
+    checkIntoRow(dom+'.com',NameEngine.checkDomain(dom+'.com'));
+  }
+  ['try','get','my'].forEach(p=>{
+    checkIntoRow(p+dom+'.com',NameEngine.checkDomain(p+dom+'.com'));
+  });
+  const otherTlds=tlds.filter(t=>t!=='com');
+  if(otherTlds.length){
+    apiDomain(dom,otherTlds).then(results=>{
+      results.forEach(r=>{
+        const row=document.querySelector(`.dom-row[data-domain="${r.domain}"] .dom-state`);
+        if(row)row.innerHTML=stateHTML(r.status,r.domain);
+      });
+    }).catch(()=>{
+      otherTlds.forEach(t=>{
+        const row=document.querySelector(`.dom-row[data-domain="${dom}.${t}"] .dom-state`);
+        if(row)row.innerHTML=stateHTML('unknown',dom+'.'+t);
+      });
+    });
+  }
+  $('modal-tm').innerHTML=TM_LINKS.map(([label,url])=>
+    `<a class="iconbtn" target="_blank" rel="noopener" href="${url}">${label} ™</a>`).join('');
+  $('modal-veil').classList.add('on');
+  document.body.style.overflow='hidden';
+  if(focusDomains)setTimeout(()=>{const d=$('modal-domains');d&&d.scrollIntoView({behavior:'smooth',block:'center'});},80);
+}
+function syncModalButtons(){
+  if(!modalItem)return;
+  const name=modalItem.name;
+  $('modal-save').textContent=saved.includes(name)?'♥ Saved':'♥ Save';
+  $('modal-like').textContent=liked.includes(name)?'✓ More like this':'More like this';
+  $('modal-copy').textContent='Copy name';
+}
+function closeModal(){$('modal-veil').classList.remove('on');document.body.style.overflow='';}
+$('modal-veil').addEventListener('click',e=>{if(e.target.id==='modal-veil')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+$('modal-save').onclick=()=>{if(modalItem){toggleSave(modalItem.name);syncModalButtons();}};
+$('modal-like').onclick=()=>{
+  if(!modalItem)return;
+  const name=modalItem.name;
+  if(liked.includes(name))liked=liked.filter(s=>s!==name); else liked.push(name);
+  localStorage.setItem('nf_liked',JSON.stringify(liked));
+  syncModalButtons();
+};
+$('modal-copy').onclick=()=>{
+  if(!modalItem)return;
+  if(navigator.clipboard)navigator.clipboard.writeText(NameEngine.cap(modalItem.name));
+  $('modal-copy').textContent='Copied ✓';
+};
+
+/* ---------- init ---------- */
+loadPrefs();
+syncGenerateBtn();
 updateSavedCount();
+const q=new URLSearchParams(location.search).get('keywords');
+if(q){$('kw').value=q;syncGenerateBtn();savePrefs();startGenerate();}
 </script>
 </body></html>
