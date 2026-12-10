@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Med Spa</p>
   <h1>Med Spa Name Generator</h1>
   <p>Med spa names sit between clinic and spa, and the best ones honour both: clinical enough to trust, serene enough to book.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Medical spa offering advanced skin treatments and aesthetics in a calm, clinical-luxe setting")+'&style=brandable'">
-    <input id="cat-kw" value="med spa, aesthetics, skin clinic" aria-label="Keywords for your med spa">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="med spa, aesthetics, skin clinic" aria-label="Keywords for your med spa">
+    <input type="hidden" name="desc" value="Medical spa offering advanced skin treatments and aesthetics in a calm, clinical-luxe setting">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate med spa names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your med spa</h2>
-  <p>Med spa names sit between clinic and spa, and the best ones honour both: clinical enough to trust, serene enough to book. Lumière, opal, glow and haven words strike that balance. Generate options below and picture each on a treatment menu with premium prices.</p>
+  <p>Lumière, opal, glow and haven words strike that balance. Generate options below and picture each on a treatment menu with premium prices.</p>
   <h2>Med Spa name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Lumière Med Spa</div><div class="cat-ex">Opal Glow Clinic</div><div class="cat-ex">Serenelle Aesthetics</div><div class="cat-ex">Glowhaven Med Spa</div><div class="cat-ex">Veloura Skin Clinic</div><div class="cat-ex">Fernlight Aesthetics</div><div class="cat-ex">Opaline Med Spa</div><div class="cat-ex">Clarivia Skin Co</div><div class="cat-ex">Solenne Aesthetics</div><div class="cat-ex">Haven Glow Clinic</div><div class="cat-ex">Miralume Med Spa</div><div class="cat-ex">Essenza Skin Studio</div><div class="cat-ex">Velour Aesthetics</div><div class="cat-ex">Pearlglow Clinic</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

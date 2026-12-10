@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Pizza Shop</p>
   <h1>Pizza Shop Name Generator</h1>
   <p>Pizza names are read on boxes, delivery apps and shopfronts at speed, so appetite and brevity win.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Pizza shop serving wood-fired pizzas and slices for dine-in, takeaway and delivery")+'&style=compound'">
-    <input id="cat-kw" value="pizza, pizzeria, slices" aria-label="Keywords for your pizza shop">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="pizza, pizzeria, slices" aria-label="Keywords for your pizza shop">
+    <input type="hidden" name="desc" value="Pizza shop serving wood-fired pizzas and slices for dine-in, takeaway and delivery">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate pizza shop names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your pizza shop</h2>
-  <p>Pizza names are read on boxes, delivery apps and shopfronts at speed, so appetite and brevity win. Crust, ember, oven and slice words promise the real thing. Generate options below and picture each stamped on a pizza box — if it makes you hungry, it works.</p>
+  <p>Crust, ember, oven and slice words promise the real thing. Generate options below and picture each stamped on a pizza box — if it makes you hungry, it works.</p>
   <h2>Pizza Shop name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Embercrust Pizza</div><div class="cat-ex">Slicehaven</div><div class="cat-ex">The Woodfire Room</div><div class="cat-ex">Crust &amp; Fern</div><div class="cat-ex">Ovenbird Pizza Co</div><div class="cat-ex">Golden Crust Pizzeria</div><div class="cat-ex">Fernfire Pizza</div><div class="cat-ex">The Daily Slice</div><div class="cat-ex">Marigold Pizza Co</div><div class="cat-ex">Stoneoven Lane</div><div class="cat-ex">Crustmere</div><div class="cat-ex">The Pizza Atelier</div><div class="cat-ex">Ember &amp; Basil</div><div class="cat-ex">Slice Society</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

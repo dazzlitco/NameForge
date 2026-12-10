@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Tour Company</p>
   <h1>Tour Company Name Generator</h1>
   <p>Tour company names are read on review sites and meeting-point signs, often by visitors in a new city.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Tour company running guided local experiences, day trips and small-group adventures")+'&style=compound'">
-    <input id="cat-kw" value="tours, travel, experiences" aria-label="Keywords for your tour company">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="tours, travel, experiences" aria-label="Keywords for your tour company">
+    <input type="hidden" name="desc" value="Tour company running guided local experiences, day trips and small-group adventures">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate tour company names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your tour company</h2>
-  <p>Tour company names are read on review sites and meeting-point signs, often by visitors in a new city. Guide, trail, wander and local words promise expertise and ease, and the name must work across languages. Generate options below and test each on a meeting-point flag.</p>
+  <p>Guide, trail, wander and local words promise expertise and ease, and the name must work across languages. Generate options below and test each on a meeting-point flag.</p>
   <h2>Tour Company name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Wanderfern Tours</div><div class="cat-ex">Guideline Experiences</div><div class="cat-ex">The Trail Room Tours</div><div class="cat-ex">Fernwood Journeys</div><div class="cat-ex">Wanderline Co</div><div class="cat-ex">The Local Guide Co</div><div class="cat-ex">Trailhaven Tours</div><div class="cat-ex">Fernwander Experiences</div><div class="cat-ex">Guidemere Tours</div><div class="cat-ex">Wander &amp; Fern</div><div class="cat-ex">The Journey Atelier</div><div class="cat-ex">Trailgrove Tours</div><div class="cat-ex">Ferntrail Experiences</div><div class="cat-ex">Marigold Journeys</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

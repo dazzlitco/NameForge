@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Record Label</p>
   <h1>Record Label Name Generator</h1>
   <p>Record label names sit on spines, streaming credits and merch, and they accumulate meaning with every release.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Independent record label releasing and promoting artists with a distinct sound and identity")+'&style=brandable'">
-    <input id="cat-kw" value="record label, music, artists" aria-label="Keywords for your record label">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="record label, music, artists" aria-label="Keywords for your record label">
+    <input type="hidden" name="desc" value="Independent record label releasing and promoting artists with a distinct sound and identity">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate record label names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your record label</h2>
-  <p>Record label names sit on spines, streaming credits and merch, and they accumulate meaning with every release. Short, ownable and slightly mysterious beats descriptive — the catalogue defines the label. Generate options below and picture each as a spine logo.</p>
+  <p>Short, ownable and slightly mysterious beats descriptive — the catalogue defines the label. Generate options below and picture each as a spine logo.</p>
   <h2>Record Label name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Ferntone Records</div><div class="cat-ex">Vinylhaven</div><div class="cat-ex">The Pressing Room</div><div class="cat-ex">Fernwood Recordings</div><div class="cat-ex">Tonemere Records</div><div class="cat-ex">Vinylgrove</div><div class="cat-ex">The Label Atelier</div><div class="cat-ex">Fernvinyl Co</div><div class="cat-ex">Tonehaven Records</div><div class="cat-ex">Pressline Recordings</div><div class="cat-ex">The Fern Sound</div><div class="cat-ex">Vinylmere</div><div class="cat-ex">Tone &amp; Fern Records</div><div class="cat-ex">Marigold Sound</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

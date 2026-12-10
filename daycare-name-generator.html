@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Daycare</p>
   <h1>Daycare Name Generator</h1>
   <p>Daycare names are chosen by tired parents making a trust decision, so warmth and safety beat cleverness every time.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Daycare and nursery providing warm, safe childcare and early learning for babies and toddlers")+'&style=evocative'">
-    <input id="cat-kw" value="daycare, childcare, nursery" aria-label="Keywords for your daycare">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="daycare, childcare, nursery" aria-label="Keywords for your daycare">
+    <input type="hidden" name="desc" value="Daycare and nursery providing warm, safe childcare and early learning for babies and toddlers">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate daycare names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your daycare</h2>
-  <p>Daycare names are chosen by tired parents making a trust decision, so warmth and safety beat cleverness every time. Nest, sprout, willow and haven words promise gentle care. Generate options below and test each as a sentence a parent would say — &#x27;she&#x27;s at ___ today&#x27; should sound reassuring.</p>
+  <p>Nest, sprout, willow and haven words promise gentle care. Generate options below and test each as a sentence a parent would say — &#x27;she&#x27;s at ___ today&#x27; should sound reassuring.</p>
   <h2>Daycare name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Willow Nest Daycare</div><div class="cat-ex">Sprouthaven</div><div class="cat-ex">Little Fern Nursery</div><div class="cat-ex">The Cosy Corner</div><div class="cat-ex">Bramblewood Daycare</div><div class="cat-ex">Nestling House</div><div class="cat-ex">Sunnyfern Nursery</div><div class="cat-ex">The Little Acorn Co</div><div class="cat-ex">Havenbrook Daycare</div><div class="cat-ex">Poppyseed Nursery</div><div class="cat-ex">Fernwood Little Ones</div><div class="cat-ex">The Nesting Room</div><div class="cat-ex">Willowbrook Childcare</div><div class="cat-ex">Tinyfern Daycare</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

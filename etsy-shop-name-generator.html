@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Etsy Shop</p>
   <h1>Etsy Shop Name Generator</h1>
   <p>Etsy shop names have platform rules — no spaces, twenty characters, letters and numbers only — and a crowded search page to stand out on.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Etsy shop selling handmade gifts and craft pieces, personal and small-batch")+'&style=compound'">
-    <input id="cat-kw" value="handmade, craft, gifts" aria-label="Keywords for your etsy shop">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="handmade, craft, gifts" aria-label="Keywords for your etsy shop">
+    <input type="hidden" name="desc" value="Etsy shop selling handmade gifts and craft pieces, personal and small-batch">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate etsy shop names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your etsy shop</h2>
-  <p>Etsy shop names have platform rules — no spaces, twenty characters, letters and numbers only — and a crowded search page to stand out on. Craft vocabulary (thread, kiln, bramble, thimble) signals handmade instantly. Generate names below, then check your favourite reads well squeezed into one word.</p>
+  <p>Craft vocabulary (thread, kiln, bramble, thimble) signals handmade instantly. Generate names below, then check your favourite reads well squeezed into one word.</p>
   <h2>Etsy Shop name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Thimblefern</div><div class="cat-ex">Kilnandkind</div><div class="cat-ex">Bramblethread</div><div class="cat-ex">Thecraftynook</div><div class="cat-ex">Fernandfloss</div><div class="cat-ex">Paperpetalco</div><div class="cat-ex">Woodsmokecraft</div><div class="cat-ex">Stitchhaven</div><div class="cat-ex">Clayandclover</div><div class="cat-ex">Thegildedthimble</div><div class="cat-ex">Mossandmaker</div><div class="cat-ex">Petalandpost</div><div class="cat-ex">Handmaderow</div><div class="cat-ex">Willowworkshop</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Candle Business</p>
   <h1>Candle Business Name Generator</h1>
   <p>Candle names are read on a label by candlelight — they should feel like the scent.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Hand-poured scented candle business selling small-batch home fragrance online and at markets")+'&style=evocative'">
-    <input id="cat-kw" value="candles, home fragrance, handmade" aria-label="Keywords for your candle business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="candles, home fragrance, handmade" aria-label="Keywords for your candle business">
+    <input type="hidden" name="desc" value="Hand-poured scented candle business selling small-batch home fragrance online and at markets">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate candle business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your candle business</h2>
-  <p>Candle names are read on a label by candlelight — they should feel like the scent. Ember, wick, glow and haven words promise warmth; a place name promises a story. Generate a batch below and imagine each finalist on your jar, your box and your market banner.</p>
+  <p>Ember, wick, glow and haven words promise warmth; a place name promises a story. Generate a batch below and imagine each finalist on your jar, your box and your market banner.</p>
   <h2>Candle Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Ember &amp; Wick</div><div class="cat-ex">Glowhaven</div><div class="cat-ex">Fernlight Candle Co</div><div class="cat-ex">The Wick Room</div><div class="cat-ex">Honeyglow</div><div class="cat-ex">Amberfern</div><div class="cat-ex">Lumen &amp; Lark</div><div class="cat-ex">Cozywick</div><div class="cat-ex">Marigold Flame</div><div class="cat-ex">The Candle Atelier</div><div class="cat-ex">Wickmere</div><div class="cat-ex">Solace Scents</div><div class="cat-ex">Emberlyn</div><div class="cat-ex">Glow &amp; Gather</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

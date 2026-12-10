@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Gym &amp; Fitness</p>
   <h1>Gym &amp; Fitness Name Generator</h1>
   <p>Gym names are worn on shirts and shouted in class, so energy matters more than elegance.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Gym and fitness studio offering strength training, classes and coaching for all levels")+'&style=compound'">
-    <input id="cat-kw" value="gym, fitness, training" aria-label="Keywords for your gym &amp; fitness">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="gym, fitness, training" aria-label="Keywords for your gym &amp; fitness">
+    <input type="hidden" name="desc" value="Gym and fitness studio offering strength training, classes and coaching for all levels">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate gym &amp; fitness names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your gym &amp; fitness</h2>
-  <p>Gym names are worn on shirts and shouted in class, so energy matters more than elegance. Iron, forge, pulse and peak words promise effort; a community word promises belonging. Generate options below and test each on a hoodie and a class timetable.</p>
+  <p>Iron, forge, pulse and peak words promise effort; a community word promises belonging. Generate options below and test each on a hoodie and a class timetable.</p>
   <h2>Gym &amp; Fitness name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Ironhaven</div><div class="cat-ex">Forge Fitness</div><div class="cat-ex">Pulsepeak</div><div class="cat-ex">Strongmere</div><div class="cat-ex">The Training Yard</div><div class="cat-ex">Apex Athletics Co</div><div class="cat-ex">Sweat Society</div><div class="cat-ex">Forge &amp; Fern</div><div class="cat-ex">Peakform Studio</div><div class="cat-ex">Ironfern Gym</div><div class="cat-ex">Vitalpeak</div><div class="cat-ex">The Strength Room</div><div class="cat-ex">Pulsehaven</div><div class="cat-ex">Formforge</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

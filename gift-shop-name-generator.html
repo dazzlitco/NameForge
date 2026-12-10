@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Gift Shop</p>
   <h1>Gift Shop Name Generator</h1>
   <p>Gift shop names are chosen by people buying for someone else, often in a hurry and slightly anxious.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Gift shop curating thoughtful presents, cards and keepsakes for every occasion")+'&style=evocative'">
-    <input id="cat-kw" value="gifts, gift shop, presents" aria-label="Keywords for your gift shop">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="gifts, gift shop, presents" aria-label="Keywords for your gift shop">
+    <input type="hidden" name="desc" value="Gift shop curating thoughtful presents, cards and keepsakes for every occasion">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate gift shop names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your gift shop</h2>
-  <p>Gift shop names are chosen by people buying for someone else, often in a hurry and slightly anxious. Ribbon, parcel, keepsake and thoughtful words reassure, and the name must look good on a bag handed over as part of the gift. Generate options below and test each on wrapping paper.</p>
+  <p>Ribbon, parcel, keepsake and thoughtful words reassure, and the name must look good on a bag handed over as part of the gift. Generate options below and test each on wrapping paper.</p>
   <h2>Gift Shop name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Ribbon &amp; Fern</div><div class="cat-ex">Parcelmere Gifts</div><div class="cat-ex">The Keepsake Room</div><div class="cat-ex">Fernwood Gift Co</div><div class="cat-ex">Ribbonline</div><div class="cat-ex">The Gilded Parcel</div><div class="cat-ex">Keepsakehaven</div><div class="cat-ex">Parcel &amp; Pine</div><div class="cat-ex">The Gift Atelier</div><div class="cat-ex">Ribbonmere</div><div class="cat-ex">Fernparcel Gifts</div><div class="cat-ex">The Thoughtful Shelf</div><div class="cat-ex">Keepsakeline</div><div class="cat-ex">Marigold Parcel</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Smoothie Shop</p>
   <h1>Smoothie Shop Name Generator</h1>
   <p>Smoothie names are read on cups carried out of gyms and offices, so freshness and energy should be in the words.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Smoothie and juice bar blending fresh fruit, greens and protein shakes for a healthy crowd")+'&style=compound'">
-    <input id="cat-kw" value="smoothies, juice bar, healthy" aria-label="Keywords for your smoothie shop">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="smoothies, juice bar, healthy" aria-label="Keywords for your smoothie shop">
+    <input type="hidden" name="desc" value="Smoothie and juice bar blending fresh fruit, greens and protein shakes for a healthy crowd">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate smoothie shop names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your smoothie shop</h2>
-  <p>Smoothie names are read on cups carried out of gyms and offices, so freshness and energy should be in the words. Blend, glow, fern and haven words promise the boost. Generate options below and picture each on a clear cup with a green blend inside.</p>
+  <p>Blend, glow, fern and haven words promise the boost. Generate options below and picture each on a clear cup with a green blend inside.</p>
   <h2>Smoothie Shop name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Blendhaven Smoothies</div><div class="cat-ex">Glowfern Juice Co</div><div class="cat-ex">The Daily Blend</div><div class="cat-ex">Fernwood Smoothie Bar</div><div class="cat-ex">Brightblend Co</div><div class="cat-ex">Marigold Juice Bar</div><div class="cat-ex">Blendmere</div><div class="cat-ex">Opaline Smoothies</div><div class="cat-ex">The Juice Atelier</div><div class="cat-ex">Northblend Co</div><div class="cat-ex">Honeyglow Smoothies</div><div class="cat-ex">Fernblend Studio</div><div class="cat-ex">Pureblend Bar</div><div class="cat-ex">Glowhaven Juice</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Driving School</p>
   <h1>Driving School Name Generator</h1>
   <p>Driving school names ride on roof boxes and learner cars across town, and nervous beginners choose the name that feels patient.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Driving school teaching learners to pass confidently with patient, structured lessons")+'&style=compound'">
-    <input id="cat-kw" value="driving school, driving lessons, instructor" aria-label="Keywords for your driving school">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="driving school, driving lessons, instructor" aria-label="Keywords for your driving school">
+    <input type="hidden" name="desc" value="Driving school teaching learners to pass confidently with patient, structured lessons">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate driving school names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your driving school</h2>
-  <p>Driving school names ride on roof boxes and learner cars across town, and nervous beginners choose the name that feels patient. Pass, road, steer and calm words promise confidence, and a local cue fills the diary. Generate options below and test each on a roof box.</p>
+  <p>Pass, road, steer and calm words promise confidence, and a local cue fills the diary. Generate options below and test each on a roof box.</p>
   <h2>Driving School name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Passhaven Driving School</div><div class="cat-ex">Roadline Lessons</div><div class="cat-ex">The Calm Driver Co</div><div class="cat-ex">Fernwheel Driving</div><div class="cat-ex">Passmere School of Motoring</div><div class="cat-ex">Steerline Driving</div><div class="cat-ex">The Driving Atelier</div><div class="cat-ex">Fernroad Lessons</div><div class="cat-ex">Passgrove Driving School</div><div class="cat-ex">Calmline Motoring</div><div class="cat-ex">The Pass Society</div><div class="cat-ex">Fernsteer Driving</div><div class="cat-ex">Roadhaven Lessons</div><div class="cat-ex">Marigold Motoring</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

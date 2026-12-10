@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Trucking Company</p>
   <h1>Trucking Company Name Generator</h1>
   <p>Trucking company names ride on cab doors and trailers across the country, and shippers judge reliability from the name alone.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Trucking company moving freight reliably for businesses with a well-kept fleet and honest scheduling")+'&style=compound'">
-    <input id="cat-kw" value="trucking, haulage, logistics" aria-label="Keywords for your trucking company">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="trucking, haulage, logistics" aria-label="Keywords for your trucking company">
+    <input type="hidden" name="desc" value="Trucking company moving freight reliably for businesses with a well-kept fleet and honest scheduling">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate trucking company names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your trucking company</h2>
-  <p>Trucking company names ride on cab doors and trailers across the country, and shippers judge reliability from the name alone. Haul, freight, line and road words promise capacity, while a family or regional cue builds contract trust. Generate options below and picture each on a trailer side.</p>
+  <p>Haul, freight, line and road words promise capacity, while a family or regional cue builds contract trust. Generate options below and picture each on a trailer side.</p>
   <h2>Trucking Company name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Haulhaven Trucking</div><div class="cat-ex">Freightline Co</div><div class="cat-ex">The Haul Room</div><div class="cat-ex">Fernfreight Logistics</div><div class="cat-ex">Haulmere</div><div class="cat-ex">Roadline Freight</div><div class="cat-ex">The Trailer Atelier</div><div class="cat-ex">Fernhaul Trucking</div><div class="cat-ex">Freightgrove Co</div><div class="cat-ex">Haulmark Logistics</div><div class="cat-ex">The Freight Society</div><div class="cat-ex">Fernline Haulage</div><div class="cat-ex">Haulgrove Trucking</div><div class="cat-ex">Marigold Freight</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

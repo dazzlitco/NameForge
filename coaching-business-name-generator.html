@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Coaching Business</p>
   <h1>Coaching Business Name Generator</h1>
   <p>Coaching names are trusted with personal goals, so encouragement and credibility must balance.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Coaching business helping clients reach goals in life, career and business with structured support")+'&style=evocative'">
-    <input id="cat-kw" value="coaching, life coach, business coach" aria-label="Keywords for your coaching business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="coaching, life coach, business coach" aria-label="Keywords for your coaching business">
+    <input type="hidden" name="desc" value="Coaching business helping clients reach goals in life, career and business with structured support">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate coaching business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your coaching business</h2>
-  <p>Coaching names are trusted with personal goals, so encouragement and credibility must balance. Path, rise, bright and haven words promise progress; your own name promises the person. Generate options below and test each on a discovery-call booking page.</p>
+  <p>Path, rise, bright and haven words promise progress; your own name promises the person. Generate options below and test each on a discovery-call booking page.</p>
   <h2>Coaching Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Brightpath Coaching</div><div class="cat-ex">Risehaven Coaching Co</div><div class="cat-ex">Fernwood Coaching</div><div class="cat-ex">Northstar Coaching Co</div><div class="cat-ex">Pathwise Coaching</div><div class="cat-ex">The Coaching Atelier</div><div class="cat-ex">Rowan Coaching Group</div><div class="cat-ex">Spark &amp; Fern Coaching</div><div class="cat-ex">Havenpath Coaching</div><div class="cat-ex">Brightmere Coaching</div><div class="cat-ex">Fernpath Coaching</div><div class="cat-ex">Clearpath Coaching Co</div><div class="cat-ex">Northpath Coaching</div><div class="cat-ex">Willow Rise Coaching</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

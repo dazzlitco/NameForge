@@ -15,8 +15,8 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · Name Generators</p>
   <h1>Name Generators by Category</h1>
   <p>Start from a generator tuned to your business type — keywords, brief and style prefilled, best-fit names first, live .com availability on every card.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();location.href='app.html?keywords='+encodeURIComponent(document.getElementById('cat-kw').value)">
-    <input id="cat-kw" placeholder="Or enter your own keywords, e.g. coffee delivery" aria-label="Keywords">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" placeholder="Or enter your own keywords, e.g. coffee delivery" aria-label="Keywords">
     <button class="btn cat-go" type="submit">Start naming →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed</p>
@@ -52,7 +52,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

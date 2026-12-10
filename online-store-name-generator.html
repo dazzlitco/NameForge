@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Online Store</p>
   <h1>Online Store Name Generator</h1>
   <p>An online store name is typed, tapped and trusted with a card number.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Online store selling curated products with fast shipping and a friendly brand")+'&style=brandable'">
-    <input id="cat-kw" value="online store, shop, retail" aria-label="Keywords for your online store">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="online store, shop, retail" aria-label="Keywords for your online store">
+    <input type="hidden" name="desc" value="Online store selling curated products with fast shipping and a friendly brand">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate online store names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your online store</h2>
-  <p>An online store name is typed, tapped and trusted with a card number. Short, spellable and ownable beats descriptive — the big stores proved a coined name can mean anything once the experience is good. Generate brandable options below with live .com checks and say each one as a URL.</p>
+  <p>Short, spellable and ownable beats descriptive — the big stores proved a coined name can mean anything once the experience is good. Generate brandable options below with live .com checks and say each one as a URL.</p>
   <h2>Online Store name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Shopmere</div><div class="cat-ex">Cartlane</div><div class="cat-ex">Vendora</div><div class="cat-ex">Parcel &amp; Pine</div><div class="cat-ex">Trovehaven</div><div class="cat-ex">Markethaven</div><div class="cat-ex">Buyfern</div><div class="cat-ex">Storewick</div><div class="cat-ex">Goodscart</div><div class="cat-ex">Northparcel</div><div class="cat-ex">Vendly</div><div class="cat-ex">Shopfern Co</div><div class="cat-ex">Cartopia Lane</div><div class="cat-ex">Merchant Row</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

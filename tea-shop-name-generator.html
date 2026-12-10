@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Tea Shop</p>
   <h1>Tea Shop Name Generator</h1>
   <p>Tea shop names should slow the reader down.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Tea shop and teahouse serving loose-leaf blends, matcha and calm rituals in a serene space")+'&style=evocative'">
-    <input id="cat-kw" value="tea, teahouse, blends" aria-label="Keywords for your tea shop">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="tea, teahouse, blends" aria-label="Keywords for your tea shop">
+    <input type="hidden" name="desc" value="Tea shop and teahouse serving loose-leaf blends, matcha and calm rituals in a serene space">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate tea shop names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your tea shop</h2>
-  <p>Tea shop names should slow the reader down. Leaf, steep, willow and haven words promise ritual and calm; a place or garden name promises origin. Generate options below and picture each on a tin of loose-leaf tea — the shelf is where blends are chosen.</p>
+  <p>Leaf, steep, willow and haven words promise ritual and calm; a place or garden name promises origin. Generate options below and picture each on a tin of loose-leaf tea — the shelf is where blends are chosen.</p>
   <h2>Tea Shop name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Willowleaf Tea Co</div><div class="cat-ex">Steephaven</div><div class="cat-ex">The Tea Atelier</div><div class="cat-ex">Fern &amp; Leaf</div><div class="cat-ex">Golden Steep</div><div class="cat-ex">Marigold Tea House</div><div class="cat-ex">Leafmere</div><div class="cat-ex">The Quiet Cup</div><div class="cat-ex">Bramble Tea Co</div><div class="cat-ex">Opaline Tea Room</div><div class="cat-ex">Fernwood Tea Co</div><div class="cat-ex">The Steeping Room</div><div class="cat-ex">Willowmere Tea</div><div class="cat-ex">Honeyleaf Co</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

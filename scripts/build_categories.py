@@ -40,7 +40,7 @@ FOOTER = """<footer>
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>
@@ -112,15 +112,17 @@ def category_page(c):
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · {esc(t)}</p>
   <h1>{esc(t)} Name Generator</h1>
   <p>{esc(c['intro'].split('. ')[0])}.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent({json.dumps(c['brief'])})+'&style={c['style']}'">
-    <input id="cat-kw" value="{esc(c['keywords'])}" aria-label="Keywords for your {esc(tl)}">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="{esc(c['keywords'])}" aria-label="Keywords for your {esc(tl)}">
+    <input type="hidden" name="desc" value="{esc(c['brief'])}">
+    <input type="hidden" name="style" value="{c['style']}">
     <button class="btn cat-go" type="submit">Generate {esc(tl)} names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your {esc(tl)}</h2>
-  <p>{esc(c['intro'])}</p>
+  <p>{esc('. '.join(c['intro'].split('. ')[1:]))}</p>
   <h2>{esc(t)} name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid">{ex_html}</div>
@@ -170,8 +172,8 @@ def index_page():
   <p class="cat-crumb"><a href="index.html">Home</a> · Name Generators</p>
   <h1>Name Generators by Category</h1>
   <p>Start from a generator tuned to your business type — keywords, brief and style prefilled, best-fit names first, live .com availability on every card.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();location.href='app.html?keywords='+encodeURIComponent(document.getElementById('cat-kw').value)">
-    <input id="cat-kw" placeholder="Or enter your own keywords, e.g. coffee delivery" aria-label="Keywords">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" placeholder="Or enter your own keywords, e.g. coffee delivery" aria-label="Keywords">
     <button class="btn cat-go" type="submit">Start naming →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed</p>

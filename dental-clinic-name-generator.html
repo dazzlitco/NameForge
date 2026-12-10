@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Dental Clinic</p>
   <h1>Dental Clinic Name Generator</h1>
   <p>Dental names have to undo a lifetime of nerves in two or three words.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Dental clinic offering gentle general and cosmetic dentistry in a calm, modern practice")+'&style=compound'">
-    <input id="cat-kw" value="dental, dentist, smile" aria-label="Keywords for your dental clinic">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="dental, dentist, smile" aria-label="Keywords for your dental clinic">
+    <input type="hidden" name="desc" value="Dental clinic offering gentle general and cosmetic dentistry in a calm, modern practice">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate dental clinic names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your dental clinic</h2>
-  <p>Dental names have to undo a lifetime of nerves in two or three words. Smile, pearl, bright and calm words promise a gentler visit; a founder&#x27;s name promises a dentist patients ask for by name. Generate options below and test each on an appointment reminder — it should lower the heart rate, not raise it.</p>
+  <p>Smile, pearl, bright and calm words promise a gentler visit; a founder&#x27;s name promises a dentist patients ask for by name. Generate options below and test each on an appointment reminder — it should lower the heart rate, not raise it.</p>
   <h2>Dental Clinic name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Brightfern Dental</div><div class="cat-ex">Pearl &amp; Pine Dental</div><div class="cat-ex">Smilehaven Clinic</div><div class="cat-ex">The Gentle Dentist Co</div><div class="cat-ex">Opal Dental Studio</div><div class="cat-ex">Fernwood Dental Care</div><div class="cat-ex">Brightpath Dental</div><div class="cat-ex">Calmsmile Clinic</div><div class="cat-ex">Northpearl Dental</div><div class="cat-ex">The Smile Atelier</div><div class="cat-ex">Rowan Dental Co</div><div class="cat-ex">Lumière Dental</div><div class="cat-ex">Haven Dental Studio</div><div class="cat-ex">Pearlmere Dental</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

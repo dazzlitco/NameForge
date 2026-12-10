@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Tech Startup</p>
   <h1>Tech Startup Name Generator</h1>
   <p>Startup names become app icons, pitch decks and eventually verbs.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Tech startup building software that helps teams work faster and smarter")+'&style=brandable'">
-    <input id="cat-kw" value="tech, software, platform" aria-label="Keywords for your tech startup">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="tech, software, platform" aria-label="Keywords for your tech startup">
+    <input type="hidden" name="desc" value="Tech startup building software that helps teams work faster and smarter">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate tech startup names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your tech startup</h2>
-  <p>Startup names become app icons, pitch decks and eventually verbs. Short, coined and spellable is the proven recipe — the name should survive a podcast mention without a spelling lesson. Generate brandable options below, ranked by fit with live .com availability, and say each one as &#x27;we&#x27;re building ___&#x27;.</p>
+  <p>Short, coined and spellable is the proven recipe — the name should survive a podcast mention without a spelling lesson. Generate brandable options below, ranked by fit with live .com availability, and say each one as &#x27;we&#x27;re building ___&#x27;.</p>
   <h2>Tech Startup name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Novaric</div><div class="cat-ex">Kovano</div><div class="cat-ex">Stackfern</div><div class="cat-ex">Loopmere</div><div class="cat-ex">Quantiva</div><div class="cat-ex">Brightstack</div><div class="cat-ex">Nexora Labs</div><div class="cat-ex">Cloudhaven</div><div class="cat-ex">Datamere</div><div class="cat-ex">Vantico Systems</div><div class="cat-ex">Loopwise</div><div class="cat-ex">Fernstack</div><div class="cat-ex">Orbita Labs</div><div class="cat-ex">Clearstack</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

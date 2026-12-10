@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Bookstore</p>
   <h1>Bookstore Name Generator</h1>
   <p>Bookstore names are loved or ignored — readers browse by feeling.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Independent bookstore selling new and beloved titles, with events, recommendations and a reading corner")+'&style=evocative'">
-    <input id="cat-kw" value="books, bookstore, reading" aria-label="Keywords for your bookstore">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="books, bookstore, reading" aria-label="Keywords for your bookstore">
+    <input type="hidden" name="desc" value="Independent bookstore selling new and beloved titles, with events, recommendations and a reading corner">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate bookstore names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your bookstore</h2>
-  <p>Bookstore names are loved or ignored — readers browse by feeling. Chapter, spine, foxed-page and reading-room words promise curation and calm, and the name ends up on tote bags across town. Generate options below and picture each on a tote and a shopfront.</p>
+  <p>Chapter, spine, foxed-page and reading-room words promise curation and calm, and the name ends up on tote bags across town. Generate options below and picture each on a tote and a shopfront.</p>
   <h2>Bookstore name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Chapter &amp; Fern</div><div class="cat-ex">The Spine Room</div><div class="cat-ex">Foxed Page Books</div><div class="cat-ex">Fernwood Bookshop</div><div class="cat-ex">Chaptermere</div><div class="cat-ex">The Reading Lark</div><div class="cat-ex">Spinehaven Books</div><div class="cat-ex">Chapterline</div><div class="cat-ex">The Bound Fern</div><div class="cat-ex">Pagegrove Books</div><div class="cat-ex">Chapter &amp; Co</div><div class="cat-ex">The Quiet Spine</div><div class="cat-ex">Fernchapter Books</div><div class="cat-ex">Marginmere</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

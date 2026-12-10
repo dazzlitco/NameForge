@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Wine Bar</p>
   <h1>Wine Bar Name Generator</h1>
   <p>Wine bar names set the room&#x27;s temperature: cellar-and-vine names promise knowledge, while a single evocative word promises a scene.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Wine bar pouring considered bottles by the glass with small plates and a relaxed, knowledgeable mood")+'&style=evocative'">
-    <input id="cat-kw" value="wine bar, wine, tasting" aria-label="Keywords for your wine bar">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="wine bar, wine, tasting" aria-label="Keywords for your wine bar">
+    <input type="hidden" name="desc" value="Wine bar pouring considered bottles by the glass with small plates and a relaxed, knowledgeable mood">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate wine bar names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your wine bar</h2>
-  <p>Wine bar names set the room&#x27;s temperature: cellar-and-vine names promise knowledge, while a single evocative word promises a scene. The name is said when booking, whispered when recommending, and printed on the list. Generate options below and test each at the top of a wine list.</p>
+  <p>The name is said when booking, whispered when recommending, and printed on the list. Generate options below and test each at the top of a wine list.</p>
   <h2>Wine Bar name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Vine &amp; Fern Wine Bar</div><div class="cat-ex">Cellarmere</div><div class="cat-ex">The Gilded Vine</div><div class="cat-ex">Fernwood Wine Room</div><div class="cat-ex">Vineline Bar</div><div class="cat-ex">The Cellar Atelier</div><div class="cat-ex">Vinehaven</div><div class="cat-ex">Fern &amp; Vine Co</div><div class="cat-ex">The Pour Room Wine Bar</div><div class="cat-ex">Cellargrove</div><div class="cat-ex">Vinegrove Bar</div><div class="cat-ex">The Vine Society</div><div class="cat-ex">Ferncellar Wine Bar</div><div class="cat-ex">Marigold Vine</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Insurance Agency</p>
   <h1>Insurance Agency Name Generator</h1>
   <p>Insurance agency names promise protection on the worst day of a client&#x27;s year.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Insurance agency arranging home, auto and business cover with personal, local service")+'&style=compound'">
-    <input id="cat-kw" value="insurance, cover, protection" aria-label="Keywords for your insurance agency">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="insurance, cover, protection" aria-label="Keywords for your insurance agency">
+    <input type="hidden" name="desc" value="Insurance agency arranging home, auto and business cover with personal, local service">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate insurance agency names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your insurance agency</h2>
-  <p>Insurance agency names promise protection on the worst day of a client&#x27;s year. Shield, haven, cover and trust words land instantly, and a local or family cue differentiates from comparison sites. Generate options below and test each on a policy document header.</p>
+  <p>Shield, haven, cover and trust words land instantly, and a local or family cue differentiates from comparison sites. Generate options below and test each on a policy document header.</p>
   <h2>Insurance Agency name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Shieldhaven Insurance</div><div class="cat-ex">Coverline Agency</div><div class="cat-ex">The Insurance Room</div><div class="cat-ex">Shieldmere</div><div class="cat-ex">Havenline Insurance</div><div class="cat-ex">Covergrove Agency</div><div class="cat-ex">The Shield Atelier</div><div class="cat-ex">Fernshield Insurance</div><div class="cat-ex">Covermark Agency</div><div class="cat-ex">Shieldline Co</div><div class="cat-ex">Haven &amp; Cover</div><div class="cat-ex">The Protection Society</div><div class="cat-ex">Shieldfern Agency</div><div class="cat-ex">Coverhaven Insurance</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

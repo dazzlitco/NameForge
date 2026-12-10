@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Hair Salon</p>
   <h1>Hair Salon Name Generator</h1>
   <p>Hair salon names are booked by recommendation and remembered between appointments, so they need to be sayable and searchable.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Hair salon offering cuts, colour and styling in a bright, welcoming studio")+'&style=evocative'">
-    <input id="cat-kw" value="hair, salon, styling" aria-label="Keywords for your hair salon">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="hair, salon, styling" aria-label="Keywords for your hair salon">
+    <input type="hidden" name="desc" value="Hair salon offering cuts, colour and styling in a bright, welcoming studio">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate hair salon names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your hair salon</h2>
-  <p>Hair salon names are booked by recommendation and remembered between appointments, so they need to be sayable and searchable. Mane, lock, gloss and studio words signal craft without sounding dated. Generate options below and test each in the sentence clients actually use: &#x27;my salon is called ___.&#x27;</p>
+  <p>Mane, lock, gloss and studio words signal craft without sounding dated. Generate options below and test each in the sentence clients actually use: &#x27;my salon is called ___.&#x27;</p>
   <h2>Hair Salon name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Mane &amp; Fern</div><div class="cat-ex">Glossmere Salon</div><div class="cat-ex">The Lock Room</div><div class="cat-ex">Velvet Mane Studio</div><div class="cat-ex">Fernwood Hair Co</div><div class="cat-ex">Locks &amp; Lark</div><div class="cat-ex">The Gloss Atelier</div><div class="cat-ex">Manehaven</div><div class="cat-ex">Copperlock Salon</div><div class="cat-ex">Studio Rowan Hair</div><div class="cat-ex">The Mane Society</div><div class="cat-ex">Glossline</div><div class="cat-ex">Fern &amp; Fringe</div><div class="cat-ex">Marigold Mane</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Farm Business</p>
   <h1>Farm Business Name Generator</h1>
   <p>Farm names are printed on crates, market banners and egg boxes, and they carry provenance.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Farm growing fresh produce and farm goods sold at markets, to shops and direct to families")+'&style=evocative'">
-    <input id="cat-kw" value="farm, produce, organic" aria-label="Keywords for your farm business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="farm, produce, organic" aria-label="Keywords for your farm business">
+    <input type="hidden" name="desc" value="Farm growing fresh produce and farm goods sold at markets, to shops and direct to families">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate farm business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your farm business</h2>
-  <p>Farm names are printed on crates, market banners and egg boxes, and they carry provenance. Field, acre, harvest and family-name traditions all promise honest food, and the name should survive a supermarket listing. Generate options below and picture each stamped on a crate.</p>
+  <p>Field, acre, harvest and family-name traditions all promise honest food, and the name should survive a supermarket listing. Generate options below and picture each stamped on a crate.</p>
   <h2>Farm Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Fernacre Farm</div><div class="cat-ex">Harvestmere</div><div class="cat-ex">The Field Room Farm</div><div class="cat-ex">Fernwood Acres</div><div class="cat-ex">Acreline Farm Co</div><div class="cat-ex">Harvest &amp; Fern</div><div class="cat-ex">The Gilded Acre</div><div class="cat-ex">Fieldhaven Farm</div><div class="cat-ex">Fernfield Produce</div><div class="cat-ex">Acregrove Farm</div><div class="cat-ex">The Harvest Society</div><div class="cat-ex">Fieldmere Farm</div><div class="cat-ex">Fernacre Produce</div><div class="cat-ex">Marigold Acres</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

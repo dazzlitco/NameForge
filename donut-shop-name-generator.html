@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Donut Shop</p>
   <h1>Donut Shop Name Generator</h1>
   <p>Donut names are read on pink boxes and shopfronts at breakfast speed, so joy and appetite win.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Donut shop frying fresh rings and filled donuts daily with coffee and playful flavours")+'&style=compound'">
-    <input id="cat-kw" value="donuts, doughnuts, coffee" aria-label="Keywords for your donut shop">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="donuts, doughnuts, coffee" aria-label="Keywords for your donut shop">
+    <input type="hidden" name="desc" value="Donut shop frying fresh rings and filled donuts daily with coffee and playful flavours">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate donut shop names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your donut shop</h2>
-  <p>Donut names are read on pink boxes and shopfronts at breakfast speed, so joy and appetite win. Ring, glaze, sugar and hole words promise the treat. Generate options below and picture each stamped on a dozen box.</p>
+  <p>Ring, glaze, sugar and hole words promise the treat. Generate options below and picture each stamped on a dozen box.</p>
   <h2>Donut Shop name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Glazehaven Donuts</div><div class="cat-ex">The Daily Ring Co</div><div class="cat-ex">Sugarfern Donuts</div><div class="cat-ex">Golden Glaze Parlour</div><div class="cat-ex">Fernwood Donut Co</div><div class="cat-ex">The Donut Atelier</div><div class="cat-ex">Marigold Donuts</div><div class="cat-ex">Ringmere</div><div class="cat-ex">Honeyglaze Co</div><div class="cat-ex">Opaline Donuts</div><div class="cat-ex">The Glaze Room</div><div class="cat-ex">Northhole Donuts</div><div class="cat-ex">Fernring Donut Co</div><div class="cat-ex">Brightglaze</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

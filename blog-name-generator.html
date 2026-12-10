@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Blog</p>
   <h1>Blog Name Generator</h1>
   <p>Blog names are typed, bookmarked and recommended in conversation, so they should promise a point of view.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Blog publishing thoughtful articles, guides and stories for a loyal readership")+'&style=evocative'">
-    <input id="cat-kw" value="blog, writing, stories" aria-label="Keywords for your blog">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="blog, writing, stories" aria-label="Keywords for your blog">
+    <input type="hidden" name="desc" value="Blog publishing thoughtful articles, guides and stories for a loyal readership">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate blog names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your blog</h2>
-  <p>Blog names are typed, bookmarked and recommended in conversation, so they should promise a point of view. Journal, notes, letters and corner words signal a voice, while a coined name can grow into a media brand. Generate options below and test each as a newsletter sign-off.</p>
+  <p>Journal, notes, letters and corner words signal a voice, while a coined name can grow into a media brand. Generate options below and test each as a newsletter sign-off.</p>
   <h2>Blog name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Fern &amp; Ink Journal</div><div class="cat-ex">The Margin Notes</div><div class="cat-ex">Letterhaven Blog</div><div class="cat-ex">Fernwood Letters</div><div class="cat-ex">The Quiet Journal</div><div class="cat-ex">Inkline Notes</div><div class="cat-ex">Chapter &amp; Fern Blog</div><div class="cat-ex">The Reading Corner</div><div class="cat-ex">Marginmere</div><div class="cat-ex">Fernletters</div><div class="cat-ex">The Ink Atelier Blog</div><div class="cat-ex">Notes &amp; Fern</div><div class="cat-ex">Lettergrove</div><div class="cat-ex">The Daily Margin</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

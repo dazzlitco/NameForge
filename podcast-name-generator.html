@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Podcast</p>
   <h1>Podcast Name Generator</h1>
   <p>Podcast names are heard in recommendations and read in crowded feeds, so clarity plus character wins.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Podcast sharing stories, interviews and ideas for curious listeners every week")+'&style=phrase'">
-    <input id="cat-kw" value="podcast, show, stories" aria-label="Keywords for your podcast">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="podcast, show, stories" aria-label="Keywords for your podcast">
+    <input type="hidden" name="desc" value="Podcast sharing stories, interviews and ideas for curious listeners every week">
+    <input type="hidden" name="style" value="phrase">
     <button class="btn cat-go" type="submit">Generate podcast names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your podcast</h2>
-  <p>Podcast names are heard in recommendations and read in crowded feeds, so clarity plus character wins. A short phrase that promises the payoff outperforms a clever pun nobody can spell. Generate options below and test each as &#x27;you should listen to ___&#x27;.</p>
+  <p>A short phrase that promises the payoff outperforms a clever pun nobody can spell. Generate options below and test each as &#x27;you should listen to ___&#x27;.</p>
   <h2>Podcast name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">The Fern Frequency</div><div class="cat-ex">Slow Mornings Club</div><div class="cat-ex">Bright Ideas Daily</div><div class="cat-ex">The Curious Table</div><div class="cat-ex">Northbound Stories</div><div class="cat-ex">The Weekly Deep Dive</div><div class="cat-ex">Fern &amp; Frequency</div><div class="cat-ex">Makers and Mentors</div><div class="cat-ex">The Open Notebook</div><div class="cat-ex">Signal and Story</div><div class="cat-ex">The Long Table Talk</div><div class="cat-ex">Curious by Nature</div><div class="cat-ex">The Idea Garden</div><div class="cat-ex">Weekly Wonder</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

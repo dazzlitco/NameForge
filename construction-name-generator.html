@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Construction Company</p>
   <h1>Construction Company Name Generator</h1>
   <p>Construction names are read on site boards, vans and tender documents, and they must sound like a crew that finishes.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Construction company building and renovating homes and commercial spaces with reliable craftsmanship")+'&style=compound'">
-    <input id="cat-kw" value="construction, building, contractors" aria-label="Keywords for your construction company">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="construction, building, contractors" aria-label="Keywords for your construction company">
+    <input type="hidden" name="desc" value="Construction company building and renovating homes and commercial spaces with reliable craftsmanship">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate construction company names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your construction company</h2>
-  <p>Construction names are read on site boards, vans and tender documents, and they must sound like a crew that finishes. Stone, beam, build and crest words promise solidity; a family name promises accountability. Generate options below and test each on a site hoarding — legible, trustworthy, no explaining needed.</p>
+  <p>Stone, beam, build and crest words promise solidity; a family name promises accountability. Generate options below and test each on a site hoarding — legible, trustworthy, no explaining needed.</p>
   <h2>Construction Company name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Stonebeam Construction</div><div class="cat-ex">Buildhaven</div><div class="cat-ex">Northcrest Builders</div><div class="cat-ex">Fernwood Construction Co</div><div class="cat-ex">Keystone Build Group</div><div class="cat-ex">Hartley Builders</div><div class="cat-ex">Beam &amp; Brick Co</div><div class="cat-ex">Crestline Construction</div><div class="cat-ex">The Building Atelier</div><div class="cat-ex">Rowan Build Co</div><div class="cat-ex">Solidfern</div><div class="cat-ex">Elmcrest Construction</div><div class="cat-ex">Brightbuild Group</div><div class="cat-ex">Mason &amp; Fern</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

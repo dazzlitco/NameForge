@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Nonprofit Organization</p>
   <h1>Nonprofit Organization Name Generator</h1>
   <p>Nonprofit names are read on donation pages and grant applications, so mission clarity beats cleverness.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Nonprofit organization supporting its community with programmes, volunteers and donor-funded impact")+'&style=evocative'">
-    <input id="cat-kw" value="nonprofit, charity, community" aria-label="Keywords for your nonprofit organization">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="nonprofit, charity, community" aria-label="Keywords for your nonprofit organization">
+    <input type="hidden" name="desc" value="Nonprofit organization supporting its community with programmes, volunteers and donor-funded impact">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate nonprofit organization names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your nonprofit organization</h2>
-  <p>Nonprofit names are read on donation pages and grant applications, so mission clarity beats cleverness. Hope, bridge, roots and haven words state the promise plainly. Generate options below and test each in the sentence &#x27;donate to ___&#x27; — a stranger should grasp the cause in seconds.</p>
+  <p>Hope, bridge, roots and haven words state the promise plainly. Generate options below and test each in the sentence &#x27;donate to ___&#x27; — a stranger should grasp the cause in seconds.</p>
   <h2>Nonprofit Organization name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Bridgehaven Foundation</div><div class="cat-ex">Roots &amp; Rise</div><div class="cat-ex">Hopefern Collective</div><div class="cat-ex">The Community Atelier</div><div class="cat-ex">Brightpath Foundation</div><div class="cat-ex">Havenbridge</div><div class="cat-ex">Fernwood Community Trust</div><div class="cat-ex">Rise Together Co</div><div class="cat-ex">The Giving Garden</div><div class="cat-ex">Northbridge Foundation</div><div class="cat-ex">Kindred Roots</div><div class="cat-ex">Havenlight Collective</div><div class="cat-ex">Bridge &amp; Bloom</div><div class="cat-ex">Openpath Foundation</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

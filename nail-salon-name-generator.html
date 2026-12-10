@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Nail Salon</p>
   <h1>Nail Salon Name Generator</h1>
   <p>Nail salon names live on Instagram captions and booking apps, so polish, lacquer and lounge words do heavy lifting.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Nail salon and lounge offering manicures, pedicures and nail art in a chic, relaxing space")+'&style=evocative'">
-    <input id="cat-kw" value="nails, manicure, polish" aria-label="Keywords for your nail salon">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="nails, manicure, polish" aria-label="Keywords for your nail salon">
+    <input type="hidden" name="desc" value="Nail salon and lounge offering manicures, pedicures and nail art in a chic, relaxing space">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate nail salon names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your nail salon</h2>
-  <p>Nail salon names live on Instagram captions and booking apps, so polish, lacquer and lounge words do heavy lifting. Chic and short wins. Generate a set below and picture each one over a photo of fresh nails — that&#x27;s how clients will meet it.</p>
+  <p>Chic and short wins. Generate a set below and picture each one over a photo of fresh nails — that&#x27;s how clients will meet it.</p>
   <h2>Nail Salon name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Velvet Tips</div><div class="cat-ex">Opal &amp; Oak Nails</div><div class="cat-ex">The Polish Room</div><div class="cat-ex">Lacquer Lane</div><div class="cat-ex">Gilded Tips</div><div class="cat-ex">Nailhaven</div><div class="cat-ex">Blush Nail Bar</div><div class="cat-ex">The Manicure Atelier</div><div class="cat-ex">Pearlpolish</div><div class="cat-ex">Fern &amp; File</div><div class="cat-ex">The Lacquer Lounge</div><div class="cat-ex">Opaline Nails</div><div class="cat-ex">Tipsy Tulip Nails</div><div class="cat-ex">Solenne Nail Co</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

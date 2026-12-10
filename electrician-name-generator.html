@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Electrician Business</p>
   <h1>Electrician Business Name Generator</h1>
   <p>Electrician names are trusted with the wiring inside the walls, so competence and safety must be obvious.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Electrician business providing safe wiring, lighting and electrical repairs for homes and businesses")+'&style=compound'">
-    <input id="cat-kw" value="electrician, electrical, wiring" aria-label="Keywords for your electrician business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="electrician, electrical, wiring" aria-label="Keywords for your electrician business">
+    <input type="hidden" name="desc" value="Electrician business providing safe wiring, lighting and electrical repairs for homes and businesses">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate electrician business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your electrician business</h2>
-  <p>Electrician names are trusted with the wiring inside the walls, so competence and safety must be obvious. Volt, current, bright and haven words promise both; a family name promises accountability. Generate options below and test each on a van door.</p>
+  <p>Volt, current, bright and haven words promise both; a family name promises accountability. Generate options below and test each on a van door.</p>
   <h2>Electrician Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Brighthaven Electric</div><div class="cat-ex">Voltfern Electrical Co</div><div class="cat-ex">Northcurrent Electric</div><div class="cat-ex">Hartley Electric Group</div><div class="cat-ex">Clearvolt Services</div><div class="cat-ex">Fernwood Electric Co</div><div class="cat-ex">Rowan Electrical</div><div class="cat-ex">Brightcurrent Co</div><div class="cat-ex">Stonebridge Electric</div><div class="cat-ex">Swiftvolt Co</div><div class="cat-ex">Elmcrest Electric</div><div class="cat-ex">Purecurrent Services</div><div class="cat-ex">Havenvolt Electric</div><div class="cat-ex">Northbright Co</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

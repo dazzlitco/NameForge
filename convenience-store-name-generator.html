@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Convenience Store</p>
   <h1>Convenience Store Name Generator</h1>
   <p>Convenience store names are read from a pavement at speed and remembered by location.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Convenience store open long hours for essentials, snacks, drinks and everyday top-up shopping")+'&style=compound'">
-    <input id="cat-kw" value="convenience store, corner shop, essentials" aria-label="Keywords for your convenience store">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="convenience store, corner shop, essentials" aria-label="Keywords for your convenience store">
+    <input type="hidden" name="desc" value="Convenience store open long hours for essentials, snacks, drinks and everyday top-up shopping">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate convenience store names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your convenience store</h2>
-  <p>Convenience store names are read from a pavement at speed and remembered by location. Corner, express, daily and stop words promise speed and essentials, and the fascia has about one second to work. Generate options below and test each at a glance.</p>
+  <p>Corner, express, daily and stop words promise speed and essentials, and the fascia has about one second to work. Generate options below and test each at a glance.</p>
   <h2>Convenience Store name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Cornerstop Express</div><div class="cat-ex">Dailyfern Store</div><div class="cat-ex">The Corner Basket</div><div class="cat-ex">Expressmere</div><div class="cat-ex">Stop &amp; Fern</div><div class="cat-ex">Dailygrove Essentials</div><div class="cat-ex">Cornerline Store</div><div class="cat-ex">The Daily Stop</div><div class="cat-ex">Fernstop Express</div><div class="cat-ex">Basketline Store</div><div class="cat-ex">Cornerhaven</div><div class="cat-ex">The Express Larder</div><div class="cat-ex">Dailybasket</div><div class="cat-ex">Stopmere Store</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

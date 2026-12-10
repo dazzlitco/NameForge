@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Lawn Care Business</p>
   <h1>Lawn Care Business Name Generator</h1>
   <p>Lawn care names are read on truck doors in the neighbourhood they serve, so green and reliable should land instantly.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Lawn care business mowing, feeding and maintaining healthy green lawns for local homes")+'&style=compound'">
-    <input id="cat-kw" value="lawn care, mowing, yards" aria-label="Keywords for your lawn care business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="lawn care, mowing, yards" aria-label="Keywords for your lawn care business">
+    <input type="hidden" name="desc" value="Lawn care business mowing, feeding and maintaining healthy green lawns for local homes">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate lawn care business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your lawn care business</h2>
-  <p>Lawn care names are read on truck doors in the neighbourhood they serve, so green and reliable should land instantly. Turf, fern, stripe and haven words promise the finished lawn. Generate options below and test each on a truck parked on your street.</p>
+  <p>Turf, fern, stripe and haven words promise the finished lawn. Generate options below and test each on a truck parked on your street.</p>
   <h2>Lawn Care Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Stripehaven Lawn Care</div><div class="cat-ex">Fernturf Co</div><div class="cat-ex">Greenmere Lawns</div><div class="cat-ex">Northstripe Lawn Co</div><div class="cat-ex">The Lawn Atelier</div><div class="cat-ex">Brightturf Services</div><div class="cat-ex">Fernwood Lawn Care</div><div class="cat-ex">Rowan Lawn Co</div><div class="cat-ex">TurfHaven</div><div class="cat-ex">Elmcrest Lawns</div><div class="cat-ex">Swiftstripe Co</div><div class="cat-ex">Havenyard Lawns</div><div class="cat-ex">Stonefern Lawn Care</div><div class="cat-ex">Greencrest Co</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

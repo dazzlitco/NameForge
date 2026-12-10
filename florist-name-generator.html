@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Florist</p>
   <h1>Florist Name Generator</h1>
   <p>Florist names travel on gift cards and delivery vans, and they should feel like the bouquet smells.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Florist creating seasonal bouquets and arrangements for gifts, weddings and events")+'&style=evocative'">
-    <input id="cat-kw" value="florist, flowers, bouquets" aria-label="Keywords for your florist">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="florist, flowers, bouquets" aria-label="Keywords for your florist">
+    <input type="hidden" name="desc" value="Florist creating seasonal bouquets and arrangements for gifts, weddings and events">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate florist names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your florist</h2>
-  <p>Florist names travel on gift cards and delivery vans, and they should feel like the bouquet smells. Petal, stem, bloom and fern words promise freshness; a founder&#x27;s name promises artistry. Generate options below and picture each handwritten on a card tucked into flowers.</p>
+  <p>Petal, stem, bloom and fern words promise freshness; a founder&#x27;s name promises artistry. Generate options below and picture each handwritten on a card tucked into flowers.</p>
   <h2>Florist name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Petal &amp; Fern</div><div class="cat-ex">Bloomhaven</div><div class="cat-ex">The Flower Atelier</div><div class="cat-ex">Stem &amp; Story</div><div class="cat-ex">Marigold &amp; Co Florist</div><div class="cat-ex">Fernwood Flowers</div><div class="cat-ex">Petalmere</div><div class="cat-ex">The Gilded Stem</div><div class="cat-ex">Willow Bloom Co</div><div class="cat-ex">Opaline Florist</div><div class="cat-ex">Bramble &amp; Bloom</div><div class="cat-ex">The Daily Bouquet</div><div class="cat-ex">Fernpetal Studio</div><div class="cat-ex">Rowan Flowers</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Nail Tech Business</p>
   <h1>Nail Tech Business Name Generator</h1>
   <p>Nail tech names live on Instagram bios, booking links and the tiny logo on a price list.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Nail technician business offering manicures, gel extensions and nail art by appointment")+'&style=compound'">
-    <input id="cat-kw" value="nails, manicure, nail art" aria-label="Keywords for your nail tech business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="nails, manicure, nail art" aria-label="Keywords for your nail tech business">
+    <input type="hidden" name="desc" value="Nail technician business offering manicures, gel extensions and nail art by appointment">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate nail tech business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your nail tech business</h2>
-  <p>Nail tech names live on Instagram bios, booking links and the tiny logo on a price list. Polish, lacquer and gloss words read instantly, and a personal, pretty name suits a one-chair business that may grow into a studio. Generate options below and check each fits a social handle.</p>
+  <p>Polish, lacquer and gloss words read instantly, and a personal, pretty name suits a one-chair business that may grow into a studio. Generate options below and check each fits a social handle.</p>
   <h2>Nail Tech Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Polish &amp; Fern</div><div class="cat-ex">Lacquer Lane</div><div class="cat-ex">The Gloss Nail Room</div><div class="cat-ex">Fernnail Studio</div><div class="cat-ex">Polishmere</div><div class="cat-ex">Tip &amp; Tint</div><div class="cat-ex">The Lacquer Atelier</div><div class="cat-ex">Glosshaven Nails</div><div class="cat-ex">Nailfern Co</div><div class="cat-ex">Velvet Tip Studio</div><div class="cat-ex">Polishgrove</div><div class="cat-ex">The Nail Society</div><div class="cat-ex">Lacquerline</div><div class="cat-ex">Marigold Nails</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

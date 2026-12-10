@@ -1,3 +1,6 @@
+## Latest: R-069 category form deep-link fix (2026-12-10)
+- Plain GET form (action=app.html, keywords+hidden desc/style) replaces broken inline onsubmit (quote-truncated attribute). Intro duplication + footer arrow wrap fixed. 130 pages regenerated, sitemap identical 137. Chrome re-test pending.
+
 ## Latest: R-068 sitemap resubmitted in GSC (2026-12-10)
 - Owner resubmitted sitemap in GSC — showing 137 pages. Bing resubmission unconfirmed. Watch indexing + GA4.
 

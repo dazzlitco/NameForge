@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Print on Demand Business</p>
   <h1>Print on Demand Business Name Generator</h1>
   <p>Print on demand names compete in a feed, not on a high street — the name sits under every product thumbnail and on every parcel.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Print on demand business selling custom printed apparel, posters and merch through an online store")+'&style=brandable'">
-    <input id="cat-kw" value="print, merch, apparel" aria-label="Keywords for your print on demand business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="print, merch, apparel" aria-label="Keywords for your print on demand business">
+    <input type="hidden" name="desc" value="Print on demand business selling custom printed apparel, posters and merch through an online store">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate print on demand business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your print on demand business</h2>
-  <p>Print on demand names compete in a feed, not on a high street — the name sits under every product thumbnail and on every parcel. Ink, press and studio words signal made-to-order craft, while a short coined name lets you expand beyond tees. Generate options below and picture each one as a storefront banner.</p>
+  <p>Ink, press and studio words signal made-to-order craft, while a short coined name lets you expand beyond tees. Generate options below and picture each one as a storefront banner.</p>
   <h2>Print on Demand Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Inkfern Studio</div><div class="cat-ex">Presshaven</div><div class="cat-ex">The Printed Lark</div><div class="cat-ex">Inkline Supply</div><div class="cat-ex">Fernpress Co</div><div class="cat-ex">Printmere</div><div class="cat-ex">The Ink Atelier</div><div class="cat-ex">Boldprint Studio</div><div class="cat-ex">Paperpress Co</div><div class="cat-ex">Inkandivy</div><div class="cat-ex">Printgrove</div><div class="cat-ex">The Merch Room</div><div class="cat-ex">Press &amp; Pine</div><div class="cat-ex">Inkora Studio</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

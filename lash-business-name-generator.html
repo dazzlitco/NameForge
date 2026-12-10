@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Lash Business</p>
   <h1>Lash Business Name Generator</h1>
   <p>Lash business names live on Instagram grids and booking apps, so flutter, wink and velvet words do the heavy lifting.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Lash business offering eyelash extensions, lifts and brow services in a chic studio")+'&style=evocative'">
-    <input id="cat-kw" value="lashes, lash extensions, brows" aria-label="Keywords for your lash business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="lashes, lash extensions, brows" aria-label="Keywords for your lash business">
+    <input type="hidden" name="desc" value="Lash business offering eyelash extensions, lifts and brow services in a chic studio">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate lash business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your lash business</h2>
-  <p>Lash business names live on Instagram grids and booking apps, so flutter, wink and velvet words do the heavy lifting. Chic and short wins in this category. Generate options below and picture each over a close-up photo of a fresh set — that is how clients will meet it.</p>
+  <p>Chic and short wins in this category. Generate options below and picture each over a close-up photo of a fresh set — that is how clients will meet it.</p>
   <h2>Lash Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Velvet Flutter Lashes</div><div class="cat-ex">Winkhaven</div><div class="cat-ex">The Lash Atelier</div><div class="cat-ex">Opaline Lash Co</div><div class="cat-ex">Fern &amp; Flutter</div><div class="cat-ex">Gilded Wink Studio</div><div class="cat-ex">Lashmere</div><div class="cat-ex">The Flutter Room</div><div class="cat-ex">Blush Lash Bar</div><div class="cat-ex">Solenne Lash Co</div><div class="cat-ex">Flutterhaven</div><div class="cat-ex">Pearl Wink Studio</div><div class="cat-ex">The Lash Lounge Co</div><div class="cat-ex">Marigold Lashes</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

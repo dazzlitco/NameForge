@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Yoga Studio</p>
   <h1>Yoga Studio Name Generator</h1>
   <p>Yoga names are read on timetables and studio windows, and they should lower the shoulders on sight.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Yoga studio offering calm, welcoming classes for all levels in a light-filled space")+'&style=evocative'">
-    <input id="cat-kw" value="yoga, meditation, wellness" aria-label="Keywords for your yoga studio">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="yoga, meditation, wellness" aria-label="Keywords for your yoga studio">
+    <input type="hidden" name="desc" value="Yoga studio offering calm, welcoming classes for all levels in a light-filled space">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate yoga studio names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your yoga studio</h2>
-  <p>Yoga names are read on timetables and studio windows, and they should lower the shoulders on sight. Fern, lotus, breath and haven words promise calm. Generate options below and test each as a class announcement in a quiet room.</p>
+  <p>Fern, lotus, breath and haven words promise calm. Generate options below and test each as a class announcement in a quiet room.</p>
   <h2>Yoga Studio name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Fern &amp; Breath Yoga</div><div class="cat-ex">Lotushaven Studio</div><div class="cat-ex">The Quiet Room Yoga</div><div class="cat-ex">Willowfern Yoga Co</div><div class="cat-ex">Marigold Yoga Studio</div><div class="cat-ex">Breathmere</div><div class="cat-ex">Opaline Yoga</div><div class="cat-ex">Fernwood Yoga Co</div><div class="cat-ex">The Lotus Atelier</div><div class="cat-ex">Northbreath Yoga</div><div class="cat-ex">Havenflow Studio</div><div class="cat-ex">Rowan Yoga Co</div><div class="cat-ex">Brightbreath Yoga</div><div class="cat-ex">Solenne Yoga</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

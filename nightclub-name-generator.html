@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Nightclub</p>
   <h1>Nightclub Name Generator</h1>
   <p>Nightclub names are shouted over bass, typed into group chats and lit in neon.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Nightclub hosting DJs, dancing and late-night events with a bold, electric atmosphere")+'&style=brandable'">
-    <input id="cat-kw" value="nightclub, club, nightlife" aria-label="Keywords for your nightclub">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="nightclub, club, nightlife" aria-label="Keywords for your nightclub">
+    <input type="hidden" name="desc" value="Nightclub hosting DJs, dancing and late-night events with a bold, electric atmosphere">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate nightclub names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your nightclub</h2>
-  <p>Nightclub names are shouted over bass, typed into group chats and lit in neon. Short, electric and ownable wins — the name is a destination, not a description. Generate options below and test each as a neon sign and a taxi destination.</p>
+  <p>Short, electric and ownable wins — the name is a destination, not a description. Generate options below and test each as a neon sign and a taxi destination.</p>
   <h2>Nightclub name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Nocturne Fern</div><div class="cat-ex">Velvet Pulse Club</div><div class="cat-ex">The Lowlight Club</div><div class="cat-ex">Fernnoir</div><div class="cat-ex">Pulsehaven</div><div class="cat-ex">The Gilded Bass</div><div class="cat-ex">Nocturneline</div><div class="cat-ex">Velvetgrove Club</div><div class="cat-ex">Fernpulse</div><div class="cat-ex">The Night Atelier</div><div class="cat-ex">Pulsemere</div><div class="cat-ex">Nocturne &amp; Fern</div><div class="cat-ex">The Velvet Static</div><div class="cat-ex">Fernnocturne Club</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

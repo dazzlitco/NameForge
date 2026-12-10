@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Wedding Planner</p>
   <h1>Wedding Planner Name Generator</h1>
   <p>Wedding planner names are judged on Instagram grids and proposal decks, so romance and competence must show together.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Wedding planner designing and coordinating elegant, personal weddings from first idea to last dance")+'&style=evocative'">
-    <input id="cat-kw" value="wedding planning, weddings, bridal" aria-label="Keywords for your wedding planner">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="wedding planning, weddings, bridal" aria-label="Keywords for your wedding planner">
+    <input type="hidden" name="desc" value="Wedding planner designing and coordinating elegant, personal weddings from first idea to last dance">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate wedding planner names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your wedding planner</h2>
-  <p>Wedding planner names are judged on Instagram grids and proposal decks, so romance and competence must show together. Vow, aisle, fern and atelier words promise both. Generate options below and picture each on a wedding-day timeline handed to a nervous couple.</p>
+  <p>Vow, aisle, fern and atelier words promise both. Generate options below and picture each on a wedding-day timeline handed to a nervous couple.</p>
   <h2>Wedding Planner name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Vow &amp; Fern</div><div class="cat-ex">The Aisle Atelier</div><div class="cat-ex">Marigold Weddings Co</div><div class="cat-ex">Fernwood Wedding Co</div><div class="cat-ex">Gilded Vow Events</div><div class="cat-ex">Hartley Weddings</div><div class="cat-ex">The Wedding Atelier</div><div class="cat-ex">Rowan &amp; Ribbon Weddings</div><div class="cat-ex">Opaline Weddings</div><div class="cat-ex">Fern &amp; Vow Studio</div><div class="cat-ex">The Bridal Atelier</div><div class="cat-ex">Willow Vow Co</div><div class="cat-ex">Everfern Weddings</div><div class="cat-ex">The Vow Room</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

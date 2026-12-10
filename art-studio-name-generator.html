@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Art Studio</p>
   <h1>Art Studio Name Generator</h1>
   <p>Art studio names are pinned to workshop posters and said by students recommending a class.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Art studio offering classes, workshops and creative space for painters of all levels")+'&style=evocative'">
-    <input id="cat-kw" value="art studio, classes, painting" aria-label="Keywords for your art studio">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="art studio, classes, painting" aria-label="Keywords for your art studio">
+    <input type="hidden" name="desc" value="Art studio offering classes, workshops and creative space for painters of all levels">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate art studio names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your art studio</h2>
-  <p>Art studio names are pinned to workshop posters and said by students recommending a class. Canvas, pigment, atelier and fern words promise creative permission, and a name with gallery polish can grow into exhibitions and commissions. Generate options below and test each on a workshop poster.</p>
+  <p>Canvas, pigment, atelier and fern words promise creative permission, and a name with gallery polish can grow into exhibitions and commissions. Generate options below and test each on a workshop poster.</p>
   <h2>Art Studio name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Canvas &amp; Fern Studio</div><div class="cat-ex">Pigmentmere</div><div class="cat-ex">The Atelier Room</div><div class="cat-ex">Ferncanvas Art Co</div><div class="cat-ex">Canvasline Studio</div><div class="cat-ex">Pigment &amp; Fern</div><div class="cat-ex">The Art Atelier</div><div class="cat-ex">Fernpigment Studio</div><div class="cat-ex">Canvashaven</div><div class="cat-ex">Pigmentgrove Art</div><div class="cat-ex">The Canvas Society</div><div class="cat-ex">Fern &amp; Pigment Studio</div><div class="cat-ex">Canvasmere</div><div class="cat-ex">Marigold Canvas</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Bar</p>
   <h1>Bar Name Generator</h1>
   <p>Bar names carry atmosphere: velvet-and-ledger names promise speakeasy polish, while a single bold word promises a scene.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Cocktail bar and lounge with craft drinks, moody lighting and a late-night crowd")+'&style=evocative'">
-    <input id="cat-kw" value="bar, cocktails, lounge" aria-label="Keywords for your bar">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="bar, cocktails, lounge" aria-label="Keywords for your bar">
+    <input type="hidden" name="desc" value="Cocktail bar and lounge with craft drinks, moody lighting and a late-night crowd">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate bar names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your bar</h2>
-  <p>Bar names carry atmosphere: velvet-and-ledger names promise speakeasy polish, while a single bold word promises a scene. Whatever the mood, the name has to survive a noisy room, a taxi driver and a group chat. Generate a set below and say each one as directions — &#x27;meet me at ___&#x27; is the real test.</p>
+  <p>Whatever the mood, the name has to survive a noisy room, a taxi driver and a group chat. Generate a set below and say each one as directions — &#x27;meet me at ___&#x27; is the real test.</p>
   <h2>Bar name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Velvet Ledger</div><div class="cat-ex">The Gilded Key</div><div class="cat-ex">Nocturne Bar</div><div class="cat-ex">Copper &amp; Rye</div><div class="cat-ex">The Lowlight</div><div class="cat-ex">Marigold Room</div><div class="cat-ex">Ember &amp; Oak</div><div class="cat-ex">The Tipsy Fern</div><div class="cat-ex">Vesper Lane</div><div class="cat-ex">Smoke Signal Bar</div><div class="cat-ex">The Nightjar</div><div class="cat-ex">Auric Lounge</div><div class="cat-ex">Juniper &amp; Smoke</div><div class="cat-ex">The Velvet Hour</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

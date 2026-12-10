@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Massage Therapy Business</p>
   <h1>Massage Therapy Business Name Generator</h1>
   <p>Massage names are booked by people seeking relief, so calm and competence must land together.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Massage therapy practice offering relaxing and therapeutic treatments in a calm studio")+'&style=evocative'">
-    <input id="cat-kw" value="massage, therapy, wellness" aria-label="Keywords for your massage therapy business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="massage, therapy, wellness" aria-label="Keywords for your massage therapy business">
+    <input type="hidden" name="desc" value="Massage therapy practice offering relaxing and therapeutic treatments in a calm studio">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate massage therapy business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your massage therapy business</h2>
-  <p>Massage names are booked by people seeking relief, so calm and competence must land together. Haven, fern, stone and flow words promise restoration. Generate options below and test each on a treatment menu.</p>
+  <p>Haven, fern, stone and flow words promise restoration. Generate options below and test each on a treatment menu.</p>
   <h2>Massage Therapy Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Havenflow Massage</div><div class="cat-ex">Fern &amp; Stone Massage Co</div><div class="cat-ex">Willowhaven Therapy</div><div class="cat-ex">Marigold Massage Studio</div><div class="cat-ex">Breathmere Massage</div><div class="cat-ex">Opaline Therapy Co</div><div class="cat-ex">Fernwood Massage</div><div class="cat-ex">The Quiet Room Massage</div><div class="cat-ex">Northflow Therapy</div><div class="cat-ex">Rowan Massage Co</div><div class="cat-ex">Brightbreath Massage</div><div class="cat-ex">Solenne Therapy</div><div class="cat-ex">Havenstone Massage</div><div class="cat-ex">Fernflow Studio</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

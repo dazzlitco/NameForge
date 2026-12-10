@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Car Detailing Business</p>
   <h1>Car Detailing Business Name Generator</h1>
   <p>Detailing names are judged on before-and-after photos and glossy paintwork, so shine and precision should be in the words.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Car detailing business restoring paintwork and interiors to showroom condition")+'&style=compound'">
-    <input id="cat-kw" value="car detailing, valeting, polish" aria-label="Keywords for your car detailing business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="car detailing, valeting, polish" aria-label="Keywords for your car detailing business">
+    <input type="hidden" name="desc" value="Car detailing business restoring paintwork and interiors to showroom condition">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate car detailing business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your car detailing business</h2>
-  <p>Detailing names are judged on before-and-after photos and glossy paintwork, so shine and precision should be in the words. Gloss, gleam, studio and haven words promise the finish. Generate options below and test each beside a mirror-finish bonnet shot.</p>
+  <p>Gloss, gleam, studio and haven words promise the finish. Generate options below and test each beside a mirror-finish bonnet shot.</p>
   <h2>Car Detailing Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Glosshaven Detailing</div><div class="cat-ex">Gleammere Auto Studio</div><div class="cat-ex">Northgloss Detailing Co</div><div class="cat-ex">Fernwood Auto Spa</div><div class="cat-ex">Brightgleam Detailing</div><div class="cat-ex">Rowan Auto Studio</div><div class="cat-ex">Shinehaven Co</div><div class="cat-ex">Stonebridge Detailing</div><div class="cat-ex">Swiftgloss Co</div><div class="cat-ex">Elmcrest Auto Spa</div><div class="cat-ex">Puregleam Detailing</div><div class="cat-ex">Havengloss Studio</div><div class="cat-ex">Northshine Co</div><div class="cat-ex">Fernshine Detailing</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

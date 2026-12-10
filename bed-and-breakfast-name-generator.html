@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Bed and Breakfast</p>
   <h1>Bed and Breakfast Name Generator</h1>
   <p>Bed and breakfast names are chosen from booking-site thumbnails and remembered as &#x27;that lovely place.&#x27; House, cottage, fern and haven words promise warmth, and the name often becomes the property&#x27;s identity for decades.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Bed and breakfast offering cosy rooms, home-cooked breakfasts and warm local hospitality")+'&style=evocative'">
-    <input id="cat-kw" value="bed and breakfast, guesthouse, stay" aria-label="Keywords for your bed and breakfast">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="bed and breakfast, guesthouse, stay" aria-label="Keywords for your bed and breakfast">
+    <input type="hidden" name="desc" value="Bed and breakfast offering cosy rooms, home-cooked breakfasts and warm local hospitality">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate bed and breakfast names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your bed and breakfast</h2>
-  <p>Bed and breakfast names are chosen from booking-site thumbnails and remembered as &#x27;that lovely place.&#x27; House, cottage, fern and haven words promise warmth, and the name often becomes the property&#x27;s identity for decades. Generate options below and test each on a booking listing.</p>
+  <p>Generate options below and test each on a booking listing.</p>
   <h2>Bed and Breakfast name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Fernwood House B&amp;B</div><div class="cat-ex">The Cosy Fern</div><div class="cat-ex">Havenmere Guesthouse</div><div class="cat-ex">Fern Cottage Stays</div><div class="cat-ex">The Breakfast Room</div><div class="cat-ex">Willowhaven B&amp;B</div><div class="cat-ex">Fernline House</div><div class="cat-ex">The Gilded Cottage</div><div class="cat-ex">Haven &amp; Fern Stays</div><div class="cat-ex">Fernwood Guesthouse</div><div class="cat-ex">The Morning Fern</div><div class="cat-ex">Cottagegrove B&amp;B</div><div class="cat-ex">Fernmere House</div><div class="cat-ex">Marigold Haven B&amp;B</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

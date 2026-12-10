@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Vacation Rental Business</p>
   <h1>Vacation Rental Business Name Generator</h1>
   <p>Vacation rental names are read on listing platforms beside a hundred similar homes, so character must show in the title.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Vacation rental business offering beautiful holiday homes and short stays with hotel-level care")+'&style=evocative'">
-    <input id="cat-kw" value="vacation rental, holiday home, airbnb" aria-label="Keywords for your vacation rental business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="vacation rental, holiday home, airbnb" aria-label="Keywords for your vacation rental business">
+    <input type="hidden" name="desc" value="Vacation rental business offering beautiful holiday homes and short stays with hotel-level care">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate vacation rental business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your vacation rental business</h2>
-  <p>Vacation rental names are read on listing platforms beside a hundred similar homes, so character must show in the title. Cottage, haven, fern and house words promise the escape. Generate options below and picture each as a listing headline.</p>
+  <p>Cottage, haven, fern and house words promise the escape. Generate options below and picture each as a listing headline.</p>
   <h2>Vacation Rental Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Fernwood Cottage Stays</div><div class="cat-ex">Willowhaven Retreats</div><div class="cat-ex">The Gilded Fern Stays</div><div class="cat-ex">Rowan House Retreats</div><div class="cat-ex">Marigold Cottage Co</div><div class="cat-ex">Stonehaven Stays</div><div class="cat-ex">Bramblewood Retreats</div><div class="cat-ex">Opaline Stays</div><div class="cat-ex">Fernmere Retreats</div><div class="cat-ex">Northgate Stays</div><div class="cat-ex">Havenbrook Retreats</div><div class="cat-ex">The Willow Cottage Co</div><div class="cat-ex">Elmcrest Stays</div><div class="cat-ex">Brightfern Retreats</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

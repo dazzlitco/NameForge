@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Music Band</p>
   <h1>Music Band Name Generator</h1>
   <p>Band names are shouted in venues, typed into streaming apps and printed on posters, so character and spellability fight for first place.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Music band writing and performing original songs with a distinctive sound and live energy")+'&style=phrase'">
-    <input id="cat-kw" value="band, music, songs" aria-label="Keywords for your music band">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="band, music, songs" aria-label="Keywords for your music band">
+    <input type="hidden" name="desc" value="Music band writing and performing original songs with a distinctive sound and live energy">
+    <input type="hidden" name="style" value="phrase">
     <button class="btn cat-go" type="submit">Generate music band names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your music band</h2>
-  <p>Band names are shouted in venues, typed into streaming apps and printed on posters, so character and spellability fight for first place. A short phrase with an image in it travels furthest. Generate options below and test each as a stage introduction — &#x27;please welcome ___&#x27; should land.</p>
+  <p>A short phrase with an image in it travels furthest. Generate options below and test each as a stage introduction — &#x27;please welcome ___&#x27; should land.</p>
   <h2>Music Band name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Fern &amp; Frequency</div><div class="cat-ex">The Velvet Static</div><div class="cat-ex">Northbound Echo</div><div class="cat-ex">Marigold Parade</div><div class="cat-ex">The Paper Moons</div><div class="cat-ex">Emberline</div><div class="cat-ex">Willow &amp; the Wires</div><div class="cat-ex">The Golden Hour Club</div><div class="cat-ex">Static Fern</div><div class="cat-ex">Rowan Skyline</div><div class="cat-ex">The Night Ferns</div><div class="cat-ex">Copperfield Parade</div><div class="cat-ex">Lowlight Society</div><div class="cat-ex">The Fern Parade</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

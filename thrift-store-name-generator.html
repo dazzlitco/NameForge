@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Thrift Store</p>
   <h1>Thrift Store Name Generator</h1>
   <p>Thrift store names signal treasure-hunting, not leftovers.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Thrift store selling curated secondhand clothing, furniture and vintage finds")+'&style=evocative'">
-    <input id="cat-kw" value="thrift, vintage, secondhand" aria-label="Keywords for your thrift store">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="thrift, vintage, secondhand" aria-label="Keywords for your thrift store">
+    <input type="hidden" name="desc" value="Thrift store selling curated secondhand clothing, furniture and vintage finds">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate thrift store names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your thrift store</h2>
-  <p>Thrift store names signal treasure-hunting, not leftovers. Vintage, found, trove and pre-loved words promise curation and sustainability, and the name lives on price tags and Instagram hauls. Generate options below and test each as a haul caption.</p>
+  <p>Vintage, found, trove and pre-loved words promise curation and sustainability, and the name lives on price tags and Instagram hauls. Generate options below and test each as a haul caption.</p>
   <h2>Thrift Store name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Trove &amp; Fern</div><div class="cat-ex">The Found Room</div><div class="cat-ex">Vintagefern Thrift</div><div class="cat-ex">Pre-loved Lane</div><div class="cat-ex">Trovemere</div><div class="cat-ex">The Gilded Hanger Thrift</div><div class="cat-ex">Foundhaven</div><div class="cat-ex">Ferntrove Vintage</div><div class="cat-ex">The Second Story Shop</div><div class="cat-ex">Troveline</div><div class="cat-ex">Willow &amp; Found</div><div class="cat-ex">The Vintage Atelier</div><div class="cat-ex">Foundgrove Thrift</div><div class="cat-ex">Marigold Trove</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Catering Business</p>
   <h1>Catering Business Name Generator</h1>
   <p>Catering names are judged on proposals and tasting menus, so they should feel like the events you feed.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Catering business serving weddings, corporate events and parties with seasonal menus and polished service")+'&style=evocative'">
-    <input id="cat-kw" value="catering, events, food service" aria-label="Keywords for your catering business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="catering, events, food service" aria-label="Keywords for your catering business">
+    <input type="hidden" name="desc" value="Catering business serving weddings, corporate events and parties with seasonal menus and polished service">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate catering business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your catering business</h2>
-  <p>Catering names are judged on proposals and tasting menus, so they should feel like the events you feed. Gather, table, fig and thyme words promise polish and flavour together. Generate options below and picture each on a proposal for a client with a serious guest list.</p>
+  <p>Gather, table, fig and thyme words promise polish and flavour together. Generate options below and picture each on a proposal for a client with a serious guest list.</p>
   <h2>Catering Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Gather &amp; Fern Catering</div><div class="cat-ex">The Gilded Table</div><div class="cat-ex">Fig &amp; Thyme Catering Co</div><div class="cat-ex">Marigold Catering Co</div><div class="cat-ex">Fernwood Catering</div><div class="cat-ex">The Gathered Table Co</div><div class="cat-ex">Opaline Catering</div><div class="cat-ex">Hartley Catering Group</div><div class="cat-ex">Rowan &amp; Rye Catering</div><div class="cat-ex">The Catering Atelier</div><div class="cat-ex">Haven Table Co</div><div class="cat-ex">Brightgather Catering</div><div class="cat-ex">Ember &amp; Oak Catering</div><div class="cat-ex">Solenne Catering</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

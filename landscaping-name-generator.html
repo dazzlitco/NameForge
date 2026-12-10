@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Landscaping Business</p>
   <h1>Landscaping Business Name Generator</h1>
   <p>Landscaping names are read on trucks and garden gates, and they should promise the finished garden, not the mower.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Landscaping business designing and maintaining gardens and outdoor spaces")+'&style=compound'">
-    <input id="cat-kw" value="landscaping, gardens, outdoor" aria-label="Keywords for your landscaping business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="landscaping, gardens, outdoor" aria-label="Keywords for your landscaping business">
+    <input type="hidden" name="desc" value="Landscaping business designing and maintaining gardens and outdoor spaces">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate landscaping business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your landscaping business</h2>
-  <p>Landscaping names are read on trucks and garden gates, and they should promise the finished garden, not the mower. Fern, stone, grove and haven words paint the result. Generate options below and test each on a truck door in your neighbourhood.</p>
+  <p>Fern, stone, grove and haven words paint the result. Generate options below and test each on a truck door in your neighbourhood.</p>
   <h2>Landscaping Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Fernstone Gardens</div><div class="cat-ex">Grove &amp; Gravel</div><div class="cat-ex">Havenyard</div><div class="cat-ex">Stonefern Landscapes</div><div class="cat-ex">The Garden Atelier</div><div class="cat-ex">Elmcrest Outdoor</div><div class="cat-ex">Moss &amp; Mason</div><div class="cat-ex">Greenhaven Co</div><div class="cat-ex">Rowan Grove Gardens</div><div class="cat-ex">Terrafern</div><div class="cat-ex">The Outdoor Room Co</div><div class="cat-ex">Wildfern Landscapes</div><div class="cat-ex">Stonehaven Gardens</div><div class="cat-ex">Fernwood Outdoor</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

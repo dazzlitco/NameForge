@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Marketing Agency</p>
   <h1>Marketing Agency Name Generator</h1>
   <p>Agency names are judged by other marketers first — your name is your first case study.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Marketing agency helping brands grow with strategy, content and campaigns")+'&style=brandable'">
-    <input id="cat-kw" value="marketing, agency, creative" aria-label="Keywords for your marketing agency">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="marketing, agency, creative" aria-label="Keywords for your marketing agency">
+    <input type="hidden" name="desc" value="Marketing agency helping brands grow with strategy, content and campaigns">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate marketing agency names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your marketing agency</h2>
-  <p>Agency names are judged by other marketers first — your name is your first case study. Bold coined names signal creativity; partner names signal seniority. Generate options below and test each as a pitch-deck cover.</p>
+  <p>Bold coined names signal creativity; partner names signal seniority. Generate options below and test each as a pitch-deck cover.</p>
   <h2>Marketing Agency name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Brightfern Agency</div><div class="cat-ex">Northloop Creative</div><div class="cat-ex">Vantico Media</div><div class="cat-ex">Fern &amp; Fable</div><div class="cat-ex">Loopmere Studio</div><div class="cat-ex">Gilded Reach</div><div class="cat-ex">Marlow Creative</div><div class="cat-ex">Signalfern</div><div class="cat-ex">The Growth Atelier</div><div class="cat-ex">Kestrel Media</div><div class="cat-ex">Brightstack Agency</div><div class="cat-ex">Fernwick Creative</div><div class="cat-ex">Orbit &amp; Oak</div><div class="cat-ex">Clearreach Studio</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

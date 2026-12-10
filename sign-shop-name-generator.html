@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Sign Shop</p>
   <h1>Sign Shop Name Generator</h1>
   <p>Sign shop names are judged by the sign above their own door — your fascia is your portfolio.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Sign shop designing and producing shopfront signs, banners, vehicle graphics and displays")+'&style=compound'">
-    <input id="cat-kw" value="signs, signage, printing" aria-label="Keywords for your sign shop">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="signs, signage, printing" aria-label="Keywords for your sign shop">
+    <input type="hidden" name="desc" value="Sign shop designing and producing shopfront signs, banners, vehicle graphics and displays">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate sign shop names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your sign shop</h2>
-  <p>Sign shop names are judged by the sign above their own door — your fascia is your portfolio. Sign, print, display and studio words promise craft, and a bold, legible name proves the point before a customer walks in. Generate options below and test each as your own shopfront.</p>
+  <p>Sign, print, display and studio words promise craft, and a bold, legible name proves the point before a customer walks in. Generate options below and test each as your own shopfront.</p>
   <h2>Sign Shop name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Signhaven Studio</div><div class="cat-ex">Printline Signs</div><div class="cat-ex">The Sign Room</div><div class="cat-ex">Fernsign Co</div><div class="cat-ex">Displaymere</div><div class="cat-ex">Signline Studio</div><div class="cat-ex">The Sign Atelier</div><div class="cat-ex">Fernprint Signs</div><div class="cat-ex">Signgrove Co</div><div class="cat-ex">Print &amp; Fern Signs</div><div class="cat-ex">The Display Society</div><div class="cat-ex">Signmark Studio</div><div class="cat-ex">Fern &amp; Sign Co</div><div class="cat-ex">Marigold Signs</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

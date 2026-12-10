@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Esports Team</p>
   <h1>Esports Team Name Generator</h1>
   <p>Esports team names are chanted, abbreviated and printed on jerseys, so they need punch in two syllables or less.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Esports team competing in online leagues with players, coaching and a growing fan community")+'&style=brandable'">
-    <input id="cat-kw" value="esports, gaming team, competition" aria-label="Keywords for your esports team">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="esports, gaming team, competition" aria-label="Keywords for your esports team">
+    <input type="hidden" name="desc" value="Esports team competing in online leagues with players, coaching and a growing fan community">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate esports team names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your esports team</h2>
-  <p>Esports team names are chanted, abbreviated and printed on jerseys, so they need punch in two syllables or less. Predator, element and myth words carry competitive energy, and the short form matters as much as the full name. Generate options below and test each as a jersey chest print.</p>
+  <p>Predator, element and myth words carry competitive energy, and the short form matters as much as the full name. Generate options below and test each as a jersey chest print.</p>
   <h2>Esports Team name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Fernfury Esports</div><div class="cat-ex">Nightvale Gaming</div><div class="cat-ex">The Ember Wolves</div><div class="cat-ex">Frostline Esports</div><div class="cat-ex">Fernstrike</div><div class="cat-ex">Voidmere Gaming</div><div class="cat-ex">The Gilded Clutch</div><div class="cat-ex">Emberline Esports</div><div class="cat-ex">Frosthaven Gaming</div><div class="cat-ex">Fernvenom</div><div class="cat-ex">Nightgrove Esports</div><div class="cat-ex">The Pixel Predators</div><div class="cat-ex">Voidline Gaming</div><div class="cat-ex">Emberfern Esports</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

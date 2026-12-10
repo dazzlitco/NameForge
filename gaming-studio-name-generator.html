@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Gaming Studio</p>
   <h1>Gaming Studio Name Generator</h1>
   <p>Gaming studio names appear on splash screens, store pages and merch, and players remember the studios behind the games they love.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Indie gaming studio designing and publishing original video games for PC and console")+'&style=brandable'">
-    <input id="cat-kw" value="games, gaming studio, indie games" aria-label="Keywords for your gaming studio">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="games, gaming studio, indie games" aria-label="Keywords for your gaming studio">
+    <input type="hidden" name="desc" value="Indie gaming studio designing and publishing original video games for PC and console">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate gaming studio names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your gaming studio</h2>
-  <p>Gaming studio names appear on splash screens, store pages and merch, and players remember the studios behind the games they love. Playful, ownable and slightly mysterious beats descriptive — the games provide the meaning. Generate options below and picture each on a loading screen.</p>
+  <p>Playful, ownable and slightly mysterious beats descriptive — the games provide the meaning. Generate options below and picture each on a loading screen.</p>
   <h2>Gaming Studio name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Fernbyte Games</div><div class="cat-ex">Pixelhaven Studio</div><div class="cat-ex">The Play Room</div><div class="cat-ex">Bytegrove Games</div><div class="cat-ex">Fernpixel</div><div class="cat-ex">Lootmere Studio</div><div class="cat-ex">The Respawn Atelier</div><div class="cat-ex">Pixelfern Games</div><div class="cat-ex">Bytehaven</div><div class="cat-ex">Questline Studio</div><div class="cat-ex">Fernquest Games</div><div class="cat-ex">The Pixel Society</div><div class="cat-ex">Lootgrove</div><div class="cat-ex">Byte &amp; Fern Games</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

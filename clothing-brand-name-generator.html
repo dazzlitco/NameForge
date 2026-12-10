@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Clothing Brand</p>
   <h1>Clothing Brand Name Generator</h1>
   <p>A clothing brand name is printed on every label, tag and parcel you ship, so it needs to look as good as it sounds.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Clothing brand designing everyday apparel with a clean, modern identity for online and retail sales")+'&style=brandable'">
-    <input id="cat-kw" value="clothing, fashion, apparel" aria-label="Keywords for your clothing brand">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="clothing, fashion, apparel" aria-label="Keywords for your clothing brand">
+    <input type="hidden" name="desc" value="Clothing brand designing everyday apparel with a clean, modern identity for online and retail sales">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate clothing brand names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your clothing brand</h2>
-  <p>A clothing brand name is printed on every label, tag and parcel you ship, so it needs to look as good as it sounds. The strongest labels are short, ownable and slightly abstract — they let the clothes define the meaning. Generate brandable options below, ranked by fit with live .com checks, and imagine each one woven into a neck label.</p>
+  <p>The strongest labels are short, ownable and slightly abstract — they let the clothes define the meaning. Generate brandable options below, ranked by fit with live .com checks, and imagine each one woven into a neck label.</p>
   <h2>Clothing Brand name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Velourine</div><div class="cat-ex">Norththread</div><div class="cat-ex">Marlo &amp; Vale</div><div class="cat-ex">Threadhaven</div><div class="cat-ex">Kestrel Supply</div><div class="cat-ex">Loomara</div><div class="cat-ex">Fable &amp; Fern</div><div class="cat-ex">Ardenwear</div><div class="cat-ex">Solstice Supply</div><div class="cat-ex">Vantico</div><div class="cat-ex">Hemline Society</div><div class="cat-ex">Ora Apparel</div><div class="cat-ex">Fieldstone Co</div><div class="cat-ex">Miralune</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

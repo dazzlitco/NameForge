@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Tattoo Shop</p>
   <h1>Tattoo Shop Name Generator</h1>
   <p>Tattoo shop names are read on studio windows and artist portfolios, and they set the style before the needle buzzes.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Tattoo studio creating custom tattoos in a clean, artistic space with resident and guest artists")+'&style=compound'">
-    <input id="cat-kw" value="tattoo, ink, studio" aria-label="Keywords for your tattoo shop">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="tattoo, ink, studio" aria-label="Keywords for your tattoo shop">
+    <input type="hidden" name="desc" value="Tattoo studio creating custom tattoos in a clean, artistic space with resident and guest artists">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate tattoo shop names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your tattoo shop</h2>
-  <p>Tattoo shop names are read on studio windows and artist portfolios, and they set the style before the needle buzzes. Ink, needle, rose and anchor words signal craft; a collective name signals a crew. Generate options below and picture each stencilled on the studio glass.</p>
+  <p>Ink, needle, rose and anchor words signal craft; a collective name signals a crew. Generate options below and picture each stencilled on the studio glass.</p>
   <h2>Tattoo Shop name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Ink &amp; Fern Tattoo</div><div class="cat-ex">Velvet Needle Studio</div><div class="cat-ex">The Gilded Rose Tattoo</div><div class="cat-ex">Northink Collective</div><div class="cat-ex">Fernwood Tattoo Co</div><div class="cat-ex">Ember &amp; Ink</div><div class="cat-ex">The Tattoo Atelier</div><div class="cat-ex">Rowan Ink Studio</div><div class="cat-ex">Stonefern Tattoo</div><div class="cat-ex">Brightneedle Co</div><div class="cat-ex">Opaline Ink</div><div class="cat-ex">The Ink Room</div><div class="cat-ex">Hartley Tattoo Co</div><div class="cat-ex">Wildfern Ink</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

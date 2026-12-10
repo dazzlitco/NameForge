@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Web Design Agency</p>
   <h1>Web Design Agency Name Generator</h1>
   <p>Web design agency names are judged on their own homepage first, so the name is a portfolio piece.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Web design agency crafting beautiful, fast websites for brands and businesses")+'&style=brandable'">
-    <input id="cat-kw" value="web design, websites, digital studio" aria-label="Keywords for your web design agency">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="web design, websites, digital studio" aria-label="Keywords for your web design agency">
+    <input type="hidden" name="desc" value="Web design agency crafting beautiful, fast websites for brands and businesses">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate web design agency names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your web design agency</h2>
-  <p>Web design agency names are judged on their own homepage first, so the name is a portfolio piece. Bold coined names signal creativity; studio names signal craft. Generate options below and picture each in a browser tab and a pitch deck.</p>
+  <p>Bold coined names signal creativity; studio names signal craft. Generate options below and picture each in a browser tab and a pitch deck.</p>
   <h2>Web Design Agency name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Brightfern Studio</div><div class="cat-ex">Northloop Web Co</div><div class="cat-ex">Vantico Digital</div><div class="cat-ex">Fern &amp; Pixel</div><div class="cat-ex">Loopmere Studio</div><div class="cat-ex">Gilded Pixel Co</div><div class="cat-ex">Marlow Digital</div><div class="cat-ex">Signalfern Studio</div><div class="cat-ex">The Web Atelier</div><div class="cat-ex">Kestrel Digital</div><div class="cat-ex">Brightstack Studio</div><div class="cat-ex">Fernwick Digital</div><div class="cat-ex">Orbit &amp; Oak Studio</div><div class="cat-ex">Clearreach Digital</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

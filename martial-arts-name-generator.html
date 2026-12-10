@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Martial Arts School</p>
   <h1>Martial Arts School Name Generator</h1>
   <p>Martial arts school names are read by parents choosing a first class and adults choosing a discipline.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Martial arts school teaching discipline, fitness and self-defence to kids and adults")+'&style=compound'">
-    <input id="cat-kw" value="martial arts, dojo, training" aria-label="Keywords for your martial arts school">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="martial arts, dojo, training" aria-label="Keywords for your martial arts school">
+    <input type="hidden" name="desc" value="Martial arts school teaching discipline, fitness and self-defence to kids and adults">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate martial arts school names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your martial arts school</h2>
-  <p>Martial arts school names are read by parents choosing a first class and adults choosing a discipline. Dojo, academy, discipline and element words promise structure and respect, and the name ends up on uniforms and gradings. Generate options below and test each on a gi patch.</p>
+  <p>Dojo, academy, discipline and element words promise structure and respect, and the name ends up on uniforms and gradings. Generate options below and test each on a gi patch.</p>
   <h2>Martial Arts School name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Fern Dojo Academy</div><div class="cat-ex">Ironhaven Martial Arts</div><div class="cat-ex">The Discipline Room</div><div class="cat-ex">Strikeline Academy</div><div class="cat-ex">Fernstrike Dojo</div><div class="cat-ex">Ironmere Martial Arts</div><div class="cat-ex">The Dojo Atelier</div><div class="cat-ex">Strikegrove Academy</div><div class="cat-ex">Fernwood Martial Arts</div><div class="cat-ex">Ironline Dojo</div><div class="cat-ex">The Academy of Fern</div><div class="cat-ex">Strikemere</div><div class="cat-ex">Fern &amp; Iron Academy</div><div class="cat-ex">Dojohaven</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

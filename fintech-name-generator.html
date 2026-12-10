@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Fintech Startup</p>
   <h1>Fintech Startup Name Generator</h1>
   <p>Fintech names must sound safe enough for money and modern enough for an app icon.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Fintech startup building a modern payments and money management platform for businesses and consumers")+'&style=brandable'">
-    <input id="cat-kw" value="fintech, payments, finance app" aria-label="Keywords for your fintech startup">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="fintech, payments, finance app" aria-label="Keywords for your fintech startup">
+    <input type="hidden" name="desc" value="Fintech startup building a modern payments and money management platform for businesses and consumers">
+    <input type="hidden" name="style" value="brandable">
     <button class="btn cat-go" type="submit">Generate fintech startup names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your fintech startup</h2>
-  <p>Fintech names must sound safe enough for money and modern enough for an app icon. Short coined names with hard consonants signal infrastructure; softer sounds signal consumer friendliness. Generate brandable options below, ranked by fit with live .com availability, and test each in the sentence &#x27;pay with ___&#x27;.</p>
+  <p>Short coined names with hard consonants signal infrastructure; softer sounds signal consumer friendliness. Generate brandable options below, ranked by fit with live .com availability, and test each in the sentence &#x27;pay with ___&#x27;.</p>
   <h2>Fintech Startup name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Paymere</div><div class="cat-ex">Kovanta</div><div class="cat-ex">Ledgerfern</div><div class="cat-ex">Novapay Labs</div><div class="cat-ex">Clearledger</div><div class="cat-ex">Vaultmere</div><div class="cat-ex">Transora</div><div class="cat-ex">Fernpay</div><div class="cat-ex">Quantledger</div><div class="cat-ex">Brightvault</div><div class="cat-ex">Payhaven</div><div class="cat-ex">Nexledger</div><div class="cat-ex">Loopay</div><div class="cat-ex">Stonepay Co</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

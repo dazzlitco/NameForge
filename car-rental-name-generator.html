@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Car Rental Business</p>
   <h1>Car Rental Business Name Generator</h1>
   <p>Car rental names are chosen at airport counters and search results under time pressure.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Car rental business offering clean, reliable hire cars with simple booking and fair pricing")+'&style=compound'">
-    <input id="cat-kw" value="car rental, hire cars, vehicles" aria-label="Keywords for your car rental business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="car rental, hire cars, vehicles" aria-label="Keywords for your car rental business">
+    <input type="hidden" name="desc" value="Car rental business offering clean, reliable hire cars with simple booking and fair pricing">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate car rental business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your car rental business</h2>
-  <p>Car rental names are chosen at airport counters and search results under time pressure. Drive, road, go and fleet words promise movement, and trust cues separate you from the big chains&#x27; shadows. Generate options below and test each on a rental desk sign.</p>
+  <p>Drive, road, go and fleet words promise movement, and trust cues separate you from the big chains&#x27; shadows. Generate options below and test each on a rental desk sign.</p>
   <h2>Car Rental Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Drivehaven Rentals</div><div class="cat-ex">Roadline Car Hire</div><div class="cat-ex">The Drive Room</div><div class="cat-ex">Fernwheel Rentals</div><div class="cat-ex">Drivemere</div><div class="cat-ex">Roadgrove Car Rental</div><div class="cat-ex">The Fleet Atelier</div><div class="cat-ex">Fernroad Rentals</div><div class="cat-ex">Driveline Co</div><div class="cat-ex">Roadhaven Hire</div><div class="cat-ex">The Go Society Rentals</div><div class="cat-ex">Fernfleet</div><div class="cat-ex">Drivemark Rentals</div><div class="cat-ex">Marigold Motors Hire</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

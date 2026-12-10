@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Food Truck</p>
   <h1>Food Truck Name Generator</h1>
   <p>A food truck name is read at speed, from across a car park, often in a queue.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Food truck serving bold street food at markets, festivals and office parks, fast and fun")+'&style=compound'">
-    <input id="cat-kw" value="food truck, street food, kitchen" aria-label="Keywords for your food truck">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="food truck, street food, kitchen" aria-label="Keywords for your food truck">
+    <input type="hidden" name="desc" value="Food truck serving bold street food at markets, festivals and office parks, fast and fun">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate food truck names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your food truck</h2>
-  <p>A food truck name is read at speed, from across a car park, often in a queue. Bold, short and appetite-led wins: a flavour word plus a motion word is the classic recipe. Generate options below and test each one at a glance — if it needs explaining, the queue has already moved on.</p>
+  <p>Bold, short and appetite-led wins: a flavour word plus a motion word is the classic recipe. Generate options below and test each one at a glance — if it needs explaining, the queue has already moved on.</p>
   <h2>Food Truck name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Smoke &amp; Roll</div><div class="cat-ex">Tacofern</div><div class="cat-ex">The Rolling Skillet</div><div class="cat-ex">Burgerhaven</div><div class="cat-ex">Noodle Nomad</div><div class="cat-ex">Grillmere</div><div class="cat-ex">Curb Appeal Eats</div><div class="cat-ex">Bao Down</div><div class="cat-ex">The Hungry Cart</div><div class="cat-ex">Sizzle Street</div><div class="cat-ex">Wrapstar Kitchen</div><div class="cat-ex">Ember Wheels</div><div class="cat-ex">Fork &amp; Fleet</div><div class="cat-ex">Sauceboss Truck</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

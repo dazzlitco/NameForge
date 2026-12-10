@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Furniture Store</p>
   <h1>Furniture Store Name Generator</h1>
   <p>Furniture store names sit on delivery vans, showroom fascias and the underside of pieces kept for decades.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Furniture store selling sofas, tables and bedroom pieces with a considered, quality feel")+'&style=evocative'">
-    <input id="cat-kw" value="furniture, home, interiors" aria-label="Keywords for your furniture store">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="furniture, home, interiors" aria-label="Keywords for your furniture store">
+    <input type="hidden" name="desc" value="Furniture store selling sofas, tables and bedroom pieces with a considered, quality feel">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate furniture store names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your furniture store</h2>
-  <p>Furniture store names sit on delivery vans, showroom fascias and the underside of pieces kept for decades. Oak, haven, house and atelier words promise quality and home, and the tone sets your price point before a customer sits down. Generate options below and picture each on a van.</p>
+  <p>Oak, haven, house and atelier words promise quality and home, and the tone sets your price point before a customer sits down. Generate options below and picture each on a van.</p>
   <h2>Furniture Store name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Oak &amp; Haven Furniture</div><div class="cat-ex">Fernwood House</div><div class="cat-ex">The Furniture Atelier</div><div class="cat-ex">Oakmere Living</div><div class="cat-ex">Havenline Furniture</div><div class="cat-ex">The Oak Room Co</div><div class="cat-ex">Fern &amp; Frame</div><div class="cat-ex">Househaven Furniture</div><div class="cat-ex">Oakgrove Living</div><div class="cat-ex">The Considered Home</div><div class="cat-ex">Framehaven</div><div class="cat-ex">Oakline Furniture</div><div class="cat-ex">Fernwood Living</div><div class="cat-ex">The Haven Atelier</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

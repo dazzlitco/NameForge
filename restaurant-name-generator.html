@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Restaurant</p>
   <h1>Restaurant Name Generator</h1>
   <p>Restaurant names set the price expectation before a guest sees the menu.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Restaurant serving seasonal dishes in a warm dining room, focused on fresh ingredients and memorable hospitality")+'&style=evocative'">
-    <input id="cat-kw" value="restaurant, kitchen, dining" aria-label="Keywords for your restaurant">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="restaurant, kitchen, dining" aria-label="Keywords for your restaurant">
+    <input type="hidden" name="desc" value="Restaurant serving seasonal dishes in a warm dining room, focused on fresh ingredients and memorable hospitality">
+    <input type="hidden" name="style" value="evocative">
     <button class="btn cat-go" type="submit">Generate restaurant names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your restaurant</h2>
-  <p>Restaurant names set the price expectation before a guest sees the menu. A hearth-and-harvest name promises comfort; a single coined word promises a chef with a point of view. Decide which promise you&#x27;re making, then generate names that keep it — NameLama checks every suggestion against the live domain registry so the name you fall for is one you can actually own.</p>
+  <p>A hearth-and-harvest name promises comfort; a single coined word promises a chef with a point of view. Decide which promise you&#x27;re making, then generate names that keep it — NameLama checks every suggestion against the live domain registry so the name you fall for is one you can actually own.</p>
   <h2>Restaurant name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Hearth &amp; Vine</div><div class="cat-ex">Saffron Table</div><div class="cat-ex">The Copper Pan</div><div class="cat-ex">Marrow &amp; Mint</div><div class="cat-ex">Olivefern</div><div class="cat-ex">Saltmere</div><div class="cat-ex">Juniper Room</div><div class="cat-ex">Emberline Kitchen</div><div class="cat-ex">The Gilded Fork</div><div class="cat-ex">Rowan &amp; Rye</div><div class="cat-ex">Vespa Dining</div><div class="cat-ex">Thymehaven</div><div class="cat-ex">Brasa Verde</div><div class="cat-ex">Lowland Table</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

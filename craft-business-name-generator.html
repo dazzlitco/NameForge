@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Craft Business</p>
   <h1>Craft Business Name Generator</h1>
   <p>Craft business names are read on market banners, hang tags and Instagram bios, and they should feel made by a person.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Craft business making and selling handmade pieces at markets and online")+'&style=compound'">
-    <input id="cat-kw" value="crafts, handmade, maker" aria-label="Keywords for your craft business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="crafts, handmade, maker" aria-label="Keywords for your craft business">
+    <input type="hidden" name="desc" value="Craft business making and selling handmade pieces at markets and online">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate craft business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your craft business</h2>
-  <p>Craft business names are read on market banners, hang tags and Instagram bios, and they should feel made by a person. Maker, handmade, fern and workshop words signal small-batch care, and a name that survives a product pivot keeps the business flexible. Generate options below and test each on a hang tag.</p>
+  <p>Maker, handmade, fern and workshop words signal small-batch care, and a name that survives a product pivot keeps the business flexible. Generate options below and test each on a hang tag.</p>
   <h2>Craft Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Maker &amp; Fern Crafts</div><div class="cat-ex">Handmadehaven</div><div class="cat-ex">The Craft Room Co</div><div class="cat-ex">Fernmaker Studio</div><div class="cat-ex">Craftmere</div><div class="cat-ex">Makerline Handmade</div><div class="cat-ex">The Craft Atelier</div><div class="cat-ex">Fernhandmade Co</div><div class="cat-ex">Craftgrove Studio</div><div class="cat-ex">Maker &amp; Pine</div><div class="cat-ex">The Handmade Society</div><div class="cat-ex">Ferncraft Co</div><div class="cat-ex">Makermere Crafts</div><div class="cat-ex">Marigold Maker</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

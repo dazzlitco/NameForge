@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Tutoring Business</p>
   <h1>Tutoring Business Name Generator</h1>
   <p>Tutoring names are chosen by parents and students together, so encouragement beats intimidation.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Tutoring business helping students build confidence and results with personal, expert teaching")+'&style=compound'">
-    <input id="cat-kw" value="tutoring, lessons, learning" aria-label="Keywords for your tutoring business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="tutoring, lessons, learning" aria-label="Keywords for your tutoring business">
+    <input type="hidden" name="desc" value="Tutoring business helping students build confidence and results with personal, expert teaching">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate tutoring business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your tutoring business</h2>
-  <p>Tutoring names are chosen by parents and students together, so encouragement beats intimidation. Bright, path, spark and haven words promise progress without pressure. Generate options below and test each in a parent&#x27;s sentence — &#x27;she goes to ___ on Tuesdays&#x27; should sound positive.</p>
+  <p>Bright, path, spark and haven words promise progress without pressure. Generate options below and test each in a parent&#x27;s sentence — &#x27;she goes to ___ on Tuesdays&#x27; should sound positive.</p>
   <h2>Tutoring Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Brightpath Tutoring</div><div class="cat-ex">Sparkhaven Learning</div><div class="cat-ex">Fernwood Tutors</div><div class="cat-ex">The Learning Atelier</div><div class="cat-ex">Northstar Tutoring Co</div><div class="cat-ex">Brightfern Education</div><div class="cat-ex">Pathwise Tutors</div><div class="cat-ex">The Study Room Co</div><div class="cat-ex">Rowan Learning</div><div class="cat-ex">Spark &amp; Fern</div><div class="cat-ex">Havenpath Tutoring</div><div class="cat-ex">Brightmere Learning</div><div class="cat-ex">The Tutor Atelier</div><div class="cat-ex">Fernpath Education</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

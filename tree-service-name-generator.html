@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Tree Service</p>
   <h1>Tree Service Name Generator</h1>
   <p>Tree service names are judged on a truck, a chipper and a quote sheet.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Tree service providing pruning, removal and arborist care for homes and commercial sites")+'&style=compound'">
-    <input id="cat-kw" value="tree care, arborist, pruning" aria-label="Keywords for your tree service">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="tree care, arborist, pruning" aria-label="Keywords for your tree service">
+    <input type="hidden" name="desc" value="Tree service providing pruning, removal and arborist care for homes and commercial sites">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate tree service names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your tree service</h2>
-  <p>Tree service names are judged on a truck, a chipper and a quote sheet. Canopy, oak, arbor and crown words signal expertise, and a professional tone reassures customers handing you a chainsaw near their roof. Generate options below and picture each on a truck door.</p>
+  <p>Canopy, oak, arbor and crown words signal expertise, and a professional tone reassures customers handing you a chainsaw near their roof. Generate options below and picture each on a truck door.</p>
   <h2>Tree Service name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Canopy &amp; Fern</div><div class="cat-ex">Oakmere Tree Care</div><div class="cat-ex">The Arbor Room</div><div class="cat-ex">Crownline Trees</div><div class="cat-ex">Fernwood Arborists</div><div class="cat-ex">Canopyhaven</div><div class="cat-ex">Oakline Tree Co</div><div class="cat-ex">The Pruning Society</div><div class="cat-ex">Arbormere</div><div class="cat-ex">Crownfern Tree Care</div><div class="cat-ex">Oakgrove Services</div><div class="cat-ex">Canopyline</div><div class="cat-ex">The Tree Atelier</div><div class="cat-ex">Ferncrown Trees</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>

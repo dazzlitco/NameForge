@@ -15,15 +15,17 @@
   <p class="cat-crumb"><a href="index.html">Home</a> · <a href="name-generators.html">Name Generators</a> · Cleaning Business</p>
   <h1>Cleaning Business Name Generator</h1>
   <p>Cleaning names sell trust at the front door.</p>
-  <form class="cat-form" onsubmit="event.preventDefault();var kw=document.getElementById('cat-kw').value;location.href='app.html?keywords='+encodeURIComponent(kw)+'&desc='+encodeURIComponent("Cleaning business offering reliable home and office cleaning with trusted, vetted cleaners")+'&style=compound'">
-    <input id="cat-kw" value="cleaning, home services, fresh" aria-label="Keywords for your cleaning business">
+  <form class="cat-form" action="app.html" method="get">
+    <input id="cat-kw" name="keywords" value="cleaning, home services, fresh" aria-label="Keywords for your cleaning business">
+    <input type="hidden" name="desc" value="Cleaning business offering reliable home and office cleaning with trusted, vetted cleaners">
+    <input type="hidden" name="style" value="compound">
     <button class="btn cat-go" type="submit">Generate cleaning business names →</button>
   </form>
   <p class="micro cat-micro">Free · No account needed · Best-fit names first, available .coms highlighted</p>
 </section>
 <main class="prose cat-main">
   <h2>Naming your cleaning business</h2>
-  <p>Cleaning names sell trust at the front door. Fresh, sparkle and haven words promise the result; a local or founder name promises accountability. Generate options below and test each on a van door and a review profile — that&#x27;s where clients decide.</p>
+  <p>Fresh, sparkle and haven words promise the result; a local or founder name promises accountability. Generate options below and test each on a van door and a review profile — that&#x27;s where clients decide.</p>
   <h2>Cleaning Business name ideas to spark your own</h2>
   <p>Examples in the spirit of the category — inspiration only, availability not claimed. Generate fresh names above to see live .com checks.</p>
   <div class="cat-grid"><div class="cat-ex">Sparklehaven</div><div class="cat-ex">Freshfern Cleaning</div><div class="cat-ex">The Tidy Team</div><div class="cat-ex">Gleammere</div><div class="cat-ex">Purehome Cleaning Co</div><div class="cat-ex">Brightnest</div><div class="cat-ex">Spotless Society</div><div class="cat-ex">Fernfresh</div><div class="cat-ex">The Cleaning Atelier</div><div class="cat-ex">Shinehaven</div><div class="cat-ex">Pristine Row</div><div class="cat-ex">Tidyhaven Co</div><div class="cat-ex">Gleam &amp; Co</div><div class="cat-ex">Freshstart Cleaning</div></div>
@@ -66,7 +68,7 @@
       <a href="tech-startup-name-generator.html">Tech Startup Name Generator</a>
       <a href="etsy-shop-name-generator.html">Etsy Shop Name Generator</a>
       <a href="youtube-channel-name-generator.html">YouTube Channel Name Generator</a>
-      <a href="name-generators.html">All 130 Name Generators →</a>
+      <a href="name-generators.html">All 130 Name Generators&nbsp;→</a>
     </div>
     <div class="foot-col"><h4>Legal</h4>
       <a href="privacy.html">Privacy Policy</a>
