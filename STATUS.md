@@ -1,5 +1,5 @@
 # Namelix Clone / NameLama — STATUS
-Last updated: 2026-12-10 (R-052 live hang fix)
+Last updated: 2026-12-10 (R-053 speed/availability tuning)
 
 ## Current state
 - Repo: https://github.com/dazzlitco/NameLama (public, main; renamed from dazzlitco/Zeonym by owner 2026-12-10, old URL 301-redirects) — every build step pushed. Source at `~/workspace/namelix-site/` (static site, no build step).
@@ -15,10 +15,13 @@ Last updated: 2026-12-10 (R-052 live hang fix)
 - Domain Search (domain-search.html): 9-TLD live checker (.com/.net via Verisign RDAP; others honestly "unknown") + similar-names generator.
 - Privacy + Terms (privacy.html, terms.html): honest in-house drafts matching real data flows; lawyer pass still recommended before public launch.
 - Footer identical on all 6 pages: 4 link columns, Dazzlit credit line, "© 2026 NameLama. All rights reserved." bar.
-- Backend (functions/api/): generate.js v4 — multi-provider (9 providers via AI_PROVIDER/AI_MODEL; OpenRouter primary per user decision), 2–3 CONCURRENT model calls with 18s hard timeouts, no sequential top-up, RDAP checks capped to the subrequest budget (≤44 total), one response ranked available → unknown → taken (marked); domain.js — server RDAP batch (unconfirmed = "unknown", never guessed).
-- All CSS/JS references carry ?v=48 version strings (R-052 bump).
+- Backend (functions/api/): generate.js v5 (R-053) — multi-provider (9 providers via AI_PROVIDER/AI_MODEL; OpenRouter primary per user decision), 2–3 CONCURRENT names-only model calls (feedback is local now) with 18s hard timeouts + soft deadlines (proceed on ≥2 calls at 2.5s; RDAP stragglers unknown past 1.6s), pool ≈48 for count=24, RDAP checks capped so calls+checks ≤49 subrequests, availability-first coined-name prompt, one response ranked available → unknown → taken (marked). Measured live 2026-12-10: count=24 server 2.3–3.1s (was ~4.5s), available shown fitness 17/24 + coffee 12/24 final runs (was 1/24 + 8/24 baseline); yield varies by run. domain.js — server RDAP batch (unconfirmed = "unknown", never guessed).
+- All CSS/JS references carry ?v=49 version strings (R-053 bump). App results are globally ranked (available block first across batches), Cancel sits in the results header while generating, wizard generate footer is sticky (R-053).
 
-## Latest: R-052 live generation hang — diagnosed + fixed (2026-12-10)
+## Latest: R-053 tuning pass (2026-12-10) — see RECORD_REGISTER R-053 for measurements
+- Speed: names-only model output + soft deadlines; count=24 server ~4.5s → 2.3–3.1s live. Availability: bigger pool (48), coined-name prompt, near-dupe suppression; fitness 1/24 → 17/24 available final run, coffee 8/24 → 12/24. UX: global ranking insertion, results-area Cancel, sticky wizard generate footer. Commits 8bef779 + ed03c3f, ?v=49, live-verified API; Chrome perceived-timing check still parent's to run.
+
+## Earlier: R-052 live generation hang — diagnosed + fixed (2026-12-10)
 - Live test at namelama.pages.dev: generation stalled in "Ranking available names first…" (coffee shop 0 cards/6 min; fitness app 3 taken cards then stall). Root cause reproduced in jsdom: cards.js lookFor() used signed >> on an unsigned hash → negative icon index for ~50% of names → iconSVG threw inside renderBatch → startGenerate (no try/finally) left the spinner running forever. Fixed with unsigned >>> shifts.
 - Hardening: per-card render containment, owner-token batch loading, 21s hard deadline race on the AI fetch (never-settling fetch falls through to local names), guaranteed terminal state in finally, Generate→Cancel button with real cancellation, bounded local batching (attempts + wall-clock), RDAP/modal domain deadlines.
 - Also fixed: no Register link for registered domains in the modal; Save pill no longer overlaps Domains; mosaic 5 cols from 1100px; quality floor both paths (min 4 letters, generic-fragment blocklist, keyword-echo rejected — no more "App"/"Ren").
