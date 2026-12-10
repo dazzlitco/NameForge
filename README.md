@@ -1,6 +1,6 @@
-# Zeonym — START HERE
+# NameLama — START HERE
 
-Business name generator: an original implementation of the Namelix (namelix.com) flow, built v1 on 2026-12-06. Brand LOCKED 2026-12-06: **Zeonym** (zeonym.com — purchase by owner pending at time of writing). The GitHub repo was renamed by the owner to dazzlitco/Zeonym on 2026-12-06.
+Business name generator: an original implementation of the Namelix (namelix.com) flow, built v1 on 2026-12-06. Brand: **NameLama** (namelama.com) since 2026-12-10 (R-048/R-049) — replaced Zeonym, the coined name locked 2026-12-06 and judged unsuitable for a naming app. Domain purchase, repo rename (currently dazzlitco/Zeonym) and custom-domain attach are owner steps, pending at time of writing.
 
 ## Run it
 Static site, no build step. Open `index.html` (homepage + domain search) and `app.html` (generator), or serve the folder with any static host (GitHub Pages, Cloudflare Pages, Netlify).

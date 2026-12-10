@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Domain Search — Zeonym</title><meta name="description" content="Check a name across domain extensions with live registry data, and discover similar available names.">
-<link rel="icon" type="image/svg+xml" href="brand/zeonym-icon.svg"><link rel="stylesheet" href="styles.css?v=45"><link rel="stylesheet" href="home.css?v=45"><link rel="stylesheet" href="pages.css?v=45"></head>
+<title>Domain Search — NameLama</title><meta name="description" content="Check a name across domain extensions with live registry data, and discover similar available names.">
+<link rel="icon" type="image/svg+xml" href="brand/namelama-icon.svg"><link rel="stylesheet" href="styles.css?v=46"><link rel="stylesheet" href="home.css?v=46"><link rel="stylesheet" href="pages.css?v=46"></head>
 <body>
-<header><div class="nav"><a class="logo" href="index.html"><img src="brand/zeonym-icon.svg" alt="Zeonym logo">Zeonym</a>
+<header><div class="nav"><a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
 <nav class="navlinks"><a href="app.html">Name Generator</a><a href="domain-search.html">Domain Search</a><a href="create-logo.html">Logo Maker</a></nav>
 <a class="btn" href="app.html">Generate names</a></div></header>
 
@@ -17,7 +17,7 @@
   <p class="ds-note">“Available” means no record was found in the registry at check time. A registrar may still price a name as premium or reserve it — the checkout price is the final word.</p>
 
   <h2 style="font-family:'Space Grotesk',sans-serif;text-align:center;margin:52px 0 8px">Taken? Try a similar name</h2>
-  <p style="text-align:center;color:#5C5670;max-width:560px;margin:0 auto 24px">Fresh coined alternatives in the same spirit — each one checked for its .com as it appears.</p>
+  <p style="text-align:center;color:#55666B;max-width:560px;margin:0 auto 24px">Fresh coined alternatives in the same spirit — each one checked for its .com as it appears.</p>
   <div style="text-align:center;margin-bottom:22px"><button class="btn outline" id="sim-go" type="button">Generate similar names</button></div>
   <div class="sim-grid" id="sim-results"></div>
 </div>
@@ -25,8 +25,8 @@
 <footer>
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="logo" href="index.html"><img src="brand/zeonym-icon.svg" alt="Zeonym logo">Zeonym</a>
-      <p>Zeonym is a free AI business name generator to help brand owners, developed by <a href="https://dazzlit.com" target="_blank" rel="noopener" style="color:#FF6B4A;font-weight:600">Dazzlit</a> team.</p>
+      <a class="logo" href="index.html"><img src="brand/namelama-icon.svg" alt="NameLama logo">Name<span class="lama">Lama</span></a>
+      <p>NameLama is a free AI business name generator to help brand owners, developed by <a href="https://dazzlit.com" target="_blank" rel="noopener" style="color:#F2A81D;font-weight:600">Dazzlit</a> team.</p>
     </div>
     <div class="foot-col"><h4>Product</h4>
       <a href="app.html">Name Generator</a>
@@ -46,12 +46,12 @@
     </div>
   </div>
   <div class="foot-bar"><div class="foot-bar-in">
-    <span>© 2026 Zeonym. All rights reserved.</span>
+    <span>© 2026 NameLama. All rights reserved.</span>
     <span>Domain checks via Verisign RDAP · Trademark screen is a quick first check, not legal clearance.</span>
   </div></div>
 </footer>
 
-<script src="generator.js?v=45"></script>
+<script src="generator.js?v=46"></script>
 <script>
 const TLDS=['com','co','io','ai','app','net','org','dev','shop'];
 function baseName(){return document.getElementById('ds-input').value.toLowerCase().replace(/[^a-z0-9]/g,'')}

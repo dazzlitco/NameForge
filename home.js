@@ -1,6 +1,6 @@
 /* bubble-cluster brand logos (user-supplied files) */
 if(window.LOGO_DATA){document.querySelectorAll('img[data-logo]').forEach(im=>{const d=window.LOGO_DATA[im.dataset.logo]; if(d) im.src=d;});}
-/* Zeonym homepage interactivity */
+/* NameLama homepage interactivity */
 (function(){
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -12,7 +12,7 @@ $$('.rv').forEach(el=>io.observe(el));
 /* Gallery images (data-URI assets, injected when close) */
 const gio=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return; gio.unobserve(e.target);
-  $$('img[data-asset]').forEach(im=>{const k=im.dataset.asset; if(window.ZEONYM_ASSETS&&ZEONYM_ASSETS[k]) im.src=ZEONYM_ASSETS[k];});
+  $$('img[data-asset]').forEach(im=>{const k=im.dataset.asset; if(window.NAMELAMA_ASSETS&&NAMELAMA_ASSETS[k]) im.src=NAMELAMA_ASSETS[k];});
   const track=$('#track'); if(track) track.innerHTML+=track.innerHTML; /* duplicate for the loop */
 }),{rootMargin:'600px'});
 const gal=$('#concepts'); if(gal) gio.observe(gal);
@@ -79,7 +79,7 @@ demoGenerate();
 
 /* ---------- 5 · STYLE EXPLORER ---------- */
 const STYLES={
-  auto:{label:'Auto',desc:'A mix of everything — Zeonym picks the strongest direction for your keywords.',kw:['studio','bright']},
+  auto:{label:'Auto',desc:'A mix of everything — NameLama picks the strongest direction for your keywords.',kw:['studio','bright']},
   brandable:{label:'Brandable',desc:'Invented words that sound like famous brands — like Google or Rolex. Short, ownable, trademark-friendly.',kw:['nova','peak']},
   evocative:{label:'Evocative',desc:'Names that stir a feeling or an image — like RedBull or Forever21. Story first, meaning second.',kw:['wild','ember']},
   phrase:{label:'Short phrase',desc:'Real words combined into a memorable phrase — like Dollar Shave Club. Instantly understood.',kw:['happy','daily']},
@@ -112,7 +112,7 @@ showStyle('brandable');
 
 /* ---------- 6 · BRAND STUDIO ---------- */
 const PALETTES=[
-  {name:'Zeonym Violet',c1:'#7A5CFF',c2:'#4A2BC0',accent:'#FF6B4A'},
+  {name:'NameLama Teal',c1:'#1593A8',c2:'#0A4F5C',accent:'#F2A81D'},
   {name:'Ocean Deep',c1:'#0EA5E9',c2:'#0C4A6E',accent:'#FACC15'},
   {name:'Sunset Studio',c1:'#F97316',c2:'#9D174D',accent:'#FDE68A'},
   {name:'Forest Floor',c1:'#22C55E',c2:'#14532D',accent:'#FDE68A'},

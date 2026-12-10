@@ -1,4 +1,4 @@
-// Zeonym — original naming engine (no Namelix code or data)
+// NameLama — original naming engine (no Namelix code or data)
 // Strategies mirror the public Namelix flow: styles, randomness, exclusions, max length.
 const SUFFIXES=['ly','ify','hub','labs','wise','nest','loop','stack','forge','base','flow','sync','mind','path','wave','spot','grid','lane','port','deck','hq','io','ai','go','up','ster','ora','exa','iva','ora','zen','via','ora','ton','lix','ora','fy'];
 const PREFIXES=['get','try','use','go','my','hey','super','meta','neo','pro','all','one','true','blue','ever','hyper','ultra','smart','quick','bright'];
@@ -42,7 +42,7 @@ function feedback(name){
   bits.push(len<=10?'Strong brandable potential.':'Consider a shorter variant for the domain.');
   return bits.slice(0,2).join(' ');
 }
-const PALETTES=[['#6d28d9','#db2777'],['#0ea5e9','#22c55e'],['#f59e0b','#ef4444'],['#111827','#6d28d9'],['#059669','#0ea5e9'],['#dc2626','#f59e0b'],['#2563eb','#7c3aed'],['#0f766e','#84cc16']];
+const PALETTES=[['#0e6e7e','#0a4f5c'],['#0ea5e9','#22c55e'],['#f59e0b','#ef4444'],['#111827','#6d28d9'],['#059669','#0ea5e9'],['#dc2626','#f59e0b'],['#2563eb','#7c3aed'],['#0f766e','#84cc16']];
 function palette(name){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;return PALETTES[h%PALETTES.length]}
 // Real domain check for .com/.net via Verisign RDAP (CORS-enabled). Other TLDs: honest "verify" link.
 async function checkDomain(domain){

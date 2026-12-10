@@ -1,10 +1,10 @@
-/* Zeonym Logo Maker v2 — full-featured: icon library, custom colours,
+/* NameLama Logo Maker v2 — full-featured: icon library, custom colours,
    typography controls, 6 layouts, saved designs, faithful exports. */
 (function(){
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const PALETTES=[
-  {name:'Zeonym Violet',c1:'#7A5CFF',c2:'#4A2BC0',accent:'#FF6B4A'},
+  {name:'NameLama Teal',c1:'#1593A8',c2:'#0A4F5C',accent:'#F2A81D'},
   {name:'Ocean Deep',c1:'#0EA5E9',c2:'#0C4A6E',accent:'#FACC15'},
   {name:'Sunset Studio',c1:'#F97316',c2:'#9D174D',accent:'#FDE68A'},
   {name:'Forest Floor',c1:'#22C55E',c2:'#14532D',accent:'#FDE68A'},

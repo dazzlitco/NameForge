@@ -58,7 +58,7 @@ async function callModel(provider, model, system, prompt, temperature) {
       body: JSON.stringify({ model, max_tokens: 2600, temperature, system, messages: [{ role: "user", content: prompt }] }) });
   } else {
     const headers = { "Content-Type": "application/json", Authorization: `Bearer ${provider.key}` };
-    if (provider.name === "openrouter") headers["X-Title"] = "Zeonym";
+    if (provider.name === "openrouter") headers["X-Title"] = "NameLama";
     res = await fetch(provider.url, { method: "POST", headers,
       body: JSON.stringify({ model, temperature, max_tokens: 2600, messages: [{ role: "system", content: system }, { role: "user", content: prompt }] }) });
   }
