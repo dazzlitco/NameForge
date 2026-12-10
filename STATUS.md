@@ -1,3 +1,6 @@
+## Latest: R-063 category pages Wave 1 (2026-12-10) — see RECORD_REGISTER R-063
+- 25 category pages (/<slug>-name-generator) + /name-generators index live; scripts/build_categories.py + scripts/categories.py in repo (Wave 2 data-only). Namelix has no category pages/sitemap; Brandolia blog-led — category SEO is open territory. Sitemap 32 URLs, llms.txt updated, footer link site-wide, /app accepts desc/style deep-link params. Assets ?v=58.
+
 # Namelix Clone / NameLama — STATUS
 Last updated: 2026-12-10 (R-061 new user logo site-wide; namelama.com live)
 

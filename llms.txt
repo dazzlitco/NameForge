@@ -18,3 +18,32 @@
 - Domain availability is checked live against public registry data (RDAP); it is a snapshot at check time, not a guarantee of registrability.
 - Each name's more-info panel includes domain variants and extensions, trademark first-check links to public registers (US, UK, CA, AU, EU), and a handoff to the logo maker. Trademark screening is a first check only, not legal clearance.
 - Free to use, no account or sign-up; saved names and logo designs are stored locally in the browser.
+
+## Name generators by category
+
+- [Name Generators by Category](https://namelama.com/name-generators): Index of category name generators, each with prefilled keywords, example names, naming tips and FAQs.
+- [Coffee Shop Name Generator](https://namelama.com/coffee-shop-name-generator): Brandable coffee shop names ranked by fit with live .com availability.
+- [Restaurant Name Generator](https://namelama.com/restaurant-name-generator): Brandable restaurant names ranked by fit with live .com availability.
+- [Bakery Name Generator](https://namelama.com/bakery-name-generator): Brandable bakery names ranked by fit with live .com availability.
+- [Food Truck Name Generator](https://namelama.com/food-truck-name-generator): Brandable food truck names ranked by fit with live .com availability.
+- [Bar Name Generator](https://namelama.com/bar-name-generator): Brandable bar names ranked by fit with live .com availability.
+- [Clothing Brand Name Generator](https://namelama.com/clothing-brand-name-generator): Brandable clothing brand names ranked by fit with live .com availability.
+- [Boutique Name Generator](https://namelama.com/boutique-name-generator): Brandable boutique names ranked by fit with live .com availability.
+- [Jewelry Brand Name Generator](https://namelama.com/jewelry-name-generator): Brandable jewelry brand names ranked by fit with live .com availability.
+- [Candle Business Name Generator](https://namelama.com/candle-business-name-generator): Brandable candle business names ranked by fit with live .com availability.
+- [Etsy Shop Name Generator](https://namelama.com/etsy-shop-name-generator): Brandable etsy shop names ranked by fit with live .com availability.
+- [Online Store Name Generator](https://namelama.com/online-store-name-generator): Brandable online store names ranked by fit with live .com availability.
+- [Salon Name Generator](https://namelama.com/salon-name-generator): Brandable salon names ranked by fit with live .com availability.
+- [Nail Salon Name Generator](https://namelama.com/nail-salon-name-generator): Brandable nail salon names ranked by fit with live .com availability.
+- [Beauty Brand Name Generator](https://namelama.com/beauty-brand-name-generator): Brandable beauty brand names ranked by fit with live .com availability.
+- [Gym & Fitness Name Generator](https://namelama.com/gym-fitness-name-generator): Brandable gym & fitness names ranked by fit with live .com availability.
+- [Cleaning Business Name Generator](https://namelama.com/cleaning-business-name-generator): Brandable cleaning business names ranked by fit with live .com availability.
+- [Real Estate Name Generator](https://namelama.com/real-estate-name-generator): Brandable real estate names ranked by fit with live .com availability.
+- [Photography Business Name Generator](https://namelama.com/photography-name-generator): Brandable photography business names ranked by fit with live .com availability.
+- [Landscaping Business Name Generator](https://namelama.com/landscaping-name-generator): Brandable landscaping business names ranked by fit with live .com availability.
+- [Consulting Firm Name Generator](https://namelama.com/consulting-name-generator): Brandable consulting firm names ranked by fit with live .com availability.
+- [Tech Startup Name Generator](https://namelama.com/tech-startup-name-generator): Brandable tech startup names ranked by fit with live .com availability.
+- [App Name Generator](https://namelama.com/app-name-generator): Brandable app names ranked by fit with live .com availability.
+- [Marketing Agency Name Generator](https://namelama.com/marketing-agency-name-generator): Brandable marketing agency names ranked by fit with live .com availability.
+- [Podcast Name Generator](https://namelama.com/podcast-name-generator): Brandable podcast names ranked by fit with live .com availability.
+- [YouTube Channel Name Generator](https://namelama.com/youtube-channel-name-generator): Brandable youtube channel names ranked by fit with live .com availability.

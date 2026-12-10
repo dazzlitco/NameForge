@@ -72,3 +72,34 @@ footer .flinks a{margin:0 10px}
 .pal-row.on{border-color:#074539;box-shadow:0 0 0 3px rgba(7,69,57,.15)}
 .pal-dots{display:flex}.pal-dots i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;margin-left:-7px;display:block}.pal-dots i:first-child{margin-left:0}
 @media(max-width:900px){.saved-grid{grid-template-columns:1fr 1fr}.lm-panel{max-height:none}}
+
+/* Category pages (R-063) */
+.cat-hero{padding-bottom:60px}
+.cat-crumb{font-size:13.5px;opacity:.85;margin:0 0 14px}
+.cat-crumb a{color:#B5EA29;font-weight:600}
+.cat-form{max-width:640px;margin:26px auto 12px;display:flex;gap:10px;background:#fff;padding:8px;border-radius:14px}
+.cat-form input{flex:1;border:0;font-size:17px;padding:10px 14px;outline:none;color:#0A2019;font-family:inherit;min-width:0}
+.cat-go{background:#B5EA29;color:#0A2019}
+.cat-go:hover{background:#A3D61F}
+.cat-micro{color:rgba(255,255,255,.8)}
+.cat-main{max-width:920px}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
+.cat-ex{border:1.5px solid #D6E4D8;border-radius:12px;padding:16px 14px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#074539;background:#F7FAF0}
+.cat-tips li{margin-bottom:8px}
+.cat-faq details{border:1px solid #E0EBE1;border-radius:12px;padding:14px 18px;margin-bottom:10px;background:#fff}
+.cat-faq summary{font-weight:700;cursor:pointer;color:#0A2019}
+.cat-faq p{margin:10px 0 2px}
+.cat-rels{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.cat-rel{border:1.5px solid #C4DCC9;border-radius:999px;padding:9px 16px;font-weight:600;background:#EEF5EF}
+.cat-rel:hover{border-color:#074539}
+.cat-cta{background:linear-gradient(150deg,#0B5C46,#074539 55%,#053228);color:#fff;border-radius:20px;padding:36px 28px;text-align:center;margin:44px 0 10px}
+.cat-cta h2{color:#fff;margin-top:0}
+.cat-cta p{color:rgba(255,255,255,.88)}
+.cat-cta-links a{color:#B5EA29;font-weight:600}
+.cat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 30px}
+.cat-card{border:1.5px solid #D6E4D8;border-radius:14px;padding:18px;background:#fff;display:block}
+.cat-card b{display:block;font-family:'Space Grotesk',sans-serif;font-size:16.5px;color:#074539;margin-bottom:5px}
+.cat-card span{font-size:13.5px;color:#64796D}
+.cat-card:hover{border-color:#074539;box-shadow:0 10px 26px rgba(7,69,57,.12)}
+@media(max-width:760px){.cat-grid,.cat-cards{grid-template-columns:1fr 1fr}.cat-form{flex-direction:column}.page-hero h1{font-size:34px}}
+@media(max-width:460px){.cat-grid,.cat-cards{grid-template-columns:1fr}}

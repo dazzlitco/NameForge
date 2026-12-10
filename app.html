@@ -4,7 +4,7 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F5JHV3Q32R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F5JHV3Q32R');</script>
-<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><link rel="stylesheet" href="styles.css?v=57"></head>
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><link rel="stylesheet" href="styles.css?v=58"></head>
 <body>
 <header><div class="nav"><a class="logo" href="index.html" aria-label="NameLama home"><img class="logo-img" src="/brand/logo" alt="NameLama" width="660" height="123"></a>
 <nav><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="#saved" onclick="showSaved();return false">Saved names</a> &nbsp;·&nbsp; <a href="domain-search.html">Domain search</a></nav></div></header>
@@ -172,6 +172,7 @@
     </div>
     <div class="foot-col"><h4>Product</h4>
       <a href="app.html">Name Generator</a>
+      <a href="name-generators.html">Name Generators by Category</a>
       <a href="domain-search.html">Domain Search</a>
       <a href="create-logo.html">Logo Maker</a>
       <a href="index.html#studio">Brand Studio</a>
@@ -193,8 +194,8 @@
   </div></div>
 </footer>
 
-<script src="generator.js?v=57"></script>
-<script src="cards.js?v=57"></script>
+<script src="generator.js?v=58"></script>
+<script src="cards.js?v=58"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -898,14 +899,18 @@ $('modal-copy').onclick=()=>{
 /* ---------- init ---------- */
 const savedPrefs=loadPrefs();
 updateSavedCount();
-const q=new URLSearchParams(location.search).get('keywords');
+const _params=new URLSearchParams(location.search);
+const q=_params.get('keywords');
+const _qdesc=_params.get('desc'), _qstyle=_params.get('style');
+if(_qdesc&&_qdesc.trim())$('desc').value=_qdesc.trim();
+if(_qstyle&&['auto','brandable','evocative','phrase','compound','alternate','nonenglish','realwords'].includes(_qstyle)){style=_qstyle;document.querySelectorAll('#styles .opt-card').forEach(c=>c.classList.toggle('on',c.dataset.v===style));}
 if(q&&q.trim()){
   // Homepage hero: keywords pre-filled, Step 1 complete, land on Step 2.
   // No auto-generation — the user walks Next → Next → Generate.
   $('kw').value=q;
   // Hero keywords + a persisted description from a different brief =
   // contamination risk: flag the description, don't silently reuse it.
-  if(savedPrefs&&savedPrefs.description&&savedPrefs.keywords&&
+  if(!_qdesc&&savedPrefs&&savedPrefs.description&&savedPrefs.keywords&&
      q.toLowerCase().split(/[,\s]+/).filter(Boolean).join(' ')!==
      String(savedPrefs.keywords).toLowerCase().split(/[,\s]+/).filter(Boolean).join(' ')){
     lastBriefKwKey=String(savedPrefs.keywords).toLowerCase().split(/[,\s]+/).filter(Boolean).join(' ');
